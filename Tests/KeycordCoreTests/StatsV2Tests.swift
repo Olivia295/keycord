@@ -227,9 +227,10 @@ final class StatsV2Tests: XCTestCase {
 
 final class TravelComparisonTests: XCTestCase {
     func testComparisons() {
-        XCTAssertNil(Insights.travelComparison(meters: 23.1))
-        XCTAssertEqual(Insights.travelComparison(meters: 47.54), "2.0 tennis courts")
-        XCTAssertEqual(Insights.travelComparison(meters: 210), "2.0 football pitches")
-        XCTAssertEqual(Insights.travelComparison(meters: 1000), "2.5 laps of a 400 m track")
+        let us = Locale(identifier: "en_US")   // the decimal mark follows the locale
+        XCTAssertNil(Insights.travelComparison(meters: 23.1, locale: us))
+        XCTAssertEqual(Insights.travelComparison(meters: 47.54, locale: us), "2.0 tennis courts")
+        XCTAssertEqual(Insights.travelComparison(meters: 210, locale: us), "2.0 football pitches")
+        XCTAssertEqual(Insights.travelComparison(meters: 1000, locale: us), "2.5 laps of a 400 m track")
     }
 }

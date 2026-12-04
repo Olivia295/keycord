@@ -150,11 +150,15 @@ final class PointerTests: XCTestCase {
         XCTAssertEqual(ins.peakHour, 9)
         XCTAssertEqual(ins.currentStreak, 2)
         XCTAssertEqual(ins.travelMeters, 2500)
-        XCTAssertEqual(PointerInsights.distance(meters: 2500), "2.50 km")
-        XCTAssertEqual(PointerInsights.distance(meters: 0.35), "35 cm")
-        XCTAssertEqual(PointerInsights.scrollComparison(meters: 660), "2× the height of the Eiffel Tower")
-        XCTAssertEqual(PointerInsights.scrollComparison(meters: 100), "1.1× the height of the Statue of Liberty")
-        XCTAssertNil(PointerInsights.scrollComparison(meters: 3))
+        // Pinned units and locale: "System" units and decimal marks follow the machine (CI runs in en_US).
+        let us = Locale(identifier: "en_US")
+        Format.units = .metric
+        defer { Format.units = .system }
+        XCTAssertEqual(Format.distance(meters: 2500, locale: us), "2.50 km")
+        XCTAssertEqual(Format.distance(meters: 0.35, locale: us), "35 cm")
+        XCTAssertEqual(PointerInsights.scrollComparison(meters: 660, locale: us), "2× the height of the Eiffel Tower")
+        XCTAssertEqual(PointerInsights.scrollComparison(meters: 100, locale: us), "1.1× the height of the Statue of Liberty")
+        XCTAssertNil(PointerInsights.scrollComparison(meters: 3, locale: us))
     }
 
     func testEncodedPointerStatsHoldOnlyAggregates() throws {
