@@ -7,7 +7,7 @@ A small SwiftUI menu bar app that knows which keyboards, mice and trackpads are 
 ## Install
 
 - **Download** `Keycord-<version>.dmg` from [Releases](https://github.com/Olivia295/keycord/releases), open it and drag Keycord to Applications. Releases are signed and notarized by Apple.
-- **Homebrew**: `brew install Olivia295/tap/keycord`
+- **Homebrew**: `brew install --cask Olivia295/tap/keycord`
 - Needs macOS 14 or later, on Apple silicon or Intel. To count keys and clicks, Keycord asks for Input Monitoring. It stores counts only, never what you type.
 
 | Menu bar | Typing | Pointing |
@@ -159,8 +159,8 @@ After the first Developer ID build, macOS sees a different signature, so Keycord
 To publish:
 
 1. Create a GitHub release tagged `v<version>`, with the DMG attached and the version's notes from `CHANGELOG.md`.
-2. Put `dist/keycord.rb` in a tap repository, as `<owner>/homebrew-tap/Casks/keycord.rb`.
-3. People can then install with `brew install <owner>/tap/keycord`. The official Homebrew cask list takes notarized apps only, and has a popularity bar.
+2. Copy `dist/keycord.rb` to the tap repository as `Casks/keycord.rb` (for this repository, [Olivia295/homebrew-tap](https://github.com/Olivia295/homebrew-tap)) and push it with the message `keycord <version>`.
+3. People can then install with `brew install --cask <owner>/tap/keycord`, and `brew upgrade` picks up new versions. The official Homebrew cask list takes notarized apps only, and has a popularity bar.
 
 ## Checks
 

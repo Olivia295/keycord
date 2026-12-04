@@ -126,7 +126,8 @@ fi
 # --- Checksum and Homebrew cask ------------------------------------------------------------------
 SHA="$(shasum -a 256 "$DMG" | awk '{print $1}')"
 echo "$SHA  $(basename "$DMG")" > "$DMG.sha256"
-sed -e "s/@VERSION@/$VERSION/" -e "s/@SHA256@/$SHA/" -e "s#@REPO@#$REPO#g" packaging/homebrew/keycord.rb > "$DIST/keycord.rb"
+# The template's leading comment is for this repository; the published cask starts at `cask`.
+sed -e '/^#/d' -e "s/@VERSION@/$VERSION/" -e "s/@SHA256@/$SHA/" -e "s#@REPO@#$REPO#g" packaging/homebrew/keycord.rb > "$DIST/keycord.rb"
 
 say "Done."
 echo "  $DMG  ($(du -h "$DMG" | cut -f1 | tr -d ' '), sha256 $SHA)" >&2
