@@ -1,0 +1,20 @@
+{
+  "source": "en",
+  "locales": [
+    {"code": "en", "scripts": ["Latin"], "status": "live", "reviewedBy": "source language", "reviewedAt": "2026-11-25"},
+    {"code": "zh-Hans", "scripts": ["Han"], "status": "beta"},
+    {"code": "zh-Hant", "scripts": ["Han"], "status": "beta"},
+    {"code": "ja", "scripts": ["Han", "Hiragana", "Katakana"], "status": "beta", "allowIdentical": ["OK"]},
+    {"code": "ko", "scripts": ["Hangul"], "status": "beta"},
+    {"code": "de", "scripts": ["Latin"], "status": "beta", "allowIdentical": ["Apps", "Backup", "Display", "Finger", "Firmware", "Hand", "Name", "OK", "Status", "System (%@)", "Trackpad", "Version", "Enter", "Pause", "Return"]},
+    {"code": "fr", "scripts": ["Latin"], "status": "beta", "allowIdentical": ["Apps", "Firmware", "Notifications", "OK", "Trackpad", "Type", "Version", "Menu", "Pause", "Tab"]},
+    {"code": "es", "scripts": ["Latin"], "status": "beta", "allowIdentical": ["Apps", "Cursor", "Firmware", "General", "Imperial", "Imperial (ft, mi)", "Trackpad"]},
+    {"code": "it", "scripts": ["Latin"], "status": "beta", "allowIdentical": ["Backup", "Firmware", "Mouse", "OK", "Privacy", "Trackpad", "Menu", "Tab"]},
+    {"code": "pt-BR", "scripts": ["Latin"], "status": "beta", "allowIdentical": ["Apps", "Backup", "Cursor", "Firmware", "Imperial", "Imperial (ft, mi)", "Mouse", "OK", "Trackpad", "Delete", "Enter", "Menu", "Return", "Tab"]},
+    {"code": "nl", "scripts": ["Latin"], "status": "beta", "allowIdentical": ["Apps", "Firmware", "Hand", "L ring", "R ring", "OK", "Open Keycord", "Privacy", "Status", "Trackpad", "Type", "Delete", "End", "Enter", "Home", "Insert", "Menu", "Page Down", "Page Up", "Return", "Tab"]},
+    {"code": "pl", "scripts": ["Latin"], "status": "beta", "allowIdentical": ["OK", "Delete", "End", "Enter", "Home", "Insert", "Menu", "Page Down", "Page Up", "Pause", "Return", "Tab"]},
+    {"code": "tr", "scripts": ["Latin"], "status": "beta", "allowIdentical": ["End", "Enter", "Home", "Insert", "Page Down", "Page Up", "Pause", "Return"]},
+    {"code": "ru", "scripts": ["Cyrillic"], "status": "beta"},
+    {"code": "uk", "scripts": ["Cyrillic"], "status": "beta"}
+  ]
+}

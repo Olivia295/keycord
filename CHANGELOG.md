@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.0.0
+
+The first public release.
+
+- **Every keyboard, mouse and trackpad on its own**: key presses per key, typing speed, shortcuts, apps, hands and fingers, a heatmap; clicks per button, cursor travel and scrolling measured on the physical display, gestures, where on each display you click. An overview adds them up.
+- **Each pointer event is credited to the device macOS says sent it**, even with a mouse utility such as Logitech Options+ running.
+- **Wooting**: switch the four profiles from the menu bar or automatically by app, and see how deep each key press goes.
+- **VIA / QMK** keyboard details, and per-model remaps (⌘/⌥ swap, Caps Lock → Esc or Control) with macOS's own `hidutil`.
+- **Settings**: what the menu bar shows, excluded apps, no counting while Secure Input is on, low battery alerts, a break reminder, backup and restore.
+- **15 languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Polski, Türkçe, Русский, Українська.
+- **Private by design**: only counts are stored, never text, key order or the cursor's path, and nothing leaves the Mac.
+
+Requires macOS 14 or later, on Apple silicon or Intel.

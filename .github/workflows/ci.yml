@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # macOS minutes are paid for in private repositories, so CI starts by itself only once
+    # the repository is public. Start it by hand any time: Actions > CI > Run workflow.
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Use the newest Xcode on the runner
+        run: |
+          XCODE="$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - name: Tests
+        run: swift test
+      - name: Translation gate can fail
+        run: node scripts/i18n-gate.mjs --self-test
+      - name: Translations complete in every language
+        run: python3 scripts/l10n.py check
+      - name: App bundle builds
+        run: scripts/bundle.sh

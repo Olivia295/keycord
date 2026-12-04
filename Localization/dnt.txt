@@ -1,0 +1,24 @@
+# Names kept as written in every language. Read by the i18n gate.
+Keycord
+Wooting
+VIA
+HID
+hidutil
+USB
+Bluetooth LE
+Bluetooth
+CSV
+JSON
+macOS
+Mac
+Logitech
+Options+
+MX Master
+Windows
+Terminal
+Esc
+Caps Lock
+WPM
+GHz
+Control
+Finder

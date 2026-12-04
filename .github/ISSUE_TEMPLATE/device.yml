@@ -1,0 +1,28 @@
+name: A device is not recognized
+description: A keyboard, mouse or trackpad is missing, named wrong or counted as the wrong kind
+labels: [device]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Brand and model
+      placeholder: Keychron Q1 Max, Logitech G Pro X Superlight 2
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options: [USB cable, Bluetooth, 2.4 GHz receiver, Built-in]
+    validations:
+      required: true
+  - type: input
+    id: ids
+    attributes:
+      label: Vendor and product ID
+      description: "On the device's Setup page in Keycord (Vendor : Product), or in System Information › USB / Bluetooth."
+      placeholder: 3434:0A30
+  - type: textarea
+    id: shown
+    attributes:
+      label: What Keycord shows, and what it should show
