@@ -38,7 +38,19 @@ say() { printf '\n\033[1m%s\033[0m\n' "$*" >&2; }
 fail() { printf '\n\033[31mrelease failed: %s\033[0m\n' "$*" >&2; exit 1; }
 
 # --- Identity and credentials, checked before anything slow ------------------------------
-IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Developer ID Application/ {print $2; exit}')}"
+# A keychain used only for signing (README, "Releasing"): unlocked with a password kept in the
+# login keychain, and codesign may use its key without asking, so a release never stops for a
+# dialog. Identities are picked by SHA-1, because two certificates can share the same name.
+SIGNING_KC="$HOME/Library/Keychains/keycord-signing.keychain-db"
+if [ -f "$SIGNING_KC" ]; then
+  KCPASS="$(security find-generic-password -s "Keycord signing keychain" -w 2>/dev/null || true)"
+  [ -n "$KCPASS" ] && security unlock-keychain -p "$KCPASS" "$SIGNING_KC"
+  unset KCPASS
+fi
+devid_hash() { security find-identity -v -p codesigning ${1:+"$1"} 2>/dev/null | awk '/"Developer ID Application/ {print $2; exit}'; }
+IDENTITY="${SIGN_IDENTITY:-}"
+[ -z "$IDENTITY" ] && [ -f "$SIGNING_KC" ] && IDENTITY="$(devid_hash "$SIGNING_KC")"
+[ -z "$IDENTITY" ] && IDENTITY="$(devid_hash)"
 if [ -z "$IDENTITY" ]; then
   if [ "$NOTARIZE" = 1 ]; then
     fail "no \"Developer ID Application\" certificate in the keychain. Add one in Xcode > Settings > Accounts > Manage Certificates (needs the Apple Developer Program), or test with --skip-notarize."
@@ -49,7 +61,7 @@ if [ -z "$IDENTITY" ]; then
 fi
 if [ "$NOTARIZE" = 1 ]; then
   xcrun notarytool history --keychain-profile "$PROFILE" >/dev/null 2>&1 \
-    || fail "no working notarization credentials named \"$PROFILE\". Run: xcrun notarytool store-credentials $PROFILE --apple-id <your Apple ID> --team-id <your team ID>"
+    || fail "no working notarization credentials named \"$PROFILE\". Run: xcrun notarytool store-credentials $PROFILE --apple-id <your Apple ID> --team-id <your team ID>  (or --key AuthKey_<ID>.p8 --key-id <ID> --issuer <issuer ID> for an App Store Connect API key)"
 fi
 
 # --- Checks ----------------------------------------------------------------------------------
@@ -118,7 +130,8 @@ sed -e "s/@VERSION@/$VERSION/" -e "s/@SHA256@/$SHA/" -e "s#@REPO@#$REPO#g" packa
 
 say "Done."
 echo "  $DMG  ($(du -h "$DMG" | cut -f1 | tr -d ' '), sha256 $SHA)" >&2
-echo "  $DIST/keycord.rb  (Homebrew cask${REPO/OWNER*/; set GITHUB_REPO=owner/name to fill in the URL})" >&2
+if [[ "$REPO" == OWNER/* ]]; then CASK_NOTE="; set GITHUB_REPO=owner/name to fill in the URL"; else CASK_NOTE=" for $REPO"; fi
+echo "  $DIST/keycord.rb  (Homebrew cask$CASK_NOTE)" >&2
 if [ "$NOTARIZE" = 1 ]; then
   echo "  Next: attach the DMG to a GitHub release tagged v$VERSION, then update the cask." >&2
 else

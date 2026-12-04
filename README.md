@@ -142,6 +142,18 @@ One-time setup, done by the owner of the Apple account:
    xcrun notarytool store-credentials keycord --apple-id <your Apple ID> --team-id <your team ID>
    ```
 
+**Releasing without any prompt.** A key in the login keychain makes `codesign` ask for your Mac password unless you chose *Always Allow*. The release script also accepts a keychain used only for signing, which never asks:
+
+- It lives at `~/Library/Keychains/keycord-signing.keychain-db` and holds its own Developer ID certificate and key. It has a random password, stored in the login keychain as the generic password "Keycord signing keychain".
+- `release.sh` unlocks it with that password and prefers its identity, chosen by SHA-1 because two certificates can share a name.
+- Its key's partition list allows `codesign`. It locks after six hours or on sleep.
+
+**Notarization with an API key.** Instead of an app-specific password, the `keycord` profile can hold an App Store Connect API key with the Developer role (Users and Access › Integrations › App Store Connect API). Apple's tool copies the key into the keychain, and you can then delete the `.p8` file:
+
+```bash
+xcrun notarytool store-credentials keycord --key AuthKey_<KEY ID>.p8 --key-id <KEY ID> --issuer <ISSUER ID>
+```
+
 After the first Developer ID build, macOS sees a different signature, so Keycord asks for Input Monitoring once more.
 
 To publish:
