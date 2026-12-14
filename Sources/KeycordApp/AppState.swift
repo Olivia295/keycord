@@ -307,6 +307,10 @@ final class AppState {
 
     // MARK: Key stats
 
+    /// Counting is on but macOS gives Keycord no input: never granted, switched off, or granted to
+    /// a copy signed differently (System Settings then still shows Keycord as switched on).
+    var countingBlocked: Bool { !simulated && access != .granted && !settings.statsPaused }
+
     func refreshAccess(startIfGranted: Bool = false) {
         guard !simulated else { return }
         access = InputMonitoringAccess.current

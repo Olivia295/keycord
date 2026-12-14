@@ -85,6 +85,7 @@
   "All time": "Da sempre",
   "Allowed": "Consentito",
   "Allow…": "Consenti…",
+  "Already switched on there? Then this copy of Keycord is signed differently, for example after a new build. Remove Keycord from the list with −, then open it again.": "È già attivo lì? Allora questa copia di Keycord ha una firma diversa, per esempio dopo una nuova build. Rimuovi Keycord dall’elenco con − e riaprilo.",
   "Applies to every keyboard of this model. Uses macOS hidutil; removed when Keycord quits.": "Si applica a tutte le tastiere di questo modello. Usa hidutil di macOS; si annulla alla chiusura di Keycord.",
   "Apps": "App",
   "Asked for profile %lld, the keyboard reports %lld": "Richiesto il profilo %lld, la tastiera indica %lld",

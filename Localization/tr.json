@@ -75,6 +75,7 @@
   "All time": "Toplam",
   "Allowed": "İzin verildi",
   "Allow…": "İzin Ver…",
+  "Already switched on there? Then this copy of Keycord is signed differently, for example after a new build. Remove Keycord from the list with −, then open it again.": "Orada zaten açık mı? Öyleyse bu Keycord kopyası farklı imzalanmış, örneğin yeni bir derlemeden sonra. Keycord’u − ile listeden kaldırın, ardından yeniden açın.",
   "Applies to every keyboard of this model. Uses macOS hidutil; removed when Keycord quits.": "Bu modeldeki tüm klavyelere uygulanır. macOS hidutil aracını kullanır; Keycord kapandığında kaldırılır.",
   "Apps": "Uygulamalar",
   "Asked for profile %lld, the keyboard reports %lld": "Profil %lld istendi, klavye profil %lld bildiriyor",

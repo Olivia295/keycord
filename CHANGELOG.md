@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **No more silent stops**: when macOS gives Keycord no input, the menu bar icon turns into a warning triangle, and the menu says what to do if Keycord is already switched on in Input Monitoring (a copy signed differently, such as a new build).
+- `scripts/release.sh` builds into `build/release/`, so making a release no longer replaces the copy you run from `build/` with one that Input Monitoring was not granted to.
+
 ## 1.0.0
 
 The first public release.

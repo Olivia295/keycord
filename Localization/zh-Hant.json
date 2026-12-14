@@ -65,6 +65,7 @@
   "All time": "累計",
   "Allowed": "已允許",
   "Allow…": "允許⋯",
+  "Already switched on there? Then this copy of Keycord is signed differently, for example after a new build. Remove Keycord from the list with −, then open it again.": "那裡已經開啟了？那麼這份Keycord的簽署不同，例如換成了新的建置版本。請用 − 將Keycord從列表中移除，然後重新打開它。",
   "Applies to every keyboard of this model. Uses macOS hidutil; removed when Keycord quits.": "套用至此型號的所有鍵盤。使用macOS hidutil；Keycord結束時移除。",
   "Apps": "應用程式",
   "Asked for profile %lld, the keyboard reports %lld": "已要求切換至設定檔%lld，但鍵盤回報為%lld",

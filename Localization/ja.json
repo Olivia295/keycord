@@ -65,6 +65,7 @@
   "All time": "累計",
   "Allowed": "許可済み",
   "Allow…": "許可…",
+  "Already switched on there? Then this copy of Keycord is signed differently, for example after a new build. Remove Keycord from the list with −, then open it again.": "そこですでにオンになっている場合は、この Keycord の署名が異なります（新しいビルドなど）。− で Keycord をリストから削除してから、もう一度開いてください。",
   "Applies to every keyboard of this model. Uses macOS hidutil; removed when Keycord quits.": "このモデルのすべてのキーボードに適用されます。macOS の hidutil を使用し、Keycord を終了すると解除されます。",
   "Apps": "アプリ",
   "Asked for profile %lld, the keyboard reports %lld": "プロファイル %lld を要求しましたが、キーボードの応答は %lld です",

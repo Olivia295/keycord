@@ -154,7 +154,7 @@ One-time setup, done by the owner of the Apple account:
 xcrun notarytool store-credentials keycord --key AuthKey_<KEY ID>.p8 --key-id <KEY ID> --issuer <ISSUER ID>
 ```
 
-After the first Developer ID build, macOS sees a different signature, so Keycord asks for Input Monitoring once more.
+`release.sh` builds into `build/release/Keycord.app`, so the copy you run from `build/` keeps its signature. Input Monitoring is granted to one signature: a copy signed differently gets no input at all, while System Settings still shows Keycord as switched on. To move to a differently signed copy, remove Keycord from the Input Monitoring list with −, then open the new copy and allow it.
 
 To publish:
 

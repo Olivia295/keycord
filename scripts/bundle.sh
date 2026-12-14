@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build Keycord.app (release) into ./build and print its path.
+# Build Keycord.app (release) and print its path: build/Keycord.app, or OUT if set.
 #
 # Day to day (start.sh): this Mac's architecture, signed with an Apple Development identity if
 # one exists, so the Input Monitoring permission survives rebuilds; otherwise signed ad hoc.
@@ -9,6 +9,8 @@
 #   TIMESTAMP=1        a secure timestamp in the signature, which notarization requires
 #   VERSION=1.2.3      written to CFBundleShortVersionString, with a matching CFBundleVersion
 #   PSEUDO=1           also add the en-XA pseudo-locale (localization sweeps only)
+#   OUT=path/X.app     where to put the app. Input Monitoring is granted to one signature, so
+#                      a build signed differently must not replace the copy you run day to day.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -19,7 +21,7 @@ else
 fi
 swift build -c release --product Keycord ${ARCHS[@]+"${ARCHS[@]}"} >&2
 BIN="$(swift build -c release ${ARCHS[@]+"${ARCHS[@]}"} --show-bin-path)/Keycord"
-APP="build/Keycord.app"
+APP="${OUT:-build/Keycord.app}"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"

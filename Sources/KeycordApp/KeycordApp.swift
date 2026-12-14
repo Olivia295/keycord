@@ -127,6 +127,8 @@ struct MenuBarLabelContent: View {
     }
 
     var symbol: String {
+        // Not counting for lack of Input Monitoring: show it here, not only inside the menu.
+        if state.countingBlocked { return "exclamationmark.triangle" }
         let s = state.settings.menuBarSymbol
         // The keyboard icon fills in while an external keyboard is connected, as before.
         if s == .keyboard, state.keyboards.contains(where: { $0.transport != .builtIn }) { return "keyboard.fill" }

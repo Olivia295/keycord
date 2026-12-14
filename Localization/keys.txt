@@ -45,6 +45,7 @@ All statistics for this device are deleted. This can't be undone.
 All time
 Allowed
 Allow…
+Already switched on there? Then this copy of Keycord is signed differently, for example after a new build. Remove Keycord from the list with −, then open it again.
 Applies to every keyboard of this model. Uses macOS hidutil; removed when Keycord quits.
 Apps
 Asked for profile %lld, the keyboard reports %lld

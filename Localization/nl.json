@@ -75,6 +75,7 @@
   "All time": "Totaal",
   "Allowed": "Toegestaan",
   "Allow…": "Sta toe…",
+  "Already switched on there? Then this copy of Keycord is signed differently, for example after a new build. Remove Keycord from the list with −, then open it again.": "Staat het daar al aan? Dan is deze kopie van Keycord anders ondertekend, bijvoorbeeld na een nieuwe build. Verwijder Keycord met − uit de lijst en open het opnieuw.",
   "Applies to every keyboard of this model. Uses macOS hidutil; removed when Keycord quits.": "Geldt voor elk toetsenbord van dit model. Gebruikt hidutil van macOS; wordt verwijderd wanneer Keycord stopt.",
   "Apps": "Apps",
   "Asked for profile %lld, the keyboard reports %lld": "Profiel %lld gevraagd, het toetsenbord meldt %lld",

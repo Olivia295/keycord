@@ -74,7 +74,9 @@ echo "$TESTS" | grep -E "Executed [0-9]+ tests" | tail -1
 say "Building Keycord $VERSION (Apple silicon + Intel)…"
 # Keep the source in step, so day-to-day builds show the version too.
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" Resources/Info.plist
-APP="$(UNIVERSAL=1 SIGN_IDENTITY="$IDENTITY" TIMESTAMP=1 VERSION="$VERSION" scripts/bundle.sh)"
+# Its own folder: replacing build/Keycord.app would give the copy you run a signature that
+# Input Monitoring was not granted to, and it would silently stop counting.
+APP="$(OUT=build/release/Keycord.app UNIVERSAL=1 SIGN_IDENTITY="$IDENTITY" TIMESTAMP=1 VERSION="$VERSION" scripts/bundle.sh)"
 
 codesign --verify --deep --strict "$APP" || fail "the app's signature does not verify"
 ARCHS="$(lipo -archs "$APP/Contents/MacOS/Keycord")"

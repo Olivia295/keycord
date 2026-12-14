@@ -138,6 +138,13 @@ struct PermissionBanner: View {
                 Text("Keycord stores only how often keys and buttons are pressed, never what you type.")
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if state.access == .denied {
+                    // The grant belongs to one code signature; a rebuilt or re-signed copy is denied
+                    // while the switch in System Settings still shows as on.
+                    Text("Already switched on there? Then this copy of Keycord is signed differently, for example after a new build. Remove Keycord from the list with −, then open it again.")
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Button(state.access == .unknown ? "Allow…" : "Open System Settings…") { state.requestAccess() }
                     .controlSize(.small)
             }
