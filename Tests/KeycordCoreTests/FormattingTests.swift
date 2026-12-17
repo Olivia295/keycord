@@ -103,6 +103,6 @@ final class FormattingTests: XCTestCase {
 
     func testTheMacBookKeyboardGetsAFriendlyName() {
         XCTAssertEqual(DeviceCatalog.displayName(vendorID: 0x05AC, productID: 0x0343, product: "Apple Internal Keyboard / Trackpad"),
-                       "Built-in Keyboard & Trackpad")
+                       "Built-in Keyboard")
     }
 }

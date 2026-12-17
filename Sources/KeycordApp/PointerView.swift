@@ -295,7 +295,7 @@ struct OverviewPage: View {
             let s = state.stats.devices[id]
             let d = state.devices.first { $0.id == id }
             let row = Row(id: id, name: state.deviceName(id),
-                          symbol: d.map { $0.transport == .builtIn ? "laptopcomputer" : $0.kind.symbol } ?? "keyboard",
+                          symbol: d?.symbol ?? "keyboard",
                           connected: d != nil, keys: s?.daily[today] ?? 0, clicks: s?.pointer?.dailyClicks[today] ?? 0,
                           travel: (s?.pointer?.dailyTravelMM[today] ?? 0) / 1000, scroll: (s?.pointer?.dailyScrollMM[today] ?? 0) / 1000)
             // Unplugged devices only when used today; security keys only when counted.

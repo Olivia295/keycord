@@ -208,6 +208,7 @@ final class AppState {
 
     private func devicesChanged(_ new: [KeyboardDevice]) {
         let oldIDs = Set(devices.map(\.id))
+        splitLaptopHistory(new)
         devices = new
         let now = Date()
         for d in new where connectedSince[d.id] == nil { connectedSince[d.id] = now }
@@ -235,6 +236,22 @@ final class AppState {
         syncAnalog()
     }
 
+    /// The laptop's trackpad used to be counted with its keyboard. When it first appears on its
+    /// own, its clicks, scrolling and travel move to it, and so does a counting switch set for both.
+    private func splitLaptopHistory(_ new: [KeyboardDevice]) {
+        for d in new {
+            guard let combined = KeyboardDevice.combinedID(ofTrackpad: d.id) else { continue }
+            if stats.movePointerStats(from: combined, to: d.id) {
+                statsDirty = true
+                saveStats(force: true)
+            }
+            if settings.countingOverrides[d.id] == nil, let on = settings.countingOverrides[combined] {
+                settings.countingOverrides[d.id] = on
+                saveSettings()
+            }
+        }
+    }
+
     /// Devices Keycord has counted before but that are not connected now.
     var savedDeviceIDs: [String] {
         let connected = Set(devices.map(\.id))
@@ -256,8 +273,7 @@ final class AppState {
         let d = devices.first { $0.id == id }
         let s = stats.devices[id]
         let typing = d?.kind == .keyboard || (s?.total ?? 0) > 0
-        let pointing = d?.kind.isPointer == true || (d?.transport == .builtIn && d?.hasPointer == true)
-            || !(s?.pointer?.isEmpty ?? true)
+        let pointing = d?.kind.isPointer == true || !(s?.pointer?.isEmpty ?? true)
         return (typing || !pointing ? [.typing] : []) + (pointing ? [.pointing] : []) + [.setup]
     }
 
@@ -573,7 +589,7 @@ final class AppState {
     /// Where an event with no HID activity nearby goes: an external trackpad, the laptop's
     /// trackpad, or the only mouse or trackpad there is.
     private var pointerFallbacks: [String] {
-        let external = devices.filter { $0.kind == .trackpad }.map(\.id)
+        let external = devices.filter { $0.kind == .trackpad && $0.transport != .builtIn }.map(\.id)
         let builtIn = devices.filter { $0.transport == .builtIn && $0.hasPointer }.map(\.id)
         let fallbacks = external + builtIn
         if !fallbacks.isEmpty { return fallbacks }

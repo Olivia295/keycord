@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **A MacBook's keyboard and trackpad are two devices**, as in System Settings: *Built-in Keyboard* and *Built-in Trackpad*, each with its own page. They are one HID device, so Keycord used to count them together; the clicks, scrolling, cursor travel and gestures counted so far move to the trackpad the first time it appears, and key presses stay with the keyboard.
 - **No more silent stops**: when macOS gives Keycord no input, the menu bar icon turns into a warning triangle, and the menu says what to do if Keycord is already switched on in Input Monitoring (a copy signed differently, such as a new build).
 - `scripts/release.sh` builds into `build/release/`, so making a release no longer replaces the copy you run from `build/` with one that Input Monitoring was not granted to.
 

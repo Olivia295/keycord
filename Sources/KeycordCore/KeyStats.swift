@@ -107,6 +107,23 @@ public struct KeyStats: Codable, Equatable, Sendable {
         devices[device] = s
     }
 
+    /// Moves clicks, scrolling, cursor travel and gestures from one device to another that has
+    /// none yet: a laptop's trackpad, counted with its keyboard before they were listed apart.
+    /// Returns whether anything moved.
+    @discardableResult
+    public mutating func movePointerStats(from source: String, to destination: String) -> Bool {
+        guard let pointer = devices[source]?.pointer, !pointer.isEmpty,
+              devices[destination]?.pointer?.isEmpty ?? true else { return false }
+        let from = devices[source]!
+        update(destination) { d in
+            d.pointer = pointer
+            d.firstSeen = d.firstSeen.map { min($0, from.firstSeen ?? $0) } ?? from.firstSeen
+            d.appNames.merge(from.appNames.filter { pointer.apps[$0.key] != nil }) { mine, _ in mine }
+        }
+        devices[source]?.pointer = nil
+        return true
+    }
+
     public mutating func reset(device: String? = nil) {
         if let device { devices[device] = nil } else { devices = [:] }
     }

@@ -274,9 +274,10 @@ public enum DeviceCatalog {
             return model
         }
         let trimmed = product.trimmingCharacters(in: .whitespaces)
-        // A MacBook's own keyboard and trackpad report IOKit's internal name.
+        // A MacBook's own keyboard and trackpad report IOKit's internal name. The trackpad is
+        // listed as its own device (`DeviceGrouper`), so this names the keyboard.
         if vendorID == 0x05AC, trimmed.lowercased().hasPrefix("apple internal keyboard") {
-            return String(localized: "Built-in Keyboard & Trackpad")
+            return String(localized: "Built-in Keyboard")
         }
         if genericProducts.contains(trimmed.lowercased()) {
             if let model = knownModels[vendorID << 16 | productID] { return model }

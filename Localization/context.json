@@ -14,7 +14,7 @@
   "%@ battery is low": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:298"
+      "Sources/KeycordApp/AppState.swift:314"
     ]
   },
   "%@ football pitches": {
@@ -51,7 +51,7 @@
   "%@ left. Charge it soon so it does not disconnect.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:299"
+      "Sources/KeycordApp/AppState.swift:315"
     ]
   },
   "%@ per active minute": {
@@ -219,7 +219,7 @@
   "Active: %@": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:425"
+      "Sources/KeycordApp/MainWindow.swift:424"
     ]
   },
   "Add %@ with current profile": {
@@ -307,7 +307,7 @@
   "Asked for profile %lld, the keyboard reports %lld": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:718"
+      "Sources/KeycordApp/AppState.swift:734"
     ]
   },
   "Average %@ of travel · bottomed out %@ of the time": {
@@ -377,10 +377,16 @@
       "Sources/KeycordCore/DeviceCatalog.swift:100"
     ]
   },
-  "Built-in Keyboard & Trackpad": {
+  "Built-in Keyboard": {
     "comment": "",
     "where": [
-      "Sources/KeycordCore/DeviceCatalog.swift:279"
+      "Sources/KeycordCore/DeviceCatalog.swift:280"
+    ]
+  },
+  "Built-in Trackpad": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordCore/KeyboardDevice.swift:155"
     ]
   },
   "Bursts": {
@@ -498,7 +504,7 @@
   "Clicks, scrolling, cursor travel and gestures are counted. Key codes sent by its buttons count as key presses.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:361"
+      "Sources/KeycordApp/MainWindow.swift:360"
     ]
   },
   "Command key": {
@@ -539,12 +545,6 @@
     ]
   },
   "Count key presses": {
-    "comment": "",
-    "where": [
-      "Sources/KeycordApp/MainWindow.swift:352"
-    ]
-  },
-  "Count keys and trackpad": {
     "comment": "",
     "where": [
       "Sources/KeycordApp/MainWindow.swift:351"
@@ -1487,13 +1487,13 @@
     "where": [
       "Sources/KeycordApp/ContentView.swift:287",
       "Sources/KeycordApp/ContentView.swift:337",
-      "Sources/KeycordApp/MainWindow.swift:397"
+      "Sources/KeycordApp/MainWindow.swift:396"
     ]
   },
   "Profile %lld": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:673",
+      "Sources/KeycordApp/AppState.swift:689",
       "Sources/KeycordApp/ContentView.swift:342",
       "Sources/KeycordApp/ContentView.swift:375"
     ]
@@ -1858,7 +1858,7 @@
   "The name is shown everywhere in Keycord. Turn counting off to leave this device out of statistics.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:363"
+      "Sources/KeycordApp/MainWindow.swift:362"
     ]
   },
   "The new language is used after Keycord restarts.": {
@@ -1876,7 +1876,7 @@
   "This looks like a security key. It types one-time passwords, so its presses are not counted unless you turn this on.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:359"
+      "Sources/KeycordApp/MainWindow.swift:358"
     ]
   },
   "Thumb row": {
@@ -1888,7 +1888,7 @@
   "Time for a short break": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:424"
+      "Sources/KeycordApp/AppState.swift:440"
     ]
   },
   "Today": {
@@ -2076,7 +2076,7 @@
   "You have been typing and clicking for %lld minutes. Stand up, look away from the screen, stretch your hands.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:425"
+      "Sources/KeycordApp/AppState.swift:441"
     ]
   },
   "Your keyboards": {
@@ -2337,7 +2337,7 @@
   "macOS reports no active mapping": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:424"
+      "Sources/KeycordApp/MainWindow.swift:423"
     ]
   },
   "macOS turns on Secure Input while you type a password, and in apps such as Terminal when Secure Keyboard Entry is on. Presses made then are left out completely.": {

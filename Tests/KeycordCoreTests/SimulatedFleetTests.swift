@@ -35,18 +35,22 @@ final class SimulatedFleetTests: XCTestCase {
         "046D:B034": Expect(name: "MX Master 3S", brand: "Logitech", transport: .bluetoothLE, kind: .mouse, caps: [.battery], battery: 80),
         "004C:0265": Expect(name: "Magic Trackpad", brand: "Apple", transport: .bluetooth, kind: .trackpad, caps: [.battery], battery: 58),
         "004C:0269": Expect(name: "Magic Mouse", brand: "Apple", transport: .bluetooth, kind: .mouse, caps: [.battery], battery: 73),
-        "05AC:0343": Expect(name: "Built-in Keyboard & Trackpad", brand: "Apple", transport: .builtIn),
+        "05AC:0343": Expect(name: "Built-in Keyboard", brand: "Apple", transport: .builtIn),
+        "05AC:0343/trackpad": Expect(name: "Built-in Trackpad", brand: "Apple", transport: .builtIn, kind: .trackpad),
     ]
+
+    /// The laptop's keyboard and trackpad share vid:pid; the trackpad gets its own row in `expected`.
+    func key(_ d: KeyboardDevice) -> String { d.id.hasSuffix(KeyboardDevice.trackpadSuffix) ? d.vidpid + "/trackpad" : d.vidpid }
 
     func testEveryDeviceIsRecognised() {
         // Interfaces arrive in any order from IOKit.
         var rng = SystemRandomNumberGenerator()
         let devices = DeviceGrouper.group(SimulatedDevices.interfaces.shuffled(using: &rng))
-        XCTAssertEqual(devices.count, 23, "22 models, one of them twice")
+        XCTAssertEqual(devices.count, 24, "22 models, one of them twice, the laptop's keyboard and trackpad apart")
         XCTAssertEqual(Set(devices.map(\.id)).count, devices.count, "ids are unique")
-        XCTAssertEqual(Set(devices.map(\.vidpid)), Set(expected.keys))
+        XCTAssertEqual(Set(devices.map(key)), Set(expected.keys))
         for d in devices {
-            guard let e = expected[d.vidpid] else { continue }
+            guard let e = expected[key(d)] else { continue }
             XCTAssertEqual(d.name, e.name, d.vidpid)
             XCTAssertEqual(d.brand, e.brand, d.vidpid)
             XCTAssertEqual(d.transport, e.transport, d.vidpid)
@@ -114,14 +118,37 @@ final class SimulatedFleetTests: XCTestCase {
 
     func testPointerInterfacesGroupWithTheirDevice() throws {
         let d = SimulatedDevices.devices
-        let laptop = try XCTUnwrap(d.first { $0.transport == .builtIn })
-        XCTAssertEqual(laptop.kind, .keyboard, "the laptop's keyboard and trackpad are one device, listed as a keyboard")
-        XCTAssertTrue(laptop.hasPointer)
-        XCTAssertEqual(laptop.interfaces.count, 2)
         let wooting = try XCTUnwrap(d.first { $0.vidpid == "31E3:1402" })
         XCTAssertEqual(wooting.kind, .keyboard, "a keyboard's mouse-keys interface does not make it a mouse")
         XCTAssertEqual(wooting.id, "31e3:1402:SIM80HE000001", "matching more interfaces must not change a device's id")
         XCTAssertFalse(try XCTUnwrap(d.first { $0.vidpid == "3434:0310" }).hasPointer)
+    }
+
+    func testLaptopKeyboardAndTrackpadAreSeparateDevices() throws {
+        // One HID device with a keyboard interface and a trackpad interface, as a MacBook reports it.
+        let laptop = DeviceGrouper.group(SimulatedDevices.interfaces.shuffled()).filter { $0.transport == .builtIn }
+        XCTAssertEqual(laptop.map(\.kind), [.keyboard, .trackpad], "keyboard with the keyboards, trackpad with the pointers")
+        let keyboard = laptop[0], trackpad = laptop[1]
+        XCTAssertEqual(keyboard.id, "05ac:0343:SIMINTERNAL0001", "the keyboard keeps the id, and so its key counts")
+        XCTAssertEqual(trackpad.id, keyboard.id + KeyboardDevice.trackpadSuffix)
+        XCTAssertEqual(KeyboardDevice.combinedID(ofTrackpad: trackpad.id), keyboard.id)
+        XCTAssertNil(KeyboardDevice.combinedID(ofTrackpad: keyboard.id))
+        XCTAssertFalse(keyboard.hasPointer)
+        XCTAssertEqual(keyboard.keyboardInterfaceIDs.count, 1)
+        XCTAssertTrue(trackpad.hasPointer)
+        XCTAssertTrue(trackpad.keyboardInterfaceIDs.isEmpty)
+        XCTAssertEqual(Set(keyboard.interfaces.map(\.registryID)).intersection(trackpad.interfaces.map(\.registryID)), [])
+        XCTAssertEqual(keyboard.symbol, "laptopcomputer")
+        XCTAssertEqual(trackpad.symbol, DeviceKind.trackpad.symbol)
+    }
+
+    func testExternalKeyboardsWithAPointerInterfaceStayWhole() throws {
+        let d = SimulatedDevices.devices
+        for vidpid in ["31E3:1402", "1532:0226", "046D:C548"] {
+            let matches = d.filter { $0.vidpid == vidpid }
+            XCTAssertEqual(matches.count, 1, "\(vidpid): a mouse-keys or receiver interface is not a separate device")
+            XCTAssertTrue(try XCTUnwrap(matches.first).hasPointer, vidpid)
+        }
     }
 
     func testSimulatedIDsNeverMatchRealDevices() {

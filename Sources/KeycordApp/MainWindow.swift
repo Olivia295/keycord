@@ -121,7 +121,7 @@ struct Sidebar: View {
     func row(_ d: KeyboardDevice) -> some View {
         let s = state.stats.devices[d.id]
         let clicks = d.kind.isPointer
-        return SidebarRow(title: state.deviceName(d.id), symbol: d.transport == .builtIn ? "laptopcomputer" : d.kind.symbol,
+        return SidebarRow(title: state.deviceName(d.id), symbol: d.symbol,
                    detail: rowDetail(d),
                    count: clicks ? s?.pointer?.dailyClicks[KeyStats.dayKey(Date())] ?? 0 : s?.today() ?? 0,
                    clicks: clicks,
@@ -348,7 +348,6 @@ struct SetupForm: View {
     var countingTitle: String {
         switch device?.kind {
         case .mouse?, .trackpad?: return String(localized: "Count clicks and movement")
-        case .keyboard? where device?.transport == .builtIn && device?.hasPointer == true: return String(localized: "Count keys and trackpad")
         default: return String(localized: "Count key presses")
         }
     }

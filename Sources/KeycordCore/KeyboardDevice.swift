@@ -52,6 +52,18 @@ public struct KeyboardDevice: Identifiable, Hashable, Sendable {
         return String(format: "%X.%02X", f >> 8, f & 0xFF)
     }
 
+    /// A laptop's keyboard and trackpad are one HID device; Keycord lists them apart. The keyboard
+    /// keeps the device's id (and its key counts), the trackpad gets the id with this suffix.
+    public static let trackpadSuffix = ":trackpad"
+
+    /// For a built-in trackpad's id, the id the keyboard and trackpad shared when they were one device.
+    public static func combinedID(ofTrackpad id: String) -> String? {
+        id.hasSuffix(trackpadSuffix) ? String(id.dropLast(trackpadSuffix.count)) : nil
+    }
+
+    /// SF Symbol: a laptop for the built-in keyboard, otherwise the kind's own.
+    public var symbol: String { transport == .builtIn && kind == .keyboard ? "laptopcomputer" : kind.symbol }
+
     public static func stableID(vendorID: Int, productID: Int, serial: String?, locationID: Int?) -> String {
         let base = String(format: "%04x:%04x", vendorID, productID)
         if let s = serial, !s.isEmpty { return "\(base):\(s)" }
@@ -111,23 +123,40 @@ public enum DeviceGrouper {
             let manufacturer = parts.compactMap(\.manufacturer).first
             let transport = Transport.from(ioTransport: parts.compactMap(\.transport).first,
                                            product: product, vendorID: first.vendorID, productID: first.productID)
-            devices.append(KeyboardDevice(
-                id: KeyboardDevice.stableID(vendorID: first.vendorID, productID: first.productID, serial: serial, locationID: first.locationID),
-                name: DeviceCatalog.displayName(vendorID: first.vendorID, productID: first.productID, product: product,
-                                                manufacturer: manufacturer),
-                brand: DeviceCatalog.brand(vendorID: first.vendorID, manufacturer: manufacturer, product: product),
-                vendorID: first.vendorID,
-                productID: first.productID,
-                serial: serial,
-                firmware: parts.compactMap(\.version).first,
-                transport: transport,
-                kind: DeviceCatalog.kind(vendorID: first.vendorID, product: product, usages: usages),
-                battery: battery,
-                capabilities: DeviceCatalog.capabilities(vendorID: first.vendorID, usages: usages, hasBattery: battery != nil),
-                interfaces: parts.map { HIDInterface(registryID: $0.registryID, usages: $0.usages,
-                                                     maxInputReportSize: $0.maxInput, maxFeatureReportSize: $0.maxFeature) },
-                locationID: first.locationID
-            ))
+            let id = KeyboardDevice.stableID(vendorID: first.vendorID, productID: first.productID, serial: serial,
+                                             locationID: first.locationID)
+            func device(_ parts: [RawInterface], id: String, name: String, kind: DeviceKind) -> KeyboardDevice {
+                let usages = Set(parts.flatMap(\.usages))
+                return KeyboardDevice(
+                    id: id, name: name,
+                    brand: DeviceCatalog.brand(vendorID: first.vendorID, manufacturer: manufacturer, product: product),
+                    vendorID: first.vendorID,
+                    productID: first.productID,
+                    serial: serial,
+                    firmware: parts.compactMap(\.version).first,
+                    transport: transport,
+                    kind: kind,
+                    battery: battery,
+                    capabilities: DeviceCatalog.capabilities(vendorID: first.vendorID, usages: usages, hasBattery: battery != nil),
+                    interfaces: parts.map { HIDInterface(registryID: $0.registryID, usages: $0.usages,
+                                                         maxInputReportSize: $0.maxInput, maxFeatureReportSize: $0.maxFeature) },
+                    locationID: first.locationID
+                )
+            }
+            let name = DeviceCatalog.displayName(vendorID: first.vendorID, productID: first.productID, product: product,
+                                                 manufacturer: manufacturer)
+            // A laptop's keyboard and trackpad: one HID device, two things in the hand, as in
+            // System Settings. External keyboards keep a mouse-keys or receiver interface.
+            let pointerParts = parts.filter { DeviceCatalog.isPointer(usages: Set($0.usages)) }
+            if transport == .builtIn, DeviceCatalog.isKeyboard(usages: usages), !pointerParts.isEmpty {
+                let keyboardParts = parts.filter { !DeviceCatalog.isPointer(usages: Set($0.usages)) }
+                devices.append(device(keyboardParts, id: id, name: name, kind: .keyboard))
+                devices.append(device(pointerParts, id: id + KeyboardDevice.trackpadSuffix,
+                                      name: String(localized: "Built-in Trackpad"), kind: .trackpad))
+                continue
+            }
+            devices.append(device(parts, id: id, name: name,
+                                  kind: DeviceCatalog.kind(vendorID: first.vendorID, product: product, usages: usages)))
         }
         // Stable order: external keyboards, the built-in one, mice and trackpads, security keys; by name within each.
         func rank(_ d: KeyboardDevice) -> Int {

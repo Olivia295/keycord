@@ -194,7 +194,7 @@ struct DeviceRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: device.transport == .builtIn ? "laptopcomputer" : device.kind.symbol)
+            Image(systemName: device.symbol)
                 .font(.title3)
                 .frame(width: 26)
                 .foregroundStyle(selected ? Color.accentColor : .secondary)

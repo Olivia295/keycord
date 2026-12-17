@@ -233,4 +233,42 @@ final class TravelComparisonTests: XCTestCase {
         XCTAssertEqual(Insights.travelComparison(meters: 210, locale: us), "2.0 football pitches")
         XCTAssertEqual(Insights.travelComparison(meters: 1000, locale: us), "2.5 laps of a 400 m track")
     }
+
+    func testPointerHistoryMovesToTheLaptopsOwnTrackpad() {
+        var stats = KeyStats()
+        var combined = DeviceStats()
+        combined.total = 120
+        combined.firstSeen = Date(timeIntervalSince1970: 1_000)
+        combined.appNames = ["com.apple.Safari": "Safari"]
+        var pointer = PointerStats()
+        pointer.clicks = 7
+        pointer.travelMM = 2_500
+        pointer.apps = ["com.apple.Safari": 7]
+        combined.pointer = pointer
+        stats.devices["k"] = combined
+
+        XCTAssertTrue(stats.movePointerStats(from: "k", to: "k:trackpad"))
+        XCTAssertNil(stats.devices["k"]?.pointer, "the keyboard keeps only its key counts")
+        XCTAssertEqual(stats.devices["k"]?.total, 120)
+        let trackpad = stats.devices["k:trackpad"]
+        XCTAssertEqual(trackpad?.pointer, pointer)
+        XCTAssertEqual(trackpad?.total, 0)
+        XCTAssertEqual(trackpad?.firstSeen, combined.firstSeen)
+        XCTAssertEqual(trackpad?.appNames["com.apple.Safari"], "Safari", "names for the trackpad's per-app clicks")
+
+        XCTAssertFalse(stats.movePointerStats(from: "k", to: "k:trackpad"), "nothing left to move")
+        XCTAssertFalse(stats.movePointerStats(from: "nothing", to: "x"))
+        XCTAssertNil(stats.devices["x"])
+    }
+
+    func testPointerHistoryNeverOverwritesCountsAlreadyThere() {
+        var stats = KeyStats()
+        var a = DeviceStats(), b = DeviceStats()
+        a.pointer = PointerStats(); a.pointer?.clicks = 3
+        b.pointer = PointerStats(); b.pointer?.clicks = 9
+        stats.devices = ["k": a, "k:trackpad": b]
+        XCTAssertFalse(stats.movePointerStats(from: "k", to: "k:trackpad"))
+        XCTAssertEqual(stats.devices["k:trackpad"]?.pointer?.clicks, 9)
+        XCTAssertEqual(stats.devices["k"]?.pointer?.clicks, 3)
+    }
 }

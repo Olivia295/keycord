@@ -60,7 +60,8 @@ Bottom row
 Brand
 Breaks
 Built-in
-Built-in Keyboard & Trackpad
+Built-in Keyboard
+Built-in Trackpad
 Bursts
 Busiest on %@: %@, %@ of clicks
 Busiest: %@ around %@
@@ -87,7 +88,6 @@ Connection
 Count
 Count clicks and movement
 Count key presses
-Count keys and trackpad
 Count mouse and trackpad
 Count nothing
 Count, without app or shortcuts
