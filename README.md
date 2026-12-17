@@ -188,7 +188,7 @@ python3 site/check.py     # every number and claim on the page against the sourc
 python3 site/shots.py     # re-render the screenshots from the app (--simulate), in both languages
 ```
 
-The list of recognised brands is read from `DeviceCatalog.swift`, and the version from `CHANGELOG.md`; after a release, set the version and DMG size in `site/src/release.json`. `.github/workflows/pages.yml` builds, checks and publishes the site on every push to `main` that touches it. The site loads no fonts, scripts or analytics from anywhere else.
+The keyboard you can type on at the top of the page counts with the app's own rules (finger map, finger travel, typing-speed bursts, shortcut labels), and `check.py` compares them with `Ergonomics.swift` and `StatsRecorder.swift`. The list of recognised brands is read from `DeviceCatalog.swift`, and the version from `CHANGELOG.md`; after a release, set the version and DMG size in `site/src/release.json`. `.github/workflows/pages.yml` builds, checks and publishes the site on every push to `main` that touches it. The site loads no fonts, scripts or analytics from anywhere else.
 
 ## License
 

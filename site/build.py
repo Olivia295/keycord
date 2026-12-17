@@ -8,6 +8,7 @@ table straight from Sources/KeycordCore/DeviceCatalog.swift, so the site's list 
 recognised brands is the app's own. Fails when a string is missing in one language or a
 placeholder is left unfilled.
 """
+import hashlib
 import html
 import json
 import re
@@ -75,70 +76,97 @@ def render(lang, s, release, brands):
     dmg = f"{REPO_URL}/releases/download/v{v}/Keycord-{v}.dmg"
 
     vals = {k: fill(val, tv) for k, val in s.items() if isinstance(val, str)}
+    ver = lambda f: hashlib.sha1((SITE / "assets" / f).read_bytes()).hexdigest()[:10]  # noqa: E731
     vals.update(
+        css_v=ver("site.css"), js_v=ver("site.js"),
         lang=lang, base=base, path="" if lang == "en" else "zh/", site_url=SITE_URL, repo_url=REPO_URL,
         shots=f"{base}assets/shots/{lang}/", dmg_url=dmg,
         other_lang_href="zh/" if lang == "en" else "../", other_lang_code=other["lang_code"],
         other_lang_name="简体中文" if lang == "en" else "English",
     )
 
-    bands = []
-    for i, (line, more, tone, on) in enumerate(s["care"]):
-        bands.append(
-            f'<div class="band{" is-on" if on else ""}" data-tone="{tone}">'
-            f'<div class="band__text"><p class="band__line" id="band-{i}">{line}</p>'
-            f'<p class="band__more" id="band-{i}-more">{more}</p></div>'
-            f'<button class="switch" type="button" role="switch" aria-checked="{"true" if on else "false"}" '
-            f'aria-labelledby="band-{i}" aria-describedby="band-{i}-more" data-ui></button></div>'
+    esc = html.escape
+    alt = lambda k: esc(s[k], quote=True)  # noqa: E731
+    shots = vals["shots"]
+    # One article per chapter: words, a live readout, and the same view cropped from the app.
+    crops = {
+        "heat": ("heatmap.webp", 1400, 436, "alt_heatmap", "left top"),
+        "hands": ("hands.webp", 800, 615, "alt_hands", "left 40%"),
+        "speed": ("wpm.webp", 499, 399, "alt_wpm", "center 30%"),
+        "shortcuts": ("shortcuts.webp", 720, 320, "alt_short", "left top"),
+        "pointer": ("clickgrid.webp", 1300, 658, "alt_click", "left 30%"),
+        "devices": ("odometer.webp", 820, 380, "alt_odo", "left top"),
+    }
+    readouts = {
+        "heat": (f'<dl class="read__stats"><div><dt>{s["r_presses"]}</dt><dd class="roll" data-roll="total">0</dd></div>'
+                 f'<div><dt>{s["r_keys"]}</dt><dd class="roll" data-roll="distinct">0</dd></div></dl>'
+                 f'<p class="read__label">{s["r_top"]}</p><ol class="read__top" data-top></ol>'),
+        "hands": (f'<div class="split" data-split style="--l:50%"><span><small>{s["r_left"]}</small><b data-left>–</b></span>'
+                  f'<span><small>{s["r_right"]}</small><b data-right>–</b></span></div>'
+                  f'<dl class="read__stats"><div><dt>{s["r_travel"]}</dt><dd data-travel>0</dd></div></dl>'
+                  f'<p class="read__label" data-home></p>'),
+        "speed": (f'<dl class="read__stats"><div><dt>{s["r_wpm"]}</dt><dd data-wpm>–</dd></div></dl>'
+                  f'<div class="burst" data-burst aria-hidden="true">' + "<i></i>" * 25 + '</div>'
+                  f'<p class="read__label" data-wpm-msg></p><p class="read__label" data-wpm-best></p><p class="sr" aria-live="polite" data-wpm-live></p>'),
+        "shortcuts": (f'<p class="read__label">{s["r_short"]}</p><ol class="read__short" data-short></ol>'),
+        "pointer": (f'<dl class="read__stats"><div><dt>{s["r_cursor"]}</dt><dd data-cursor>0</dd></div>'
+                    f'<div><dt>{s["r_clicks"]}</dt><dd class="roll" data-roll="clicks">0</dd></div>'
+                    f'<div><dt>{s["r_scroll"]}</dt><dd data-scroll>0</dd></div></dl>'
+                    f'<p class="read__note small">{s["r_pointer_note"]}</p>'),
+        "devices": (f'<ul class="devs"><li><span class="devs__icon devs__icon--kb" aria-hidden="true"></span><span>{s["r_device_kb"]}</span><b data-dev-keys></b></li>'
+                    f'<li><span class="devs__icon devs__icon--pt" aria-hidden="true"></span><span>{s["r_device_pointer"]}</span><b data-dev-clicks></b></li></ul>'),
+    }
+    arts, jump = [], []
+    for cid, short, title, body in s["chapters"]:
+        f_, w, h, a, pos = crops[cid]
+        arts.append(
+            f'<article class="ch" id="ch-{cid}" data-ch="{cid}" aria-labelledby="ch-{cid}-t">'
+            f'<h2 class="ch__t" id="ch-{cid}-t">{title}</h2><p class="ch__d">{body}</p>'
+            f'<div class="read" data-read="{cid}" data-sample="{esc(s["demo_tag"], quote=True)}">{readouts[cid]}</div>'
+            f'<figure class="ch__app"><img src="{shots}{f_}" width="{w}" height="{h}" style="--pos:{pos}" alt="{alt(a)}" loading="lazy">'
+            f'<figcaption>{s["in_app"]}</figcaption></figure></article>'
         )
-    vals["care_bands"] = "\n    ".join(bands)
+        jump.append(f'<a class="jump" href="#ch-{cid}" data-jump="{cid}"><span>{short}</span></a>')
+    vals["chapters_html"] = "\n    ".join(arts)
+    vals["chapter_jump"] = "".join(jump)
+    vals["sound_off"] = s["js"]["soundOff"]
 
-    tiles = []
-    for i, (title, body) in enumerate(s["hw"]):
-        tiles.append(f'<div class="mark"><h3>{title}</h3><p>{body}</p></div>')
-    vals["hw_tiles"] = "\n    ".join(tiles)
+    NOTAB, LAZY = ' tabindex="-1"', ' loading="lazy"'
+    app_files = [("hero-overview.webp", "alt_hero_overview"), ("hero-typing.webp", "alt_hero_typing"), ("hero-pointing.webp", "alt_hero_pointing")]
+    vals["app_tabs_html"] = "".join(
+        f'<button class="cap cap--small" type="button" role="tab" id="app-tab-{i}" aria-controls="app-panel-{i}" '
+        f'aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else NOTAB} data-app-tab="{i}"><span>{name}</span></button>'
+        for i, name in enumerate(s["app_tabs"])
+    )
+    vals["app_panels_html"] = "".join(
+        f'<div class="app__frame{" is-on" if i == 0 else ""}" role="tabpanel" id="app-panel-{i}" aria-labelledby="app-tab-{i}"{"" if i == 0 else " hidden"}>'
+        f'<img src="{shots}{f_}" width="1400" height="1050" alt="{alt(a)}"{LAZY}></div>'
+        for i, (f_, a) in enumerate(app_files)
+    )
+    vals["app_more_html"] = "".join(f"<li>{x}</li>" for x in s["app_more"])
+
+    vals["care_html"] = "".join(
+        f'<div class="ck{" is-lit" if on else ""}"><button class="ck__key" type="button" id="care-{i}" aria-expanded="false" aria-controls="care-{i}-more">'
+        f'<i class="led" aria-hidden="true"></i><small class="ck__state">{s["care_on"] if on else s["care_off"]}</small><span>{line}</span></button>'
+        f'<p class="ck__more" id="care-{i}-more" hidden>{more}</p></div>'
+        for i, (line, more, on) in enumerate(s["care"])
+    )
+    vals["hw_html"] = "".join(f'<div class="hw__item"><h3>{t}</h3><p>{b}</p></div>' for t, b in s["hw"])
 
     vals["privacy_kept"] = "".join(f"<li>{x}</li>" for x in s["privacy_kept"])
     vals["privacy_never"] = "".join(f"<li>{x}</li>" for x in s["privacy_never"])
 
-    vals["compare_head"] = "".join(
-        ('<th scope="col" class="is-us">' if i == 0 else '<th scope="col">') + c + "</th>" for i, c in enumerate(s["compare_cols"])
+    vals["steps_html"] = "".join(
+        f'<li class="step"><span class="kcap kcap--word">{name}</span><p>{d}</p></li>' for name, d in s["steps"]
     )
-    rows = []
-    for name, cells in s["compare_rows"]:
-        tds = []
-        for i, c in enumerate(cells):
-            cls, text = (c.split(":", 1) if re.match(r"^(yes|no):", c) else ("", c))
-            classes = " ".join(x for x in ("is-us" if i == 0 else "", cls) if x)
-            attr = (' class="' + classes + '"' if classes else "") + ' data-label="' + html.escape(s["compare_cols"][i]) + '"'
-            tds.append(f"<td{attr}>{text}</td>")
-        rows.append(f'<tr><th scope="row">{name}</th>{"".join(tds)}</tr>')
-    vals["compare_rows"] = "".join(rows)
-
-    cards = []
-    for i, (tab, q, a) in enumerate(s["faq"]):
-        open_ = i == 0
-        cards.append(
-            f'<div class="card" style="--n:{min(i, 5)}"><span class="card__tab" aria-hidden="true">{tab}</span>'
-            f'<div class="card__body"><h3><button class="card__q" type="button" aria-expanded="{"true" if open_ else "false"}" '
-            f'aria-controls="faq-{i}" id="faq-q-{i}">{q}</button></h3>'
-            f'<div class="card__a" id="faq-{i}" role="region" aria-labelledby="faq-q-{i}"{"" if open_ else " hidden"}><p>{a}</p></div></div></div>'
-        )
-    vals["faq_cards"] = "".join(cards)
-
-    steps = [{"name": n, "clause": c, "detail": d} for n, c, d in s["steps"]]
-    for i, st in enumerate(steps, 1):
-        vals[f"step{i}_n"], vals[f"step{i}_t"], vals[f"step{i}_d"] = st["name"], st["clause"], st["detail"]
-    vals["steps_json"] = json.dumps(steps, ensure_ascii=False).replace("</", "<\\/")
+    vals["faq_html"] = "".join(
+        f'<details class="q" name="faq"{" open" if i == 0 else ""}><summary>{q}</summary><div class="q__a"><p>{a}</p></div></details>'
+        for i, (q, a) in enumerate(s["faq"])
+    )
 
     vals["brands_json"] = json.dumps(brands, ensure_ascii=False).replace("</", "<\\/")
     vals["brands_foot"] = s["brands_foot"].replace("{n}", str(len(brands)))
-    vals["js_strings"] = json.dumps({
-        "count": s["try_count"], "countOne": s["try_count_one"], "countZero": s["try_count_zero"],
-        "howVendor": s["how_vendor"], "howProduct": s["how_product"], "howBoth": s["how_both"],
-        "more": s["brands_more"],
-        "captions": [s["cap_hero_overview"], s["cap_hero_typing"], s["cap_hero_pointing"]],
-    }, ensure_ascii=False).replace("</", "<\\/")
+    vals["js_strings"] = json.dumps(s["js"], ensure_ascii=False).replace("</", "<\\/")
     vals["ld_json"] = json.dumps({
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Keycord",
         "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication",

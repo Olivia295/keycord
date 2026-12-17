@@ -66,20 +66,17 @@ FACTS = [
     ("four Wooting profiles", "Switch all four", "全部四个配置文件", "README.md", r"4 hardware profiles"),
     ("remaps use hidutil", "hidutil", "hidutil", "README.md", r"macOS's own `hidutil`"),
     ("remaps removed on quit", "removed when you quit", "退出 Keycord 即移除", "README.md", r"removed when you quit"),
-    ("privacy test 1 exists", "testEncodedStatsHoldOnlyAggregates", "testEncodedStatsHoldOnlyAggregates", "Tests/KeycordCoreTests/StatsV2Tests.swift", r"func testEncodedStatsHoldOnlyAggregates"),
-    ("privacy test 2 exists", "testEncodedPointerStatsHoldOnlyAggregates", "testEncodedPointerStatsHoldOnlyAggregates", "Tests/KeycordCoreTests/PointerTests.swift", r"func testEncodedPointerStatsHoldOnlyAggregates"),
+    ("privacy tests exist (key stats)", "two of its tests", "其中两个测试", "Tests/KeycordCoreTests/StatsV2Tests.swift", r"func testEncodedStatsHoldOnlyAggregates"),
+    ("privacy tests exist (pointer stats)", "two of its tests", "其中两个测试", "Tests/KeycordCoreTests/PointerTests.swift", r"func testEncodedPointerStatsHoldOnlyAggregates"),
     ("data folder", "~/Library/Application Support/Keycord/", "~/Library/Application Support/Keycord/", "README.md", r"~/Library/Application Support/Keycord/"),
     ("Homebrew command", "brew install --cask Olivia295/tap/keycord", "brew install --cask Olivia295/tap/keycord", "README.md", r"brew install --cask Olivia295/tap/keycord"),
     ("MIT License", "MIT License", "MIT 许可证", "LICENSE", r"MIT License"),
     ("signed and notarized", "signed and notarized", "签名并经过公证", "README.md", r"signed and notarized"),
     ("export as CSV or JSON", "export as CSV or JSON", "导出为 CSV 或 JSON", "README.md", r"CSV .*or JSON"),
     ("warning triangle when no input", "warning triangle", "警告三角形", "README.md", r"warning triangle"),
-    ("comparison read on 24 November 2026", "24 November 2026", "2026 年 11 月 24 日", "docs/competitors.md", r"Researched 2026-11-24"),
-    ("Keyboard Metrics costs $4.99", "$4.99", "4.99 美元", "docs/competitors.md", r"\$4\.99, macOS 15\+"),
-    ("KeyStats has no per-keyboard view", "KeyStats", "KeyStats", "docs/competitors.md", r"It has no per-keyboard view"),
-    ("Pulse compares keyboards in Pro", "Keyboards, in Pro", "键盘，限 Pro 版", "docs/competitors.md", r"compares your typing across them\*\* \(Pro\)"),
-    ("WhatPulse uploads, has offline mode", "Uploads totals; offline mode", "上传汇总数据；有离线模式", "docs/competitors.md", r"Work Offline mode"),
-    ("press depth shown by none of the others", "Press-depth statistics", "按压深度统计", "docs/competitors.md", r"one stat none of the products above show: \*\*analog press depth\*\*"),
+    ("a burst ends after a 2-second pause", "2-second pause", "停顿 2 秒", "Sources/KeycordCore/StatsRecorder.swift", r"burstGap: TimeInterval = 2\.0"),
+    ("the menu bar item can show today's keys", "today’s keys and clicks", "今天的按键和点按", "README.md", r"The menu bar item itself can show today's keys"),
+    ("Wooting press depth", "average depth and how often you bottom out", "平均深度和触底比例", "README.md", r"(?i)press depth"),
 ]
 for name, e, z, path, pattern in FACTS:
     in_src = re.search(pattern, src(path), re.M) is not None
@@ -98,6 +95,51 @@ claim("no network code in Sources/", network == "" and "no network code" in en a
 n = len(brands_from_source())
 claim(f"brand count ({n}) matches DeviceCatalog.swift", f"These {n} are also named" in en and f"以上 {n} 个品牌" in zh)
 
+print("The page's demo counts with the app's own rules")
+js = (SITE / "assets/site.js").read_text()
+recorder = src("Sources/KeycordCore/StatsRecorder.swift")
+ergo = src("Sources/KeycordCore/Ergonomics.swift")
+for name, js_pat, swift_pat, swift in [
+    ("burst needs 25 characters", r"MIN_BURST_CHARS = 25\b", r"minBurstChars = 25\b", recorder),
+    ("burst needs 5 seconds", r"MIN_BURST_SECONDS = 5\b", r"minBurstSeconds: TimeInterval = 5\b", recorder),
+    ("burst ends after 2 seconds", r"BURST_GAP = 2\b", r"burstGap: TimeInterval = 2\.0", recorder),
+    ("key pitch 19.05 mm", r"UNIT_MM = 19\.05", r"unitMM = 19\.05", ergo),
+    ("WPM capped at 250", r"\), 250\)", r"\)\), 250\)", recorder),
+]:
+    claim(name, re.search(js_pat, js) is not None and re.search(swift_pat, swift) is not None)
+swift_fingers = dict((f, chars) for f, chars in re.findall(r'set\(\.(\w+), "([^"]+)"\)', ergo))
+js_fingers = dict((f, chars) for f, chars in re.findall(r'put\("(\w+)", "([^"]+)"\)', js))
+names = {"lp": "leftPinky", "lr": "leftRing", "lm": "leftMiddle", "li": "leftIndex", "ri": "rightIndex", "rm": "rightMiddle", "rr": "rightRing", "rp": "rightPinky"}
+claim("finger map matches Ergonomics.fingerMap", len(js_fingers) == 8 and all(swift_fingers.get(names[k]) == v for k, v in js_fingers.items()),
+      f"js={js_fingers} swift={swift_fingers}")
+# Keys without a character: the page's event codes, by the HID usage the app uses.
+USAGE = {"Escape": 0x29, "Tab": 0x2B, "CapsLock": 0x39, "ShiftLeft": 0xE1, "ControlLeft": 0xE0, "AltLeft": 0xE2,
+         "Backspace": 0x2A, "Enter": 0x28, "ShiftRight": 0xE5, "AltRight": 0xE6, "MetaLeft": 0xE3, "MetaRight": 0xE7,
+         "ArrowLeft": 0x50, "ArrowDown": 0x51, "ArrowUp": 0x52, "ArrowRight": 0x4F, "Space": 0x2C}
+swift_finger = {}
+for usages, f in re.findall(r"for u: UInt16 in \[([^\]]+)\] \{ m\[u\] = \.(\w+) \}", ergo):
+    for u in re.findall(r"0x([0-9A-F]+)", usages):
+        swift_finger[int(u, 16)] = f
+for u, f in re.findall(r"m\[0x([0-9A-F]+)\] = \.(\w+)", ergo):
+    swift_finger[int(u, 16)] = f
+names.update({"lt": "leftThumb", "rt": "rightThumb"})
+js_finger = {code: names[f] for code, f in re.findall(r'k\("(\w+)", "[^"]*", [\d.]+, F\.(\w+)\)', js) if code in USAGE}
+wrong = [c for c, u in USAGE.items() if c != "Space" and js_finger.get(c) != swift_finger.get(u)]
+claim("fingers for modifiers, arrows and editing keys match Ergonomics", not wrong, ", ".join(wrong))
+js_frow = re.search(r'const fRow = \[([^\]]+)\]', js).group(1)
+swift_frow = re.search(r"let fRow: \[Finger\] = \[([^\]]+)\]", ergo).group(1)
+claim("F-row fingers match Ergonomics", [names[x] for x in re.findall(r'"(\w+)"', js_frow)] == re.findall(r"\.(\w+)", swift_frow))
+claim("thumbs rest 0.75u in from each end of the space bar", "sp.w / 2 + 0.75" in js and "sp.w / 2 - 0.75" in js
+      and "space.width / 2 + 0.75" in ergo and "space.width / 2 - 0.75" in ergo)
+keynames = src("Sources/KeycordCore/KeyNames.swift")
+swift_named = {int(u, 16): name for u, name in re.findall(r'0x([0-9A-F]{2}): "([^"]+)"', keynames)}
+js_stored = dict(re.findall(r'(\w+): "([^"]+)"', re.search(r"const STORED = \{([^}]+)\}", js).group(1)))
+wrong = [c for c, label in js_stored.items() if swift_named.get(USAGE.get(c)) != label]
+claim("shortcut labels match KeyNames.named", len(js_stored) == 10 and not wrong, ", ".join(wrong))
+claim("shortcut modifiers in Apple's order ⌃⌥⇧⌘", re.search(r'mods\.ctrl \? "⌃".*mods\.alt \? "⌥".*mods\.shift \? "⇧".*mods\.meta \? "⌘"', js) is not None
+      and re.search(r'if ctrl \{ s \+= "⌃" \}\s*if opt \{ s \+= "⌥" \}\s*if shift \{ s \+= "⇧" \}\s*if cmd \{ s \+= "⌘" \}', recorder) is not None)
+claim("no network requests in site.js", not re.search(r"fetch\(|XMLHttpRequest|sendBeacon|WebSocket|navigator\.connection", js))
+
 print("Both languages say the same things")
 for label, pat in [("numbers", r"\d+(?:[.,]\d+)*"), ("code", r"<code[^>]*>(.*?)</code>")]:
     a = sorted(re.findall(pat, en_html if label == "code" else en))
@@ -112,7 +154,7 @@ for label, pat in [("numbers", r"\d+(?:[.,]\d+)*"), ("code", r"<code[^>]*>(.*?)<
 print("Local files and anchors")
 for name, page, base in [("en", en_html, SITE), ("zh", zh_html, SITE / "zh")]:
     ids = set(re.findall(r'\bid="([^"]+)"', page))
-    for ref in sorted(set(re.findall(r'(?:href|src)="([^"#:]+)"', page))):
+    for ref in sorted(set(re.findall(r'(?:href|src)="([^"#:?]+)(?:\?[^"]*)?"', page))):
         p = (base / ref)
         if ref.endswith("/"):
             p = p / "index.html"
