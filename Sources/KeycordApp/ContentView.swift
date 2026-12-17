@@ -33,6 +33,10 @@ struct ContentView: View {
                 PermissionBanner(state: state)
                     .padding(.horizontal, 10)
                     .padding(.bottom, 8)
+            } else if state.needsAttention {
+                StalledInputBanner()
+                    .padding(.horizontal, 10)
+                    .padding(.bottom, 8)
             }
             ForEach(state.lowBatteryDevices) { d in
                 LowBatteryBanner(name: state.deviceName(d.id), level: d.battery ?? 0)
@@ -48,13 +52,16 @@ struct ContentView: View {
                     .frame(height: 160)
             } else {
                 // A desk with many keyboards scrolls instead of growing past the screen.
-                if state.devices.count > 6 {
+                if !state.settings.menuShowDevices {
+                    EmptyView()
+                } else if state.devices.count > 6 {
                     ScrollView { deviceList }.frame(height: 6 * 50)
                 } else {
                     deviceList
                 }
 
-                if let d = state.devices.first(where: { $0.id == state.selectedID }), QuickControls.hasControls(d) {
+                if state.settings.menuShowControls,
+                   let d = state.devices.first(where: { $0.id == state.selectedID }), QuickControls.hasControls(d) {
                     Divider()
                     QuickControls(device: d, state: state, openSetup: { open(.setup) })
                         .padding(14)
@@ -100,6 +107,13 @@ struct ContentView: View {
             Spacer()
             Menu {
                 Toggle("Pause Counting", isOn: Binding(get: { state.settings.statsPaused }, set: { state.setStatsPaused($0) }))
+                if !state.settings.statsPaused {
+                    Button("Pause for 1 Hour") { state.setStatsPaused(true, until: Date().addingTimeInterval(3600)) }
+                    Button("Pause Until Tomorrow") { state.setStatsPaused(true, until: Self.tomorrow) }
+                }
+                if let app = state.lastApp, state.exclusionLevel(app.bundleID) == nil {
+                    Button("Don’t Count in \(app.name)") { state.addExcludedApp(bundleID: app.bundleID, name: app.name) }
+                }
                 Toggle("Launch at Login", isOn: Binding(get: { state.launchAtLogin }, set: { state.setLaunchAtLogin($0) }))
                 Divider()
                 Button("Overview…") { open(nil) }
@@ -117,13 +131,55 @@ struct ContentView: View {
         }
     }
 
+    /// When the next day starts (midnight, or the hour set in Settings).
+    static var tomorrow: Date {
+        let cal = Calendar.current
+        let start = cal.date(byAdding: .day, value: 1, to: KeyStats.calendarDay())!
+        return cal.date(byAdding: .hour, value: KeyStats.dayStartHour, to: start)!
+    }
+
     private var subtitle: String {
+        if state.settings.statsPaused, let until = state.settings.pausedUntil {
+            return String(localized: "Counting paused until \(until.formatted(date: .omitted, time: .shortened))")
+        }
         if state.settings.statsPaused { return String(localized: "Counting paused") }
+        if let m = state.minutesToBreak {
+            return String(localized: "\(today) · break in \(m) min", comment: "Today's counts, then minutes until the break reminder")
+        }
+        return today
+    }
+
+    private var today: String {
         guard !state.pointerDevices.isEmpty || state.todayClicks > 0 else {
             return String(localized: "\(state.todayTotal) keys today")
         }
         let keys = String(localized: "\(state.todayTotal) keys"), clicks = String(localized: "\(state.todayClicks) clicks")
         return String(localized: "\(keys) · \(clicks) today", comment: "Two counts, e.g. “1,234 keys · 56 clicks today”")
+    }
+}
+
+/// Input Monitoring is allowed, the devices are in use, yet no input reaches Keycord, even after
+/// it reopened its listeners.
+struct StalledInputBanner: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Keycord isn’t receiving input").font(.callout.weight(.medium))
+                Text("macOS moves the cursor but no longer passes the devices’ input to Keycord, so nothing is counted. Quit and reopen Keycord. If that doesn’t help, remove Keycord from Input Monitoring with −, then open it again.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Open System Settings…") {
+                    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+                        NSWorkspace.shared.open(url)
+                    }
+                }
+                .controlSize(.small)
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -200,6 +256,7 @@ struct DeviceRow: View {
                 .foregroundStyle(selected ? Color.accentColor : .secondary)
             VStack(alignment: .leading, spacing: 2) {
                 Text(state.deviceName(device.id)).font(.callout.weight(.medium)).lineLimit(1)
+                    .truncationMode(Text.TruncationMode.forDeviceName(state.deviceName(device.id))).help(state.deviceName(device.id))
                 HStack(spacing: 6) {
                     Label(device.transport.title, systemImage: device.transport.symbol)
                     if !state.isCounted(device.id) { Text("Not counted") }

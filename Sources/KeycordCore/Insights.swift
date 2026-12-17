@@ -71,7 +71,8 @@ public struct Insights: Sendable {
         let active = Set(daily.filter { $0.value > 0 }.keys)
         guard !active.isEmpty else { return (0, 0) }
         func key(_ back: Int) -> String {
-            KeyStats.dayKey(calendar.date(byAdding: .day, value: -back, to: calendar.startOfDay(for: now))!, calendar: calendar)
+            KeyStats.dayKey(calendarDay: calendar.date(byAdding: .day, value: -back, to: KeyStats.calendarDay(now, calendar: calendar))!,
+                            calendar: calendar)
         }
         var start = active.contains(key(0)) ? 0 : 1
         var current = 0

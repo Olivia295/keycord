@@ -22,3 +22,8 @@ WPM
 GHz
 Control
 Finder
+ANSI
+ISO
+JIS
+Dock
+Spotlight

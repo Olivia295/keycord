@@ -280,10 +280,10 @@ struct OverviewPage: View {
 
     func dailySeries(_ pick: (DeviceStats) -> [String: Int]) -> [(day: Date, count: Int)] {
         let cal = Calendar.current
-        let start = cal.startOfDay(for: Date())
+        let start = KeyStats.calendarDay()
         return (0..<14).reversed().map { back in
             let d = cal.date(byAdding: .day, value: -back, to: start)!
-            let k = KeyStats.dayKey(d)
+            let k = KeyStats.dayKey(calendarDay: d)
             return (d, state.stats.devices.values.reduce(0) { $0 + (pick($1)[k] ?? 0) })
         }
     }

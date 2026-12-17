@@ -6,7 +6,7 @@ Thanks for helping. Bug reports, device reports and translation fixes are as wel
 
 ```bash
 ./start.sh                                  # tests, build build/Keycord.app, open it
-.build/debug/Keycord --simulate             # 23 sample devices with demo counts; touches nothing
+.build/debug/Keycord --simulate             # 24 sample devices with demo counts; touches nothing
 swift test                                  # unit tests (fixtures are real device bytes)
 ```
 

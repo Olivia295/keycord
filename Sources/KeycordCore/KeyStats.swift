@@ -77,10 +77,10 @@ public struct DeviceStats: Codable, Equatable, Sendable {
 
     /// Last `days` days, oldest first, zero-filled.
     public func history(days: Int, now: Date = Date(), calendar: Calendar = .current) -> [(day: Date, count: Int)] {
-        let start = calendar.startOfDay(for: now)
+        let start = KeyStats.calendarDay(now, calendar: calendar)
         return (0..<days).reversed().compactMap { back in
             guard let d = calendar.date(byAdding: .day, value: -back, to: start) else { return nil }
-            return (d, daily[KeyStats.dayKey(d, calendar: calendar)] ?? 0)
+            return (d, daily[KeyStats.dayKey(calendarDay: d, calendar: calendar)] ?? 0)
         }
     }
 }
@@ -128,9 +128,27 @@ public struct KeyStats: Codable, Equatable, Sendable {
         if let device { devices[device] = nil } else { devices = [:] }
     }
 
+    /// The hour a day starts, 0–6. Presses before it count toward the day before, for people who
+    /// work past midnight. Settings sets it at launch.
+    nonisolated(unsafe) public static var dayStartHour = 0
+
+    /// The day a moment counts toward, as "yyyy-MM-dd".
     public static func dayKey(_ date: Date, calendar: Calendar = .current) -> String {
+        dayKey(calendarDay: calendarDay(date, calendar: calendar), calendar: calendar)
+    }
+
+    /// A calendar date as "yyyy-MM-dd", whatever the time of day: for walking through days.
+    public static func dayKey(calendarDay date: Date, calendar: Calendar = .current) -> String {
         let c = calendar.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    /// Midnight of the calendar day a moment counts toward. Before the start hour that is the day
+    /// before. Wall-clock hours, so daylight-saving nights need no special case.
+    public static func calendarDay(_ date: Date = Date(), calendar: Calendar = .current) -> Date {
+        let midnight = calendar.startOfDay(for: date)
+        guard dayStartHour > 0, calendar.component(.hour, from: date) < dayStartHour else { return midnight }
+        return calendar.date(byAdding: .day, value: -1, to: midnight) ?? midnight
     }
 }
 

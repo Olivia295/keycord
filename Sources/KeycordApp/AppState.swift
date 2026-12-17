@@ -34,6 +34,25 @@ struct Settings: Codable, Equatable {
     /// Remind to take a break after this many minutes of activity without a pause; 0 is off.
     var breakMinutes = 0
     var welcomeDone = false
+    /// Show Keycord in the Dock and the app switcher, not only in the menu bar.
+    var showInDock = false
+    var openHotkey: HotkeyChoice = .off
+    var pauseHotkey: HotkeyChoice = .off
+    /// Counting resumes by itself at this moment; nil while paused until turned back on.
+    var pausedUntil: Date?
+    /// 0–6: presses before this hour count toward the day before.
+    var dayStartHour = 0
+    /// One notification a day when today's key presses pass this; 0 is off.
+    var dailyKeyLimit = 0
+    /// A pause this long counts as a break and starts the reminder's count again.
+    var breakIdleMinutes = 5
+    /// Hold the break reminder while a full-screen app is in front or a call is on.
+    var breakHoldWhenBusy = true
+    /// Heatmap key shape per device id; missing means automatic.
+    var heatmapLayouts: [String: PhysicalLayout] = [:]
+    /// What the menu shows below its header.
+    var menuShowDevices = true
+    var menuShowControls = true
 
     init() {}
 
@@ -59,6 +78,17 @@ struct Settings: Codable, Equatable {
         breakMinutes = try c.decodeIfPresent(Int.self, forKey: .breakMinutes) ?? 0
         // Someone who already used Keycord has seen what it does; only new installs get the welcome.
         welcomeDone = try c.decodeIfPresent(Bool.self, forKey: .welcomeDone) ?? true
+        showInDock = try c.decodeIfPresent(Bool.self, forKey: .showInDock) ?? false
+        openHotkey = (try? c.decodeIfPresent(HotkeyChoice.self, forKey: .openHotkey)) ?? .off
+        pauseHotkey = (try? c.decodeIfPresent(HotkeyChoice.self, forKey: .pauseHotkey)) ?? .off
+        pausedUntil = try? c.decodeIfPresent(Date.self, forKey: .pausedUntil)
+        dayStartHour = min(max(try c.decodeIfPresent(Int.self, forKey: .dayStartHour) ?? 0, 0), 6)
+        dailyKeyLimit = try c.decodeIfPresent(Int.self, forKey: .dailyKeyLimit) ?? 0
+        breakIdleMinutes = try c.decodeIfPresent(Int.self, forKey: .breakIdleMinutes) ?? 5
+        breakHoldWhenBusy = try c.decodeIfPresent(Bool.self, forKey: .breakHoldWhenBusy) ?? true
+        heatmapLayouts = (try? c.decodeIfPresent([String: PhysicalLayout].self, forKey: .heatmapLayouts)) ?? [:]
+        menuShowDevices = try c.decodeIfPresent(Bool.self, forKey: .menuShowDevices) ?? true
+        menuShowControls = try c.decodeIfPresent(Bool.self, forKey: .menuShowControls) ?? true
     }
 }
 
@@ -91,6 +121,18 @@ final class AppState {
     var windowSelection: SidebarItem?
     var windowPane: DevicePane = .typing
     var launchAtLogin: Bool = SMAppService.mainApp.status == .enabled
+    /// HID input stopped arriving while the devices were in use, and restarting the listeners
+    /// did not bring it back.
+    private(set) var inputStalled = false
+    /// Shortcuts another app already uses.
+    private(set) var hotkeyTaken: Set<HotkeyAction> = []
+    /// The main window is open; Keycord is in the Dock while it is.
+    @ObservationIgnored var mainWindowOpen = false { didSet { applyDockPolicy() } }
+    @ObservationIgnored private var watchdog = InputWatchdog()
+    @ObservationIgnored private var stallRestartAt: TimeInterval?
+    @ObservationIgnored private var limitNotifiedDay: String?
+    /// A break reminder that waits for a full-screen app or a call to end.
+    @ObservationIgnored private var breakHeld = false
     /// When each keyboard was connected (this session only).
     private(set) var connectedSince: [String: Date] = [:]
     /// `Keycord --simulate`: show `SimulatedDevices` with demo counts instead of real hardware.
@@ -141,18 +183,29 @@ final class AppState {
         if simulated {
             settings.welcomeDone = true
             devicesChanged(SimulatedDevices.devices)
+            // `--heatmap iso|jis`: draw every heatmap in that key shape, for screenshots.
+            let a = CommandLine.arguments
+            if let i = a.firstIndex(of: "--heatmap"), i + 1 < a.count, let layout = PhysicalLayout(rawValue: a[i + 1]) {
+                for d in devices { settings.heatmapLayouts[d.id] = layout }
+            }
             loadDemoStats()
             return
         }
         stats = Storage.load(KeyStats.self, from: "stats.json") ?? KeyStats()
         settings = Storage.load(Settings.self, from: "settings.json") ?? Settings()
         applyDisplaySettings()
+        backUpIfDue()
+        NotificationActions.shared.install()
+        registerHotkeys()
+        applyDockPolicy()
 
         monitor.onChange = { [weak self] devices in
             MainActor.assumeIsolated { self?.devicesChanged(devices) }
         }
         monitor.start()
         devicesChanged(monitor.devices)
+        // A limit already passed today (Keycord restarted) is not announced again.
+        if settings.dailyKeyLimit > 0, todayTotal >= settings.dailyKeyLimit { limitNotifiedDay = KeyStats.dayKey(Date()) }
 
         capture.onKey = { [weak self] iface, usage, down in
             MainActor.assumeIsolated { self?.key(interface: iface, usage: usage, down: down) }
@@ -172,6 +225,8 @@ final class AppState {
         ws.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.monitor.rebuild()
+                // HID listeners can go quiet across sleep; open them again.
+                self?.restartCapture()
                 self?.reapplyAllRemaps()
                 self?.refreshProfiles()
             }
@@ -185,7 +240,10 @@ final class AppState {
         if let front = NSWorkspace.shared.frontmostApplication { appActivated(front) }
 
         timers.append(Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.saveStats() }
+            MainActor.assumeIsolated {
+                self?.saveStats()
+                self?.backUpIfDue()
+            }
         })
         // The profile can also change from the keyboard's own profile key; check occasionally.
         let t = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
@@ -198,6 +256,11 @@ final class AppState {
                 self.refreshProfiles()
                 // Pick up an Input Monitoring grant made in System Settings without a relaunch.
                 if self.access != .granted { self.refreshAccess(startIfGranted: true) }
+                if self.settings.statsPaused, let until = self.settings.pausedUntil, Date() >= until { self.setStatsPaused(false) }
+                if self.breakHeld, !BusyState.isBusy() {
+                    self.breakHeld = false
+                    self.postBreakReminder()
+                }
             }
         }
         t.tolerance = 5
@@ -327,6 +390,9 @@ final class AppState {
     /// a copy signed differently (System Settings then still shows Keycord as switched on).
     var countingBlocked: Bool { !simulated && access != .granted && !settings.statsPaused }
 
+    /// Something keeps Keycord from counting that the user should know about.
+    var needsAttention: Bool { countingBlocked || (inputStalled && !settings.statsPaused) }
+
     func refreshAccess(startIfGranted: Bool = false) {
         guard !simulated else { return }
         access = InputMonitoringAccess.current
@@ -361,6 +427,7 @@ final class AppState {
         if down {
             statsDirty = true
             noteActivity(at: now)
+            checkDailyLimit()
         }
     }
 
@@ -431,18 +498,44 @@ final class AppState {
 
     private func applyDisplaySettings() {
         Format.units = settings.units
+        KeyStats.dayStartHour = settings.dayStartHour
+        breakTimer.idleReset = Double(settings.breakIdleMinutes) * 60
         batteryWatch.threshold = settings.batteryThreshold
         batteryWatch.rearm = settings.batteryThreshold + 10
     }
 
     private func noteActivity(at time: TimeInterval) {
         guard breakTimer.activity(at: time, minutes: settings.breakMinutes) else { return }
+        // Not in the middle of a call, a presentation or a full-screen game: wait for it to end.
+        if settings.breakHoldWhenBusy, BusyState.isBusy() { breakHeld = true; return }
+        postBreakReminder()
+    }
+
+    private func postBreakReminder() {
         notify(id: "break", title: String(localized: "Time for a short break"),
-               body: String(localized: "You have been typing and clicking for \(settings.breakMinutes) minutes. Stand up, look away from the screen, stretch your hands."))
+               body: String(localized: "You have been typing and clicking for \(settings.breakMinutes) minutes. Stand up, look away from the screen, stretch your hands."),
+               category: NotificationActions.breakCategory)
+    }
+
+    /// Minutes until the next break reminder while a stretch of work is going on.
+    var minutesToBreak: Int? {
+        guard settings.breakMinutes > 0, !settings.statsPaused,
+              let s = breakTimer.remaining(at: ProcessInfo.processInfo.systemUptime, minutes: settings.breakMinutes) else { return nil }
+        return Int((s / 60).rounded(.up))
+    }
+
+    private func checkDailyLimit() {
+        let limit = settings.dailyKeyLimit
+        guard limit > 0 else { return }
+        let day = KeyStats.dayKey(Date())
+        guard limitNotifiedDay != day, todayTotal >= limit else { return }
+        limitNotifiedDay = day
+        notify(id: "limit", title: String(localized: "Today’s limit reached"),
+               body: String(localized: "Key presses today: \(todayTotal). Your limit is \(limit). A good moment to slow down."))
     }
 
     /// Posts a notification; needs a real app bundle (`swift run` has none).
-    private func notify(id: String, title: String, body: String) {
+    private func notify(id: String, title: String, body: String, category: String? = nil) {
         guard !simulated, Bundle.main.bundleURL.pathExtension == "app" else { return }
         let center = UNUserNotificationCenter.current()
         center.requestAuthorization(options: [.alert]) { granted, _ in
@@ -450,7 +543,157 @@ final class AppState {
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = body
+            if let category { content.categoryIdentifier = category }
             center.add(UNNotificationRequest(identifier: id, content: content, trigger: nil))
+        }
+    }
+
+    // MARK: Finding Keycord
+
+    func setShowInDock(_ on: Bool) { settings.showInDock = on; saveSettings(); applyDockPolicy() }
+
+    /// In the Dock while the window is open, or always if the user asked for it.
+    func applyDockPolicy() {
+        guard !simulated else { return }
+        NSApp.setActivationPolicy(settings.showInDock || mainWindowOpen ? .regular : .accessory)
+    }
+
+    func hotkey(for action: HotkeyAction) -> HotkeyChoice {
+        action == .openWindow ? settings.openHotkey : settings.pauseHotkey
+    }
+
+    func setHotkey(_ choice: HotkeyChoice, for action: HotkeyAction) {
+        switch action {
+        case .openWindow: settings.openHotkey = choice
+        case .togglePause: settings.pauseHotkey = choice
+        }
+        saveSettings()
+        registerHotkey(action)
+    }
+
+    private func registerHotkeys() {
+        guard !simulated else { return }
+        Hotkeys.shared.onPress = { [weak self] action in self?.hotkeyPressed(action) }
+        for a in HotkeyAction.allCases { registerHotkey(a) }
+    }
+
+    private func registerHotkey(_ action: HotkeyAction) {
+        guard !simulated else { return }
+        if Hotkeys.shared.set(hotkey(for: action), for: action) { hotkeyTaken.remove(action) } else { hotkeyTaken.insert(action) }
+    }
+
+    private func hotkeyPressed(_ action: HotkeyAction) {
+        switch action {
+        case .openWindow: NotificationCenter.default.post(name: .keycordOpenWindow, object: nil)
+        case .togglePause: setStatsPaused(!settings.statsPaused)
+        }
+    }
+
+    // MARK: Adaptability
+
+    func setDayStartHour(_ hour: Int) {
+        settings.dayStartHour = hour
+        applyDisplaySettings()
+        saveSettings()
+    }
+
+    func setDailyKeyLimit(_ limit: Int) {
+        settings.dailyKeyLimit = limit
+        limitNotifiedDay = limit > 0 && todayTotal >= limit ? KeyStats.dayKey(Date()) : nil
+        saveSettings()
+    }
+
+    func setBreakIdleMinutes(_ minutes: Int) {
+        settings.breakIdleMinutes = minutes
+        applyDisplaySettings()
+        saveSettings()
+    }
+
+    func setBreakHoldWhenBusy(_ on: Bool) { settings.breakHoldWhenBusy = on; saveSettings() }
+    func setMenuShowDevices(_ on: Bool) { settings.menuShowDevices = on; saveSettings() }
+    func setMenuShowControls(_ on: Bool) { settings.menuShowControls = on; saveSettings() }
+
+    /// nil: automatic.
+    func setHeatmapLayout(_ layout: PhysicalLayout?, for id: String) {
+        settings.heatmapLayouts[id] = layout
+        saveSettings()
+    }
+
+    /// The key shape a device's heatmap uses: the user's choice, else what its presses show,
+    /// else the Mac's own keyboard type for the built-in keyboard.
+    func heatmapLayout(for id: String) -> PhysicalLayout {
+        if let chosen = settings.heatmapLayouts[id] { return chosen }
+        let builtIn = devices.first { $0.id == id }?.transport == .builtIn
+        return PhysicalLayout.guess(perKey: stats.devices[id]?.perKey ?? [:], fallback: builtIn ? Self.macKeyboardType : .ansi)
+    }
+
+    func heatmapRows(for id: String) -> [[KeyboardLayout.Key]] {
+        let layout = heatmapLayout(for: id)
+        let apple = devices.first { $0.id == id }.map { $0.vendorID == 0x05AC || $0.vendorID == 0x004C } ?? false
+        return KeyboardLayout.rows(for: layout, appleISO: apple && layout == .iso)
+    }
+
+    /// The type of keyboard macOS last saw typing: ANSI, ISO or JIS.
+    static var macKeyboardType: PhysicalLayout {
+        switch Int(KBGetLayoutType(Int16(LMGetKbdType()))) {
+        case kKeyboardISO: return .iso
+        case kKeyboardJIS: return .jis
+        default: return .ansi
+        }
+    }
+
+    /// Removes an app from every per-app list. Totals stay.
+    func forgetApp(_ bundleID: String) {
+        guard stats.forgetApp(bundleID) else { return }
+        statsDirty = true
+        saveStats(force: true)
+    }
+
+    // MARK: Automatic backups
+
+    var backupFolder: URL {
+        let dir = Storage.directory.appendingPathComponent("Backups", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
+    /// Newest first.
+    var automaticBackups: [(day: String, url: URL)] {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: backupFolder.path)) ?? []
+        return AutoBackup.newestFirst(names).compactMap { n in AutoBackup.day(of: n).map { ($0, backupFolder.appendingPathComponent(n)) } }
+    }
+
+    /// One backup a day, kept for a week. An empty Keycord (a damaged file that failed to load)
+    /// is never backed up, so it cannot push good backups out.
+    func backUpIfDue() {
+        guard !simulated, stats.devices.values.contains(where: \.hasActivity) else { return }
+        let url = backupFolder.appendingPathComponent(AutoBackup.fileName())
+        guard !FileManager.default.fileExists(atPath: url.path), let data = try? backupData() else { return }
+        try? data.write(to: url, options: .atomic)
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: backupFolder.path)) ?? []
+        for old in AutoBackup.expired(names) { try? FileManager.default.removeItem(at: backupFolder.appendingPathComponent(old)) }
+    }
+
+    // MARK: Input that stops arriving
+
+    /// Closes and reopens the HID listeners (after sleep, or when input stopped arriving).
+    private func restartCapture() {
+        guard !simulated else { return }
+        capture.stop()
+        pointerCapture.stop()
+        watchdog.restarted()
+        refreshAccess(startIfGranted: true)
+    }
+
+    private func inputStopped(device: String, at time: TimeInterval) {
+        if debugPointer { debug("watchdog: no HID input from \(device) while it moves the cursor") }
+        if let last = stallRestartAt, time - last < 300 {
+            // A restart did not help: tell the user.
+            inputStalled = true
+            watchdog.restarted()
+        } else {
+            stallRestartAt = time
+            restartCapture()
         }
     }
 
@@ -522,8 +765,10 @@ final class AppState {
 
     var todayTotal: Int { keyboards.reduce(0) { $0 + (stats.devices[$1.id]?.today() ?? 0) } }
 
-    func setStatsPaused(_ paused: Bool) {
+    /// `until`: resume by itself then; nil pauses until turned back on.
+    func setStatsPaused(_ paused: Bool, until: Date? = nil) {
         settings.statsPaused = paused
+        settings.pausedUntil = paused ? until : nil
         saveSettings()
         if paused { capture.stop(); syncPointer(); syncAnalog() } else { refreshAccess(startIfGranted: true) }
     }
@@ -571,6 +816,10 @@ final class AppState {
         if interfaceToDevice[interface] == nil { monitor.rebuild() }
         guard let device = interfaceToDevice[interface] else { return }
         if debugPointer { debug("HID \(device) iface \(interface) page \(String(format: "0x%X", page))") }
+        // Only movement values (X, Y, wheel) prove a device's input arrives while it moves the
+        // cursor; a trackpad that reports clicks but not movement this way is never judged.
+        if page == 0x01 { watchdog.hid(device: device, at: ProcessInfo.processInfo.systemUptime) }
+        if inputStalled { inputStalled = false; stallRestartAt = nil }
         // Vendor pages are listened to only in --debug-pointer, to see what a device sends.
         guard page == 0x01 || page == 0x09 || page == 0x0C else { return }
         attribution.activity(device: device, at: ProcessInfo.processInfo.systemUptime)
@@ -616,6 +865,13 @@ final class AppState {
             var isScroll = false
             if case .scroll = action { isScroll = true }
             let device = attribution.device(at: time, origin: origin, isScroll: isScroll, fallbacks: fallbacks, mice: mice)
+            // macOS names the device that moved the cursor; its HID input should have arrived too.
+            let moved: Bool
+            switch action { case .move, .scroll: moved = !origin.momentum; default: moved = false }
+            if moved, let sender = origin.sender, !origin.synthesized, let named = attribution.senders[sender],
+               watchdog.screenEvent(device: named, at: time) {
+                inputStopped(device: named, at: time)
+            }
             if debugPointer {
                 let how = origin.sender.map { attribution.senders[$0] != nil ? "sender \(String($0, radix: 16))" : "unknown sender \(String($0, radix: 16))" }
                     ?? (origin.synthesized ? "posted" : origin.momentum ? "momentum" : "no sender")

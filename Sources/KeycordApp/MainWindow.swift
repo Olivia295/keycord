@@ -30,7 +30,7 @@ struct MainWindow: View {
     var body: some View {
         NavigationSplitView {
             Sidebar(state: state)
-                .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
+                .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 340)
         } detail: {
             switch state.windowSelection {
             case .overview?, nil: OverviewPage(state: state)
@@ -41,11 +41,12 @@ struct MainWindow: View {
         .frame(minWidth: 960, minHeight: 600)
         .onAppear {
             if state.windowSelection == nil { state.windowSelection = Self.defaultSelection(state) }
-            // A Dock icon and app menu while the window is open; back to menu bar only after.
-            NSApp.setActivationPolicy(.regular)
+            // A Dock icon and app menu while the window is open; back to menu bar only after,
+            // unless the user keeps Keycord in the Dock.
+            state.mainWindowOpen = true
             NSApp.activate(ignoringOtherApps: true)
         }
-        .onDisappear { NSApp.setActivationPolicy(.accessory) }
+        .onDisappear { state.mainWindowOpen = false }
         .sheet(isPresented: Binding(get: { !state.settings.welcomeDone && !state.simulated }, set: { if !$0 { state.finishWelcome() } })) {
             WelcomeSheet(state: state)
         }
@@ -105,6 +106,8 @@ struct Sidebar: View {
                     SimulationBanner(count: state.devices.count)
                 } else if state.access != .granted && !state.settings.statsPaused {
                     PermissionBanner(state: state)
+                } else if state.needsAttention {
+                    StalledInputBanner()
                 }
             }
             .padding(10)
@@ -162,7 +165,7 @@ struct SidebarRow: View {
         HStack(spacing: 8) {
             Image(systemName: symbol).frame(width: 22)
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).lineLimit(1)
+                Text(title).lineLimit(1).truncationMode(Text.TruncationMode.forDeviceName(title)).help(title)
                 if !detail.isEmpty {
                     Text(detail).font(.caption).foregroundStyle(warning ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary)).lineLimit(1)
                 }
@@ -281,6 +284,21 @@ struct SetupForm: View {
                     Text("Remap on this keyboard only")
                 } footer: {
                     Text("Applies to every keyboard of this model. Uses macOS hidutil; removed when Keycord quits.")
+                }
+            }
+
+            if device?.kind == .keyboard || (state.stats.devices[id]?.total ?? 0) > 0 {
+                Section {
+                    Picker("Key layout", selection: Binding(
+                        get: { state.settings.heatmapLayouts[id] }, set: { state.setHeatmapLayout($0, for: id) })) {
+                        Text("Automatic (\(state.heatmapLayout(for: id).title))").tag(PhysicalLayout?.none)
+                        Divider()
+                        ForEach(PhysicalLayout.allCases) { Text($0.title).tag(PhysicalLayout?.some($0)) }
+                    }
+                } header: {
+                    Text("Heatmap")
+                } footer: {
+                    Text("The shape of the keys: ANSI (US, a wide Return), ISO (most of Europe: a tall Return and a key left of Z) or JIS (Japan). Automatic goes by keys only one shape has.")
                 }
             }
 

@@ -50,7 +50,7 @@ struct StatsContent: View {
                 }
             }
             Card("Key heatmap", caption: String(localized: "Presses per key · \(Format.percent(ins.correctionRate)) of presses are corrections (⌫ / ⌦)")) {
-                Heatmap(stats: stats, color: Viz.ramp).frame(maxWidth: 620)
+                Heatmap(stats: stats, rows: state.heatmapRows(for: deviceID), color: Viz.ramp).frame(maxWidth: 620)
             }
             Card("Last 6 months", caption: calendarCaption) { CalendarHeatmap(daily: stats.daily, unit: .presses) }
             if state.stats.devices.values.filter({ $0.total > 0 }).count > 1 {
@@ -401,7 +401,7 @@ struct CalendarHeatmap: View {
 
     var body: some View {
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let today = KeyStats.calendarDay()
         // Start on the first weekday of the week 25 weeks ago.
         let weekStart = cal.dateInterval(of: .weekOfYear, for: today)?.start ?? today
         let start = cal.date(byAdding: .weekOfYear, value: -(Self.weeks - 1), to: weekStart)!
@@ -425,7 +425,7 @@ struct CalendarHeatmap: View {
                         VStack(spacing: 2) {
                             ForEach(0..<7, id: \.self) { i in
                                 let day = cal.date(byAdding: .day, value: w * 7 + i, to: start)!
-                                let v = daily[KeyStats.dayKey(day)] ?? 0
+                                let v = daily[KeyStats.dayKey(calendarDay: day)] ?? 0
                                 RoundedRectangle(cornerRadius: 2)
                                     .fill(day > today ? Color.clear : v == 0 ? Viz.empty : Viz.ramp(sqrt(Double(v) / Double(maxV))))
                                     .frame(width: cell, height: cell)

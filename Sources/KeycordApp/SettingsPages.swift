@@ -76,14 +76,40 @@ struct GeneralSettings: View {
                     Text("Imperial (ft, mi)").tag(UnitSystem.imperial)
                 }
                 Toggle("Launch at login", isOn: Binding(get: { state.launchAtLogin }, set: { state.setLaunchAtLogin($0) }))
+                Toggle("Show in the Dock", isOn: Binding(get: { state.settings.showInDock }, set: { state.setShowInDock($0) }))
+            } footer: {
+                Text("Keycord lives in the menu bar. In the Dock it is also easy to reach when the menu bar icon is hidden, for example behind the notch.")
             }
             Section {
                 Toggle("Pause counting", isOn: Binding(get: { state.settings.statsPaused }, set: { state.setStatsPaused($0) }))
                 Toggle("Count mouse and trackpad", isOn: Binding(get: { state.settings.pointerTracking }, set: { state.setPointerTracking($0) }))
+                Picker("A day starts at", selection: Binding(get: { state.settings.dayStartHour }, set: { state.setDayStartHour($0) })) {
+                    Text("Midnight").tag(0)
+                    ForEach(1...6, id: \.self) { h in
+                        Text(Calendar.current.date(bySettingHour: h, minute: 0, second: 0, of: Date())!
+                            .formatted(date: .omitted, time: .shortened)).tag(h)
+                    }
+                }
             } header: {
                 Text("Counting")
             } footer: {
-                Text("Mouse and trackpad: clicks per button, scrolling, cursor travel on screen and trackpad gestures. Each is credited to the device macOS says sent it.")
+                Text("Mouse and trackpad: clicks per button, scrolling, cursor travel on screen and trackpad gestures. Each is credited to the device macOS says sent it. If you work past midnight, a later start keeps a late evening on one day.")
+            }
+            Section {
+                ForEach(HotkeyAction.allCases, id: \.self) { action in
+                    Picker(action == .openWindow ? "Open Keycord" : "Pause or resume counting", selection: Binding(
+                        get: { state.hotkey(for: action) }, set: { state.setHotkey($0, for: action) })) {
+                        ForEach(HotkeyChoice.allCases) { Text(verbatim: $0.title(key: action.key)).tag($0) }
+                    }
+                    if state.hotkeyTaken.contains(action) {
+                        Label("Another app already uses this shortcut. Choose another one.", systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(.orange).font(.callout)
+                    }
+                }
+            } header: {
+                Text("Keyboard shortcuts")
+            } footer: {
+                Text("They work in every app and need no extra permission.")
             }
             Section {
                 LabeledContent("Input Monitoring") {
@@ -134,6 +160,15 @@ struct MenuBarSettings: View {
             } footer: {
                 Text("Counts are today’s, for all counted devices, shortened as they grow (12K). With “Icon only”, a Wooting keyboard’s active profile number is shown next to the icon.")
             }
+            Section {
+                Toggle("Devices", isOn: Binding(get: { state.settings.menuShowDevices }, set: { state.setMenuShowDevices($0) }))
+                Toggle("Controls for the selected device", isOn: Binding(
+                    get: { state.settings.menuShowControls }, set: { state.setMenuShowControls($0) }))
+            } header: {
+                Text("In the menu")
+            } footer: {
+                Text("Controls are remaps and Wooting profiles. With both off, the menu shows today’s counts and a button to open Keycord.")
+            }
         }
     }
 }
@@ -142,6 +177,7 @@ struct MenuBarSettings: View {
 
 struct PrivacySettings: View {
     @Bindable var state: AppState
+    @State private var forgetting: ExcludedApp?
 
     var body: some View {
         Form {
@@ -164,6 +200,10 @@ struct PrivacySettings: View {
                             ForEach(ExclusionLevel.allCases) { Text($0.title).tag($0) }
                         }
                         .labelsHidden().fixedSize()
+                        Button { forgetting = app } label: { Image(systemName: "trash") }
+                            .buttonStyle(.borderless)
+                            .help(Text("Delete what was counted in \(app.name)"))
+                            .accessibilityLabel(Text("Delete what was counted in \(app.name)"))
                         Button { state.removeExcludedApp(app.bundleID) } label: { Image(systemName: "minus.circle") }
                             .buttonStyle(.borderless)
                             .accessibilityLabel(Text("Remove \(app.name)"))
@@ -181,6 +221,15 @@ struct PrivacySettings: View {
                 Text("Excluded apps")
             } footer: {
                 Text("“Count nothing” leaves out every press, click and movement while the app is in front. “Count, without app or shortcuts” keeps the totals but not which app or which shortcut.")
+            }
+            .confirmationDialog(Text("Delete what was counted in \(forgetting?.name ?? "")?"), isPresented: Binding(
+                get: { forgetting != nil }, set: { if !$0 { forgetting = nil } })) {
+                Button("Delete", role: .destructive) {
+                    if let app = forgetting { state.forgetApp(app.bundleID) }
+                    forgetting = nil
+                }
+            } message: {
+                Text("The app disappears from every device’s per-app lists. Daily totals stay, because they never recorded the app.")
             }
             Section {
                 Text("Keycord stores how often each key is pressed and each button is clicked, how far the cursor and pages move, and clicks on a coarse 32 × 20 grid of each display. Never the order of keys, any text, or the cursor’s path. Nothing leaves this Mac.")
@@ -239,12 +288,30 @@ struct NotificationSettings: View {
             Section {
                 Picker("Remind me", selection: Binding(get: { state.settings.breakMinutes }, set: { state.setBreakMinutes($0) })) {
                     Text("Never").tag(0)
-                    ForEach([30, 45, 60, 90], id: \.self) { Text("After \($0) minutes").tag($0) }
+                    ForEach([20, 30, 45, 60, 90], id: \.self) { Text("After \($0) minutes").tag($0) }
                 }
+                Picker("A break is a pause of", selection: Binding(
+                    get: { state.settings.breakIdleMinutes }, set: { state.setBreakIdleMinutes($0) })) {
+                    ForEach([2, 5, 10], id: \.self) { Text("\($0) minutes or more").tag($0) }
+                }
+                .disabled(state.settings.breakMinutes == 0)
+                Toggle("Wait during calls and full-screen apps", isOn: Binding(
+                    get: { state.settings.breakHoldWhenBusy }, set: { state.setBreakHoldWhenBusy($0) }))
+                    .disabled(state.settings.breakMinutes == 0)
             } header: {
                 Text("Breaks")
             } footer: {
-                Text("Counts minutes of typing and clicking. A pause of 5 minutes or more starts the count again.")
+                Text("Counts minutes of typing and clicking. A reminder can be put off by 10 minutes from the notification. During a call (camera or microphone in use) or with a full-screen app in front, it waits until that ends.")
+            }
+            Section {
+                Picker("Notify me after", selection: Binding(get: { state.settings.dailyKeyLimit }, set: { state.setDailyKeyLimit($0) })) {
+                    Text("Never").tag(0)
+                    ForEach([5_000, 10_000, 15_000, 20_000, 30_000, 50_000], id: \.self) { Text("\($0) key presses").tag($0) }
+                }
+            } header: {
+                Text("Daily limit")
+            } footer: {
+                Text("One notification a day when today’s key presses, on all counted keyboards, pass the limit. For hands that need to take it easy.")
             }
         }
     }
@@ -270,8 +337,18 @@ struct DataSettings: View {
                         Button("Restore…") { chooseRestore() }
                     }
                 }
+                LabeledContent("Automatic backups") {
+                    let backups = state.automaticBackups
+                    Menu("Restore From") {
+                        ForEach(backups, id: \.url) { b in
+                            Button(Self.dayTitle(b.day)) { pendingRestore = try? Data(contentsOf: b.url) }
+                        }
+                    }
+                    .disabled(backups.isEmpty)
+                    .fixedSize()
+                }
             } footer: {
-                Text("A backup is one file with every statistic and setting, for keeping a copy or moving to another Mac.")
+                Text("A backup is one file with every statistic and setting, for keeping a copy or moving to another Mac. Keycord also keeps one automatic backup a day for the last 7 days, in the data folder.")
             }
             Section {
                 Button("Reset All Statistics…", role: .destructive) { confirmReset = true }
@@ -301,6 +378,15 @@ struct DataSettings: View {
         .alert("Can’t restore", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
             Button("OK") { problem = nil }
         } message: { Text(problem ?? "") }
+    }
+
+    /// "2026-12-17" -> "17 Dec 2026", in the user's format.
+    static func dayTitle(_ day: String) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.dateFormat = "yyyy-MM-dd"
+        guard let d = f.date(from: day) else { return day }
+        return d.formatted(date: .abbreviated, time: .omitted)
     }
 
     func backUp() {

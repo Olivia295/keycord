@@ -72,17 +72,11 @@ struct Backup: Codable {
 enum AppLanguage {
     static let key = "AppleLanguages"
 
-    /// Languages Keycord ships, from the .lproj folders in the app bundle.
-    static var available: [String] {
-        Bundle.main.localizations.filter { $0 != "Base" && !$0.hasPrefix("en-X") }
-            .sorted { endonym($0).localizedStandardCompare(endonym($1)) == .orderedAscending }
-    }
+    /// Languages Keycord ships, each once (the bundle lists every language twice).
+    static var available: [String] { ShippedLanguages.list(from: Bundle.main.localizations) }
 
     /// The language's name in that language: "Deutsch", "日本語", "简体中文".
-    static func endonym(_ code: String) -> String {
-        let name = Locale(identifier: code).localizedString(forIdentifier: code) ?? code
-        return name.prefix(1).uppercased() + name.dropFirst()
-    }
+    static func endonym(_ code: String) -> String { ShippedLanguages.endonym(code) }
 
     /// nil: follow the Mac's language order.
     static var chosen: String? {
@@ -125,5 +119,23 @@ enum AppLocale {
         args["AppleLocale"] = shown.replacingOccurrences(of: "-", with: "_") + region
         defaults.setVolatileDomain(args, forName: UserDefaults.argumentDomain)
         NotificationCenter.default.post(name: NSLocale.currentLocaleDidChangeNotification, object: nil)
+    }
+}
+
+extension PhysicalLayout {
+    var title: String {
+        switch self {
+        case .ansi: String(localized: "ANSI (US)")
+        case .iso: String(localized: "ISO (Europe)")
+        case .jis: String(localized: "JIS (Japan)")
+        }
+    }
+}
+
+extension Text.TruncationMode {
+    /// Twins are named "Keychron V1 #1" and "#2": cut those in the middle so the number stays.
+    /// Other long names read better cut at the end.
+    static func forDeviceName(_ name: String) -> Text.TruncationMode {
+        name.range(of: #" #\d+$"#, options: .regularExpression) != nil ? .middle : .tail
     }
 }

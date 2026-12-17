@@ -8,19 +8,19 @@
   "%@ battery": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:225"
+      "Sources/KeycordApp/MainWindow.swift:229"
     ]
   },
   "%@ battery is low": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:314"
+      "Sources/KeycordApp/AppState.swift:372"
     ]
   },
   "%@ football pitches": {
     "comment": "",
     "where": [
-      "Sources/KeycordCore/Insights.swift:109"
+      "Sources/KeycordCore/Insights.swift:110"
     ]
   },
   "%@ in all": {
@@ -33,13 +33,13 @@
   "%@ is at %@. Charge it soon.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:179"
+      "Sources/KeycordApp/ContentView.swift:235"
     ]
   },
   "%@ laps of a 400 m track": {
     "comment": "",
     "where": [
-      "Sources/KeycordCore/Insights.swift:108"
+      "Sources/KeycordCore/Insights.swift:109"
     ]
   },
   "%@ left clicks": {
@@ -51,7 +51,7 @@
   "%@ left. Charge it soon so it does not disconnect.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:315"
+      "Sources/KeycordApp/AppState.swift:373"
     ]
   },
   "%@ per active minute": {
@@ -63,26 +63,32 @@
   "%@ tennis courts": {
     "comment": "",
     "where": [
-      "Sources/KeycordCore/Insights.swift:110"
+      "Sources/KeycordCore/Insights.swift:111"
     ]
   },
   "%@ · %@ today": {
     "comment": "Two counts, e.g. “1,234 keys · 56 clicks today”",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:126",
-      "Sources/KeycordApp/MainWindow.swift:118"
+      "Sources/KeycordApp/ContentView.swift:157",
+      "Sources/KeycordApp/MainWindow.swift:121"
+    ]
+  },
+  "%@ · break in %lld min": {
+    "comment": "Today's counts, then minutes until the break reminder",
+    "where": [
+      "Sources/KeycordApp/ContentView.swift:147"
     ]
   },
   "%@ · not counted": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:138"
+      "Sources/KeycordApp/MainWindow.swift:141"
     ]
   },
   "%@: %@": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/Heatmap.swift:29",
+      "Sources/KeycordApp/Heatmap.swift:31",
       "Sources/KeycordApp/StatsView.swift:432"
     ]
   },
@@ -132,9 +138,15 @@
   "%lld clicks": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:125",
-      "Sources/KeycordApp/MainWindow.swift:117",
+      "Sources/KeycordApp/ContentView.swift:156",
+      "Sources/KeycordApp/MainWindow.swift:120",
       "Sources/KeycordApp/StatsView.swift:182"
+    ]
+  },
+  "%lld key presses": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:309"
     ]
   },
   "%lld keyboards": {
@@ -146,14 +158,14 @@
   "%lld keys": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:125",
-      "Sources/KeycordApp/MainWindow.swift:117"
+      "Sources/KeycordApp/ContentView.swift:156",
+      "Sources/KeycordApp/MainWindow.swift:120"
     ]
   },
   "%lld keys today": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:123"
+      "Sources/KeycordApp/ContentView.swift:154"
     ]
   },
   "%lld min pointing": {
@@ -166,6 +178,12 @@
     "comment": "",
     "where": [
       "Sources/KeycordApp/PointerView.swift:212"
+    ]
+  },
+  "%lld minutes or more": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:295"
     ]
   },
   "%lld pointing devices": {
@@ -198,10 +216,16 @@
       "Sources/KeycordCore/DeviceCatalog.swift:99"
     ]
   },
-  "A backup is one file with every statistic and setting, for keeping a copy or moving to another Mac.": {
+  "A backup is one file with every statistic and setting, for keeping a copy or moving to another Mac. Keycord also keeps one automatic backup a day for the last 7 days, in the data folder.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:274"
+      "Sources/KeycordApp/SettingsPages.swift:351"
+    ]
+  },
+  "A break is a pause of": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:293"
     ]
   },
   "A coarse grid of each display, filled as you click": {
@@ -210,58 +234,70 @@
       "Sources/KeycordApp/PointerView.swift:84"
     ]
   },
+  "A day starts at": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:86"
+    ]
+  },
+  "ANSI (US)": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/Customization.swift:128"
+    ]
+  },
   "Active profile": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:254"
+      "Sources/KeycordApp/MainWindow.swift:258"
     ]
   },
   "Active: %@": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:424"
+      "Sources/KeycordApp/MainWindow.swift:443"
     ]
   },
   "Add %@ with current profile": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:361"
+      "Sources/KeycordApp/ContentView.swift:418"
     ]
   },
   "Add App…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:172"
+      "Sources/KeycordApp/SettingsPages.swift:212"
     ]
   },
   "Add a name": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:261"
+      "Sources/KeycordApp/MainWindow.swift:265"
     ]
   },
   "After %lld minutes": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:242"
+      "Sources/KeycordApp/SettingsPages.swift:291"
     ]
   },
   "Alert at": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:230"
+      "Sources/KeycordApp/SettingsPages.swift:279"
     ]
   },
   "All Statistics (JSON)": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:333"
+      "Sources/KeycordApp/MainWindow.swift:352"
     ]
   },
   "All statistics for this device are deleted. This can't be undone.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:342"
+      "Sources/KeycordApp/MainWindow.swift:361"
     ]
   },
   "All time": {
@@ -274,27 +310,33 @@
   "Allowed": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:91"
+      "Sources/KeycordApp/SettingsPages.swift:117"
     ]
   },
   "Allow…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:148",
-      "Sources/KeycordApp/SettingsPages.swift:93",
-      "Sources/KeycordApp/WelcomeSheet.swift:43"
+      "Sources/KeycordApp/ContentView.swift:204",
+      "Sources/KeycordApp/SettingsPages.swift:119",
+      "Sources/KeycordApp/WelcomeSheet.swift:45"
     ]
   },
   "Already switched on there? Then this copy of Keycord is signed differently, for example after a new build. Remove Keycord from the list with −, then open it again.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:144"
+      "Sources/KeycordApp/ContentView.swift:200"
+    ]
+  },
+  "Another app already uses this shortcut. Choose another one.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:105"
     ]
   },
   "Applies to every keyboard of this model. Uses macOS hidutil; removed when Keycord quits.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:283"
+      "Sources/KeycordApp/MainWindow.swift:287"
     ]
   },
   "Apps": {
@@ -307,7 +349,19 @@
   "Asked for profile %lld, the keyboard reports %lld": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:734"
+      "Sources/KeycordApp/AppState.swift:982"
+    ]
+  },
+  "Automatic (%@)": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/MainWindow.swift:295"
+    ]
+  },
+  "Automatic backups": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:340"
     ]
   },
   "Average %@ of travel · bottomed out %@ of the time": {
@@ -319,7 +373,7 @@
   "Back Up…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:269"
+      "Sources/KeycordApp/SettingsPages.swift:336"
     ]
   },
   "Back button": {
@@ -331,14 +385,14 @@
   "Backup": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:267"
+      "Sources/KeycordApp/SettingsPages.swift:334"
     ]
   },
   "Battery": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:297",
-      "Sources/KeycordApp/SettingsPages.swift:235"
+      "Sources/KeycordApp/MainWindow.swift:316",
+      "Sources/KeycordApp/SettingsPages.swift:284"
     ]
   },
   "Bluetooth": {
@@ -362,13 +416,13 @@
   "Brand": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:290"
+      "Sources/KeycordApp/MainWindow.swift:309"
     ]
   },
   "Breaks": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:245"
+      "Sources/KeycordApp/SettingsPages.swift:302"
     ]
   },
   "Built-in": {
@@ -424,7 +478,7 @@
   "Can’t restore": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:301"
+      "Sources/KeycordApp/SettingsPages.swift:378"
     ]
   },
   "Caps Lock → Control": {
@@ -448,7 +502,13 @@
   "Choose from Applications…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:177"
+      "Sources/KeycordApp/SettingsPages.swift:217"
+    ]
+  },
+  "Click its icon at the top right of the screen. Can’t see it, behind the notch or hidden by macOS? Open Keycord again from Spotlight or Finder to bring back this window, or show it in the Dock in Settings.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/WelcomeSheet.swift:27"
     ]
   },
   "Clicked on %lld days": {
@@ -478,7 +538,7 @@
   "Clicks counted": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:318"
+      "Sources/KeycordApp/MainWindow.swift:337"
     ]
   },
   "Clicks per button": {
@@ -496,15 +556,15 @@
   "Clicks today": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:233",
+      "Sources/KeycordApp/ContentView.swift:290",
       "Sources/KeycordApp/Customization.swift:12",
-      "Sources/KeycordApp/MainWindow.swift:175"
+      "Sources/KeycordApp/MainWindow.swift:179"
     ]
   },
   "Clicks, scrolling, cursor travel and gestures are counted. Key codes sent by its buttons count as key presses.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:360"
+      "Sources/KeycordApp/MainWindow.swift:379"
     ]
   },
   "Command key": {
@@ -522,14 +582,26 @@
   "Connected": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:293",
+      "Sources/KeycordApp/MainWindow.swift:312",
       "Sources/KeycordApp/StatsView.swift:468"
     ]
   },
   "Connection": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:291"
+      "Sources/KeycordApp/MainWindow.swift:310"
+    ]
+  },
+  "Controls are remaps and Wooting profiles. With both off, the menu shows today’s counts and a button to open Keycord.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:170"
+    ]
+  },
+  "Controls for the selected device": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:165"
     ]
   },
   "Count": {
@@ -541,19 +613,19 @@
   "Count clicks and movement": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:350"
+      "Sources/KeycordApp/MainWindow.swift:369"
     ]
   },
   "Count key presses": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:351"
+      "Sources/KeycordApp/MainWindow.swift:370"
     ]
   },
   "Count mouse and trackpad": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:82"
+      "Sources/KeycordApp/SettingsPages.swift:85"
     ]
   },
   "Count nothing": {
@@ -571,45 +643,51 @@
   "Counting": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:84"
+      "Sources/KeycordApp/SettingsPages.swift:94"
     ]
   },
   "Counting needs Input Monitoring": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:137",
-      "Sources/KeycordApp/WelcomeSheet.swift:34"
+      "Sources/KeycordApp/ContentView.swift:193",
+      "Sources/KeycordApp/WelcomeSheet.swift:36"
     ]
   },
   "Counting paused": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:121",
-      "Sources/KeycordApp/MainWindow.swift:116"
+      "Sources/KeycordApp/ContentView.swift:145",
+      "Sources/KeycordApp/MainWindow.swift:119"
+    ]
+  },
+  "Counting paused until %@": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/ContentView.swift:143"
     ]
   },
   "Counting since": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:322"
+      "Sources/KeycordApp/MainWindow.swift:341"
     ]
   },
   "Counts are today’s, for all counted devices, shortened as they grow (12K). With “Icon only”, a Wooting keyboard’s active profile number is shown next to the icon.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:135"
+      "Sources/KeycordApp/SettingsPages.swift:161"
     ]
   },
   "Counts for every device are deleted. Settings stay. This can’t be undone, unless you have a backup.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:288"
+      "Sources/KeycordApp/SettingsPages.swift:365"
     ]
   },
-  "Counts minutes of typing and clicking. A pause of 5 minutes or more starts the count again.": {
+  "Counts minutes of typing and clicking. A reminder can be put off by 10 minutes from the notification. During a call (camera or microphone in use) or with a full-screen app in front, it waits until that ends.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:247"
+      "Sources/KeycordApp/SettingsPages.swift:304"
     ]
   },
   "Counts, never text": {
@@ -621,7 +699,7 @@
   "Current statistics and settings are replaced by the ones in the file.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:299"
+      "Sources/KeycordApp/SettingsPages.swift:376"
     ]
   },
   "Cursor": {
@@ -633,26 +711,32 @@
   "Cursor travel": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:319",
+      "Sources/KeycordApp/MainWindow.swift:338",
       "Sources/KeycordApp/PointerView.swift:38"
     ]
   },
   "Daily Clicks and Distances (CSV)": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:331"
+      "Sources/KeycordApp/MainWindow.swift:350"
     ]
   },
   "Daily Key Counts (CSV)": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:327"
+      "Sources/KeycordApp/MainWindow.swift:346"
     ]
   },
   "Daily clicks over the last six months": {
     "comment": "",
     "where": [
       "Sources/KeycordApp/StatsView.swift:440"
+    ]
+  },
+  "Daily limit": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:312"
     ]
   },
   "Daily presses over the last six months": {
@@ -664,14 +748,14 @@
   "Data": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:313",
+      "Sources/KeycordApp/MainWindow.swift:332",
       "Sources/KeycordApp/SettingsPages.swift:14"
     ]
   },
   "Data folder": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:264"
+      "Sources/KeycordApp/SettingsPages.swift:331"
     ]
   },
   "Day": {
@@ -687,6 +771,25 @@
       "Sources/KeycordApp/StatsView.swift:460"
     ]
   },
+  "Delete": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:227"
+    ]
+  },
+  "Delete what was counted in %@": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:205",
+      "Sources/KeycordApp/SettingsPages.swift:206"
+    ]
+  },
+  "Delete what was counted in %@?": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:225"
+    ]
+  },
   "Depth": {
     "comment": "",
     "where": [
@@ -697,8 +800,14 @@
   "Device": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:287",
+      "Sources/KeycordApp/MainWindow.swift:306",
       "Sources/KeycordApp/PointerView.swift:405"
+    ]
+  },
+  "Devices": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:164"
     ]
   },
   "Devices today": {
@@ -713,10 +822,16 @@
       "Sources/KeycordApp/PointerView.swift:122"
     ]
   },
+  "Don’t Count in %@": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/ContentView.swift:115"
+    ]
+  },
   "Don’t count while Secure Input is on": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:149"
+      "Sources/KeycordApp/SettingsPages.swift:185"
     ]
   },
   "Each keyboard, mouse and trackpad gets its own statistics, with an overview of all of them.": {
@@ -740,25 +855,25 @@
   "Excluded apps": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:181"
+      "Sources/KeycordApp/SettingsPages.swift:221"
     ]
   },
   "Exclusion": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:163"
+      "Sources/KeycordApp/SettingsPages.swift:199"
     ]
   },
   "Export": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:324"
+      "Sources/KeycordApp/MainWindow.swift:343"
     ]
   },
   "Export…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:325"
+      "Sources/KeycordApp/MainWindow.swift:344"
     ]
   },
   "Fills in as you click": {
@@ -804,7 +919,7 @@
   "Firmware": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:296"
+      "Sources/KeycordApp/MainWindow.swift:315"
     ]
   },
   "First seen": {
@@ -840,13 +955,13 @@
   "Get Started": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/WelcomeSheet.swift:52"
+      "Sources/KeycordApp/WelcomeSheet.swift:54"
     ]
   },
   "HID interfaces": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:305"
+      "Sources/KeycordApp/MainWindow.swift:324"
     ]
   },
   "Hand": {
@@ -859,6 +974,12 @@
     "comment": "",
     "where": [
       "Sources/KeycordApp/StatsView.swift:38"
+    ]
+  },
+  "Heatmap": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/MainWindow.swift:300"
     ]
   },
   "Home row": {
@@ -891,10 +1012,16 @@
       "Sources/KeycordApp/WelcomeSheet.swift:21"
     ]
   },
+  "ISO (Europe)": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/Customization.swift:129"
+    ]
+  },
   "Icon": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:127"
+      "Sources/KeycordApp/SettingsPages.swift:153"
     ]
   },
   "Icon only": {
@@ -915,6 +1042,12 @@
       "Sources/KeycordApp/SettingsPages.swift:76"
     ]
   },
+  "In the menu": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:168"
+    ]
+  },
   "Includes momentum after you lift your fingers.": {
     "comment": "",
     "where": [
@@ -924,25 +1057,31 @@
   "Input Monitoring": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:89"
+      "Sources/KeycordApp/SettingsPages.swift:115"
     ]
   },
   "Input Monitoring is allowed": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/WelcomeSheet.swift:34"
+      "Sources/KeycordApp/WelcomeSheet.swift:36"
+    ]
+  },
+  "JIS (Japan)": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/Customization.swift:130"
     ]
   },
   "Keep current": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:374"
+      "Sources/KeycordApp/ContentView.swift:431"
     ]
   },
   "Key Counts (CSV)": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:328"
+      "Sources/KeycordApp/MainWindow.swift:347"
     ]
   },
   "Key heatmap": {
@@ -951,16 +1090,28 @@
       "Sources/KeycordApp/StatsView.swift:52"
     ]
   },
+  "Key layout": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/MainWindow.swift:293"
+    ]
+  },
   "Key press heatmap": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/Heatmap.swift:37"
+      "Sources/KeycordApp/Heatmap.swift:39"
     ]
   },
   "Key presses today": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:232"
+      "Sources/KeycordApp/ContentView.swift:289"
+    ]
+  },
+  "Key presses today: %lld. Your limit is %lld. A good moment to slow down.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/AppState.swift:530"
     ]
   },
   "Keyboard": {
@@ -971,23 +1122,35 @@
       "Sources/KeycordApp/StatsView.swift:460"
     ]
   },
+  "Keyboard shortcuts": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:110"
+    ]
+  },
   "Keyboards": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:68"
+      "Sources/KeycordApp/MainWindow.swift:69"
     ]
   },
   "Keycord": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:97",
+      "Sources/KeycordApp/ContentView.swift:104",
       "Sources/KeycordApp/KeycordApp.swift:67"
     ]
   },
   "Keycord is counting. Statistics fill in as you work.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/WelcomeSheet.swift:37"
+      "Sources/KeycordApp/WelcomeSheet.swift:39"
+    ]
+  },
+  "Keycord isn’t receiving input": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/ContentView.swift:168"
     ]
   },
   "Keycord keeps counts and distances only — no text, no key order, no cursor path. Nothing leaves this Mac.": {
@@ -1008,16 +1171,40 @@
       "Sources/KeycordApp/PointerView.swift:66"
     ]
   },
+  "Keycord lives in the menu bar. In the Dock it is also easy to reach when the menu bar icon is hidden, for example behind the notch.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:81"
+    ]
+  },
   "Keycord stores how often each key is pressed and each button is clicked, how far the cursor and pages move, and clicks on a coarse 32 × 20 grid of each display. Never the order of keys, any text, or the cursor’s path. Nothing leaves this Mac.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:186"
+      "Sources/KeycordApp/SettingsPages.swift:235"
     ]
   },
   "Keycord stores only how often keys and buttons are pressed, never what you type.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:138"
+      "Sources/KeycordApp/ContentView.swift:194"
+    ]
+  },
+  "Keycord, %lld keys today": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/KeycordApp.swift:137"
+    ]
+  },
+  "Keycord, counting paused": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/KeycordApp.swift:136"
+    ]
+  },
+  "Keycord, not counting": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/KeycordApp.swift:135"
     ]
   },
   "Keys": {
@@ -1047,31 +1234,31 @@
   "L index": {
     "comment": "Chart label: left index finger; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:95"
+      "Sources/KeycordCore/Ergonomics.swift:157"
     ]
   },
   "L middle": {
     "comment": "Chart label: left middle finger; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:94"
+      "Sources/KeycordCore/Ergonomics.swift:156"
     ]
   },
   "L pinky": {
     "comment": "Chart label: left little finger; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:92"
+      "Sources/KeycordCore/Ergonomics.swift:154"
     ]
   },
   "L ring": {
     "comment": "Chart label: left ring finger; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:93"
+      "Sources/KeycordCore/Ergonomics.swift:155"
     ]
   },
   "L thumb": {
     "comment": "Chart label: left thumb; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:96"
+      "Sources/KeycordCore/Ergonomics.swift:158"
     ]
   },
   "Language": {
@@ -1108,13 +1295,13 @@
   "Last used %@": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:149"
+      "Sources/KeycordApp/MainWindow.swift:152"
     ]
   },
   "Launch at Login": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:103"
+      "Sources/KeycordApp/ContentView.swift:117"
     ]
   },
   "Launch at login": {
@@ -1126,7 +1313,7 @@
   "Layers": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:300"
+      "Sources/KeycordApp/MainWindow.swift:319"
     ]
   },
   "Left %@": {
@@ -1153,10 +1340,16 @@
       "Sources/KeycordApp/StatsView.swift:57"
     ]
   },
+  "Lives in the menu bar": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/WelcomeSheet.swift:26"
+    ]
+  },
   "Low battery alerts": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:229"
+      "Sources/KeycordApp/SettingsPages.swift:278"
     ]
   },
   "Measured on the physical display, so a big monitor counts for more than a laptop screen.": {
@@ -1186,7 +1379,7 @@
   "Mice & trackpads": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:75"
+      "Sources/KeycordApp/MainWindow.swift:76"
     ]
   },
   "Middle button": {
@@ -1195,10 +1388,16 @@
       "Sources/KeycordCore/Pointer.swift:142"
     ]
   },
+  "Midnight": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:87"
+    ]
+  },
   "More": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:116"
+      "Sources/KeycordApp/ContentView.swift:130"
     ]
   },
   "Most used ⌘ / ⌃ / ⌥ combinations": {
@@ -1213,34 +1412,35 @@
       "Sources/KeycordCore/DeviceCatalog.swift:50"
     ]
   },
-  "Mouse and trackpad: clicks per button, scrolling, cursor travel on screen and trackpad gestures. Each is credited to the device macOS says sent it.": {
+  "Mouse and trackpad: clicks per button, scrolling, cursor travel on screen and trackpad gestures. Each is credited to the device macOS says sent it. If you work past midnight, a later start keeps a late evening on one day.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:86"
+      "Sources/KeycordApp/SettingsPages.swift:96"
     ]
   },
   "Name": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:244"
+      "Sources/KeycordApp/MainWindow.swift:248"
     ]
   },
   "Names are shown in the menu bar and in statistics. They stay on this Mac.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:266"
+      "Sources/KeycordApp/MainWindow.swift:270"
     ]
   },
   "Needed only for counting keys, clicks and gestures. Detecting devices, switching profiles and remapping work without it.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:99"
+      "Sources/KeycordApp/SettingsPages.swift:125"
     ]
   },
   "Never": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:241"
+      "Sources/KeycordApp/SettingsPages.swift:290",
+      "Sources/KeycordApp/SettingsPages.swift:308"
     ]
   },
   "No account and no network. Exclude apps or pause counting at any time in Settings.": {
@@ -1252,7 +1452,7 @@
   "No apps excluded.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:156"
+      "Sources/KeycordApp/SettingsPages.swift:192"
     ]
   },
   "No clicks yet": {
@@ -1270,8 +1470,8 @@
   "No keyboard connected": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:46",
-      "Sources/KeycordApp/MainWindow.swift:70"
+      "Sources/KeycordApp/ContentView.swift:50",
+      "Sources/KeycordApp/MainWindow.swift:71"
     ]
   },
   "No rated bursts yet": {
@@ -1283,21 +1483,27 @@
   "Not connected": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:85",
-      "Sources/KeycordApp/MainWindow.swift:223",
+      "Sources/KeycordApp/MainWindow.swift:86",
+      "Sources/KeycordApp/MainWindow.swift:227",
       "Sources/KeycordApp/StatsView.swift:468"
     ]
   },
   "Not counted": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:205"
+      "Sources/KeycordApp/ContentView.swift:262"
     ]
   },
   "Notifications": {
     "comment": "",
     "where": [
       "Sources/KeycordApp/SettingsPages.swift:13"
+    ]
+  },
+  "Notify me after": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:307"
     ]
   },
   "Number row": {
@@ -1309,72 +1515,103 @@
   "OK": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:302"
+      "Sources/KeycordApp/SettingsPages.swift:379"
+    ]
+  },
+  "Off": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/Hotkeys.swift:22"
     ]
   },
   "One alert when a wireless keyboard or mouse drops to this level, and again only after it has been charged.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:237"
+      "Sources/KeycordApp/SettingsPages.swift:286"
+    ]
+  },
+  "One notification a day when today’s key presses, on all counted keyboards, pass the limit. For hands that need to take it easy.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:314"
     ]
   },
   "Open Keycord": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:68"
+      "Sources/KeycordApp/ContentView.swift:75",
+      "Sources/KeycordApp/SettingsPages.swift:100"
     ]
   },
   "Open System Settings…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:148",
-      "Sources/KeycordApp/SettingsPages.swift:93",
-      "Sources/KeycordApp/WelcomeSheet.swift:43"
+      "Sources/KeycordApp/ContentView.swift:172",
+      "Sources/KeycordApp/ContentView.swift:204",
+      "Sources/KeycordApp/SettingsPages.swift:119"
     ]
   },
   "Other apps": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:367",
-      "Sources/KeycordApp/ContentView.swift:369"
+      "Sources/KeycordApp/ContentView.swift:424",
+      "Sources/KeycordApp/ContentView.swift:426"
     ]
   },
   "Other devices": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:80"
+      "Sources/KeycordApp/MainWindow.swift:81"
     ]
   },
   "Overview": {
     "comment": "",
     "where": [
       "Sources/KeycordApp/KeycordApp.swift:75",
-      "Sources/KeycordApp/MainWindow.swift:65",
+      "Sources/KeycordApp/MainWindow.swift:66",
       "Sources/KeycordApp/PointerView.swift:254"
     ]
   },
   "Overview…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:105"
+      "Sources/KeycordApp/ContentView.swift:119"
     ]
   },
   "Pause Counting": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:102"
+      "Sources/KeycordApp/ContentView.swift:109"
+    ]
+  },
+  "Pause Until Tomorrow": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/ContentView.swift:112"
     ]
   },
   "Pause counting": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:81"
+      "Sources/KeycordApp/SettingsPages.swift:84"
+    ]
+  },
+  "Pause for 1 Hour": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/ContentView.swift:111"
+    ]
+  },
+  "Pause or resume counting": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:100"
     ]
   },
   "Per-device resets are on each device’s Setup page.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:279"
+      "Sources/KeycordApp/SettingsPages.swift:356"
     ]
   },
   "Perfectly balanced · %@ on the home row": {
@@ -1386,7 +1623,7 @@
   "Permission": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:97"
+      "Sources/KeycordApp/SettingsPages.swift:123"
     ]
   },
   "Pinch": {
@@ -1404,7 +1641,7 @@
   "Plug in a keyboard or mouse, or connect one over Bluetooth.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:47"
+      "Sources/KeycordApp/ContentView.swift:51"
     ]
   },
   "Pointer": {
@@ -1449,7 +1686,7 @@
   "Presses counted": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:315"
+      "Sources/KeycordApp/MainWindow.swift:334"
     ]
   },
   "Presses on each Wooting profile": {
@@ -1467,13 +1704,13 @@
   "Presses today": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:175"
+      "Sources/KeycordApp/MainWindow.swift:179"
     ]
   },
   "Preview": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:119"
+      "Sources/KeycordApp/SettingsPages.swift:145"
     ]
   },
   "Privacy": {
@@ -1485,29 +1722,29 @@
   "Profile": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:287",
-      "Sources/KeycordApp/ContentView.swift:337",
-      "Sources/KeycordApp/MainWindow.swift:396"
+      "Sources/KeycordApp/ContentView.swift:344",
+      "Sources/KeycordApp/ContentView.swift:394",
+      "Sources/KeycordApp/MainWindow.swift:415"
     ]
   },
   "Profile %lld": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:689",
-      "Sources/KeycordApp/ContentView.swift:342",
-      "Sources/KeycordApp/ContentView.swift:375"
+      "Sources/KeycordApp/AppState.swift:937",
+      "Sources/KeycordApp/ContentView.swift:399",
+      "Sources/KeycordApp/ContentView.swift:432"
     ]
   },
   "Profile %lld name": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:259"
+      "Sources/KeycordApp/MainWindow.swift:263"
     ]
   },
   "Profile unavailable": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:266"
+      "Sources/KeycordApp/ContentView.swift:323"
     ]
   },
   "Profiles": {
@@ -1519,37 +1756,37 @@
   "Quit Keycord": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:109"
+      "Sources/KeycordApp/ContentView.swift:123"
     ]
   },
   "R index": {
     "comment": "Chart label: right index finger; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:98"
+      "Sources/KeycordCore/Ergonomics.swift:160"
     ]
   },
   "R middle": {
     "comment": "Chart label: right middle finger; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:99"
+      "Sources/KeycordCore/Ergonomics.swift:161"
     ]
   },
   "R pinky": {
     "comment": "Chart label: right little finger; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:101"
+      "Sources/KeycordCore/Ergonomics.swift:163"
     ]
   },
   "R ring": {
     "comment": "Chart label: right ring finger; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:100"
+      "Sources/KeycordCore/Ergonomics.swift:162"
     ]
   },
   "R thumb": {
     "comment": "Chart label: right thumb; keep short",
     "where": [
-      "Sources/KeycordCore/Ergonomics.swift:97"
+      "Sources/KeycordCore/Ergonomics.swift:159"
     ]
   },
   "Rated from bursts of 25+ characters": {
@@ -1567,80 +1804,92 @@
   "Remap on this keyboard only": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:281"
+      "Sources/KeycordApp/MainWindow.swift:285"
     ]
   },
   "Remap this keyboard": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:307"
+      "Sources/KeycordApp/ContentView.swift:364"
+    ]
+  },
+  "Remind Me in 10 Minutes": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/Attention.swift:72"
     ]
   },
   "Remind me": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:240"
+      "Sources/KeycordApp/SettingsPages.swift:289"
     ]
   },
   "Remove %@": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:351",
-      "Sources/KeycordApp/SettingsPages.swift:169"
+      "Sources/KeycordApp/ContentView.swift:408",
+      "Sources/KeycordApp/SettingsPages.swift:209"
     ]
   },
   "Replace": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:292"
+      "Sources/KeycordApp/SettingsPages.swift:369"
     ]
   },
   "Replace everything with this backup?": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:290"
+      "Sources/KeycordApp/SettingsPages.swift:367"
     ]
   },
   "Reset": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:341"
+      "Sources/KeycordApp/MainWindow.swift:360"
     ]
   },
   "Reset All": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:286"
+      "Sources/KeycordApp/SettingsPages.swift:363"
     ]
   },
   "Reset All Statistics…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:277"
+      "Sources/KeycordApp/SettingsPages.swift:354"
     ]
   },
   "Reset Counts…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:338"
+      "Sources/KeycordApp/MainWindow.swift:357"
     ]
   },
   "Reset all counts for %@?": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:340"
+      "Sources/KeycordApp/MainWindow.swift:359"
     ]
   },
   "Reset all statistics?": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:285"
+      "Sources/KeycordApp/SettingsPages.swift:362"
+    ]
+  },
+  "Restore From": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:342"
     ]
   },
   "Restore…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:270"
+      "Sources/KeycordApp/SettingsPages.swift:337"
     ]
   },
   "Right %@": {
@@ -1700,13 +1949,13 @@
   "Settings": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:94"
+      "Sources/KeycordApp/MainWindow.swift:95"
     ]
   },
   "Settings: ⌘, · Overview: ⌘0": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/WelcomeSheet.swift:50"
+      "Sources/KeycordApp/WelcomeSheet.swift:52"
     ]
   },
   "Settings…": {
@@ -1725,7 +1974,7 @@
   "Setup…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:107"
+      "Sources/KeycordApp/ContentView.swift:121"
     ]
   },
   "Share": {
@@ -1743,31 +1992,37 @@
   "Show": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:124"
+      "Sources/KeycordApp/SettingsPages.swift:150"
     ]
   },
   "Show %@": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:132"
+      "Sources/KeycordApp/MainWindow.swift:135"
     ]
   },
   "Show battery level when a device runs low": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:132"
+      "Sources/KeycordApp/SettingsPages.swift:158"
     ]
   },
   "Show in Finder": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:265"
+      "Sources/KeycordApp/SettingsPages.swift:332"
+    ]
+  },
+  "Show in the Dock": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:79"
     ]
   },
   "Simulation: %lld sample devices. Nothing is saved and no keyboard is changed.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:162"
+      "Sources/KeycordApp/ContentView.swift:218"
     ]
   },
   "Smart zoom": {
@@ -1779,19 +2034,19 @@
   "Statistics are kept. Profiles and remaps come back when you plug it in.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:308"
+      "Sources/KeycordApp/MainWindow.swift:327"
     ]
   },
   "Statistics…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:106"
+      "Sources/KeycordApp/ContentView.swift:120"
     ]
   },
   "Status": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:307"
+      "Sources/KeycordApp/MainWindow.swift:326"
     ]
   },
   "Stays on this Mac": {
@@ -1815,31 +2070,31 @@
   "Switch automatically by app…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:300"
+      "Sources/KeycordApp/ContentView.swift:357"
     ]
   },
   "Switch profile automatically": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:271"
+      "Sources/KeycordApp/MainWindow.swift:275"
     ]
   },
   "Switch to the active app, then use “Add” to give it the current profile.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:273"
+      "Sources/KeycordApp/MainWindow.swift:277"
     ]
   },
   "Switches automatically in %lld apps…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:300"
+      "Sources/KeycordApp/ContentView.swift:357"
     ]
   },
   "Switching…": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/ContentView.swift:265"
+      "Sources/KeycordApp/ContentView.swift:322"
     ]
   },
   "System (%@)": {
@@ -1849,16 +2104,22 @@
       "Sources/KeycordApp/SettingsPages.swift:73"
     ]
   },
+  "The app disappears from every device’s per-app lists. Daily totals stay, because they never recorded the app.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:232"
+    ]
+  },
   "The file can’t be read.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:322"
+      "Sources/KeycordApp/SettingsPages.swift:408"
     ]
   },
   "The name is shown everywhere in Keycord. Turn counting off to leave this device out of statistics.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:362"
+      "Sources/KeycordApp/MainWindow.swift:381"
     ]
   },
   "The new language is used after Keycord restarts.": {
@@ -1867,16 +2128,28 @@
       "Sources/KeycordApp/SettingsPages.swift:69"
     ]
   },
+  "The shape of the keys: ANSI (US, a wide Return), ISO (most of Europe: a tall Return and a key left of Z) or JIS (Japan). Automatic goes by keys only one shape has.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/MainWindow.swift:302"
+    ]
+  },
+  "They work in every app and need no extra permission.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:112"
+    ]
+  },
   "This file is not a Keycord backup.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:294"
+      "Sources/KeycordApp/SettingsPages.swift:371"
     ]
   },
   "This looks like a security key. It types one-time passwords, so its presses are not counted unless you turn this on.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:358"
+      "Sources/KeycordApp/MainWindow.swift:377"
     ]
   },
   "Thumb row": {
@@ -1888,7 +2161,7 @@
   "Time for a short break": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:440"
+      "Sources/KeycordApp/AppState.swift:511"
     ]
   },
   "Today": {
@@ -1909,6 +2182,12 @@
       "Sources/KeycordApp/PointerView.swift:278"
     ]
   },
+  "Today’s limit reached": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/AppState.swift:529"
+    ]
+  },
   "Top row": {
     "comment": "",
     "where": [
@@ -1924,7 +2203,7 @@
   "Type": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:289"
+      "Sources/KeycordApp/MainWindow.swift:308"
     ]
   },
   "Typed on %lld days": {
@@ -1979,31 +2258,31 @@
   "Uptime": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:302"
+      "Sources/KeycordApp/MainWindow.swift:321"
     ]
   },
   "VIA protocol": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:299"
+      "Sources/KeycordApp/MainWindow.swift:318"
     ]
   },
   "Vendor : Product": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:295"
+      "Sources/KeycordApp/MainWindow.swift:314"
     ]
   },
   "Version": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:282"
+      "Sources/KeycordApp/SettingsPages.swift:359"
     ]
   },
   "View": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:206"
+      "Sources/KeycordApp/MainWindow.swift:210"
     ]
   },
   "WPM": {
@@ -2011,6 +2290,12 @@
     "where": [
       "Sources/KeycordApp/StatsView.swift:240",
       "Sources/KeycordApp/StatsView.swift:240"
+    ]
+  },
+  "Wait during calls and full-screen apps": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/SettingsPages.swift:298"
     ]
   },
   "Welcome to Keycord": {
@@ -2022,7 +2307,7 @@
   "What is stored": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:189"
+      "Sources/KeycordApp/SettingsPages.swift:238"
     ]
   },
   "Wheel scrolling, measured in page distance on screen.": {
@@ -2070,13 +2355,13 @@
   "Wooting profiles": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:264"
+      "Sources/KeycordApp/MainWindow.swift:268"
     ]
   },
   "You have been typing and clicking for %lld minutes. Stand up, look away from the screen, stretch your hands.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/AppState.swift:441"
+      "Sources/KeycordApp/AppState.swift:512"
     ]
   },
   "Your keyboards": {
@@ -2331,19 +2616,25 @@
   "macOS asks once. If you said no before, turn Keycord on in System Settings › Privacy & Security › Input Monitoring.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/WelcomeSheet.swift:38"
+      "Sources/KeycordApp/WelcomeSheet.swift:40"
+    ]
+  },
+  "macOS moves the cursor but no longer passes the devices’ input to Keycord, so nothing is counted. Quit and reopen Keycord. If that doesn’t help, remove Keycord from Input Monitoring with −, then open it again.": {
+    "comment": "",
+    "where": [
+      "Sources/KeycordApp/ContentView.swift:169"
     ]
   },
   "macOS reports no active mapping": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/MainWindow.swift:423"
+      "Sources/KeycordApp/MainWindow.swift:442"
     ]
   },
   "macOS turns on Secure Input while you type a password, and in apps such as Terminal when Secure Keyboard Entry is on. Presses made then are left out completely.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:152"
+      "Sources/KeycordApp/SettingsPages.swift:188"
     ]
   },
   "not connected": {
@@ -2455,7 +2746,7 @@
   "“Count nothing” leaves out every press, click and movement while the app is in front. “Count, without app or shortcuts” keeps the totals but not which app or which shortcut.": {
     "comment": "",
     "where": [
-      "Sources/KeycordApp/SettingsPages.swift:183"
+      "Sources/KeycordApp/SettingsPages.swift:223"
     ]
   }
 }

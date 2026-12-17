@@ -16,9 +16,9 @@ A small SwiftUI menu bar app that knows which keyboards, mice and trackpads are 
 
 ## What it does
 
-- **Menu bar**: quick controls only: which devices are connected, today's keys and clicks, the Wooting profile switch and the remap switches. The menu bar item itself can show today's keys, clicks or both, with a choice of icon, and a low device's battery level.
-- **Keycord window** (*Open Keycord* in the menu, ⌘O, or open the app again while it runs): an **Overview** of today across every device, then every keyboard, mouse and trackpad in a sidebar, including ones not plugged in now. Each device has a **Typing** page (keyboards), a **Pointing** page (mice, trackpads and the laptop's trackpad) and a **Setup** page (name, counting, profile names, per-app switching, remaps, device details, export, reset). ⌘0 Overview, ⌘1 Typing, ⌘2 Pointing, ⌘3 Setup, ⌘, Settings. The app shows in the Dock only while this window is open.
-- **Settings** (in the sidebar): *General* (language, units, launch at login, pausing, mouse and trackpad counting, permission), *Menu Bar*, *Privacy* (skip Secure Input, excluded apps), *Notifications* (battery threshold, break reminder) and *Data* (backup, restore, reset all). The layout follows LinearMouse and Ice; the options come from what WhatPulse, Stats, iStat Menus and LinearMouse offer (see *Settings in similar apps* in `docs/competitors.md`).
+- **Menu bar**: quick controls only: which devices are connected, today's keys and clicks, the time to the next break, the Wooting profile switch and the remap switches, pausing for an hour or until tomorrow, and *Don't Count in <app>* for the app you were just using. The menu bar item itself can show today's keys, clicks or both, with a choice of icon, and a low device's battery level; it turns into a warning triangle when Keycord gets no input. Which sections the menu shows is up to you.
+- **Keycord window** (*Open Keycord* in the menu, ⌘O, or open the app again while it runs): an **Overview** of today across every device, then every keyboard, mouse and trackpad in a sidebar, including ones not plugged in now. Each device has a **Typing** page (keyboards), a **Pointing** page (mice, trackpads and the laptop's trackpad) and a **Setup** page (name, counting, profile names, per-app switching, remaps, device details, export, reset). ⌘0 Overview, ⌘1 Typing, ⌘2 Pointing, ⌘3 Setup, ⌘, Settings. The app shows in the Dock while this window is open, or always if you turn on *Show in the Dock*. Optional global shortcuts open the window (⌃⌥⌘K, ⌥⌘K or ⌃⌥K) and pause or resume counting (the same with P).
+- **Settings** (in the sidebar): *General* (language, units, launch at login, Dock icon, pausing, mouse and trackpad counting, the hour a day starts, keyboard shortcuts, permission), *Menu Bar* (what the item and the menu show), *Privacy* (skip Secure Input, excluded apps and deleting what was counted in them), *Notifications* (battery threshold, break reminder, daily limit) and *Data* (backup, restore, automatic daily backups, reset all). The layout follows LinearMouse and Ice; the options come from what WhatPulse, Stats, iStat Menus, LinearMouse, Timing, Time Out and Stretchly offer, and from what their users ask for (see `docs/competitors.md` and `docs/ux-audit-2026-12.md`).
 - **15 languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Polski, Türkçe, Русский, Українська. Keycord follows the Mac's language, or the one picked in *Settings → General*. Numbers, percentages, hours, dates and distances use the region's format; *Units* switches distances between metric and imperial.
 
 - **Recognises keyboards**: brand, model, USB / Bluetooth / 2.4G receiver, firmware, battery. Two identical keyboards show up as two separate keyboards, numbered "#1" and "#2". The brand comes from the product name when the vendor ID is shared: Keychron K-series boards over Bluetooth report Apple's ID, Akko and MonsGeek share one, and many small brands use a chip maker's ID. Receivers and boards with generic names ("USB Receiver") get their model name from usb.ids.
@@ -28,8 +28,11 @@ A small SwiftUI menu bar app that knows which keyboards, mice and trackpads are 
 - **Per device**: rename it, turn counting off, and export its counts as CSV (daily keys, per key, daily clicks and distances) or JSON.
 - **Low battery alerts**: one notification when a wireless keyboard or mouse drops to the chosen level (5–30%, 15% by default), and another only after it has been charged; a red warning in the menu meanwhile.
 - **Excluded apps**: per app, either *Count nothing* or *Count, without app or shortcuts* (WhatPulse's two levels). Presses made while macOS Secure Input is on (password fields, Terminal's Secure Keyboard Entry) are skipped by default.
-- **Break reminder**: optional, after 30–90 minutes of typing and clicking with no pause of 5 minutes or more.
-- **Backup and restore**: one JSON file with every statistic and setting, for keeping a copy or moving to another Mac.
+- **Break reminder**: optional, after 20–90 minutes of typing and clicking with no pause of 2, 5 or 10 minutes (your choice). It waits while a call is on (camera or microphone in use) or a full-screen app is in front, and can be put off by 10 minutes from the notification. A **daily limit** sends one notification when today's key presses pass 5,000–50,000.
+- **Days that suit you**: a day can start at midnight or as late as 6:00, so a late evening stays on one day.
+- **Backup and restore**: one JSON file with every statistic and setting, for keeping a copy or moving to another Mac. Keycord also keeps one automatic backup a day for the last 7 days (`Backups` in the data folder), restorable from *Settings → Data*.
+- **Counting doesn't stop silently**: the HID listeners are reopened after sleep, and if macOS keeps moving the cursor while no input reaches Keycord, it reopens them and then says so.
+- **ANSI, ISO and JIS heatmaps**: the heatmap takes the key shape of each keyboard (a tall Return and a key left of Z on ISO, ¥, ろ, 英数 and かな on JIS), found from keys only that shape has or the Mac's own keyboard type, or set on the device's Setup page.
 - **Key labels follow your keyboard layout**: on AZERTY, QWERTZ or Dvorak the heatmap and shortcut names show your letters (⌘A on AZERTY is recorded as ⌘A, not ⌘Q). With an input method such as Pinyin or a Cyrillic layout, the Latin layout under it is used, as macOS does for shortcuts.
 - **Wooting profiles**: reads and switches the 4 hardware profiles, then reads the profile back to confirm the switch worked. It can also switch profiles automatically depending on which app is in front.
 - **VIA / QMK keyboards** (Keychron, KBDfans, Keebio and others): shows the VIA protocol version, layer count and uptime.
@@ -55,10 +58,10 @@ It runs the tests, builds `build/Keycord.app` and opens it. A keyboard icon appe
 
 Counting keys and clicks needs **Input Monitoring**. On a new install a welcome sheet explains what Keycord stores and asks for it; you can also click *Allow…* in the menu and turn on Keycord in System Settings → Privacy & Security → Input Monitoring. Mouse and trackpad counting can be turned off on its own in *Settings → General*.
 
-## Try it with 23 devices
+## Try it with 24 devices
 
 ```bash
-.build/debug/Keycord --simulate        # 23 sample devices from 11 brands, with demo counts
+.build/debug/Keycord --simulate        # 24 sample devices from 11 brands, with demo counts
 ```
 
 The sample set (`SimulatedDevices`) covers Wooting (three generations), Keychron (USB, Bluetooth, two identical boards), ZSA, MonsGeek, Logitech (Bolt receiver, MX Keys, MX Master 3S, G502), Apple (Magic Keyboard over Bluetooth and USB, Magic Mouse, Magic Trackpad, the built-in keyboard and trackpad), Razer, Corsair, HHKB, a no-name Holtek board and a YubiKey. Their IDs come from usb.ids, QMK `keyboard.json` files and the Wooting SDK; their interface layouts follow what each kind of device reports. In this mode nothing is read from or written to disk, and no keyboard or `hidutil` setting is touched.
@@ -67,7 +70,7 @@ The sample set (`SimulatedDevices`) covers Wooting (three generations), Keychron
 
 ```bash
 swift run keycordctl probe             # list keyboards, mice and trackpads, interfaces and capabilities
-swift run keycordctl probe --simulate  # the same for 23 simulated devices from 11 brands
+swift run keycordctl probe --simulate  # the same for 24 simulated devices from 11 brands
 swift run keycordctl profile           # read the active Wooting profile
 swift run keycordctl profile 2         # switch to profile 3 (0-based index) and confirm
 swift run keycordctl analog-raw 10     # read the Wooting analog interface for 10 s (press keys meanwhile)

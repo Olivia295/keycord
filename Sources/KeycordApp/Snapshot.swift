@@ -88,7 +88,7 @@ enum Snapshot {
                 if welcome {
                     WelcomeSheet(state: state)
                 } else {
-                    Sidebar(state: state).frame(width: 240)
+                    Sidebar(state: state).frame(width: 260)
                     Divider()
                     Group {
                         if setup {

@@ -34,7 +34,8 @@ no exclamation marks, no marketing.
    Lowercase tile labels (`today`, `best day`) are lowercase on purpose; follow your language's
    normal casing for such small labels.
 7. **Names in `dnt.txt` may stay as written** (Keycord, Wooting, VIA, HID, hidutil, USB, Bluetooth,
-   CSV, JSON, macOS, Mac, Finder, Logitech, Windows, WPM, Esc, Caps Lock, Control, GHz), and symbols
+   CSV, JSON, macOS, Mac, Finder, Logitech, Windows, WPM, Esc, Caps Lock, Control, GHz, ANSI, ISO, JIS,
+   Dock, Spotlight), and symbols
    (⌘ ⌥ ⌃ ⇧ ⌫ ⌦ → ·) always do. Where macOS itself uses a local name, use it: 蓝牙 / 藍牙 for
    Bluetooth, Bloq Mayús for Caps Lock in Spanish, ターミナル for Terminal. A word that is truly the
    same in your language (German "Status", Dutch key caps "Home") goes in `allowIdentical` for your

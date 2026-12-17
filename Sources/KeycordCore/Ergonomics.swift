@@ -72,11 +72,73 @@ public enum KeyboardLayout {
         }
     }
 
+    /// The heatmap's rows for a physical layout. The hand and finger statistics always use ANSI
+    /// (`rows`): fingers reach the same keys on all three.
+    public static func rows(for layout: PhysicalLayout, appleISO: Bool = false) -> [[Key]] {
+        place(layout.rowSpecs(appleISO: appleISO))
+    }
+
+    static func place(_ specs: [[(UInt16, Double, String)]]) -> [[Key]] {
+        specs.enumerated().map { y, row in
+            var x = 0.0
+            return row.map { u, w, label in
+                defer { x += w }
+                return Key(usage: u, width: w, label: label, x: x + w / 2, y: Double(y) + 0.5)
+            }
+        }
+    }
+
     public static let byUsage: [UInt16: (key: Key, row: Row)] = {
         var m: [UInt16: (Key, Row)] = [:]
         for (i, r) in rows.enumerated() { for k in r { m[k.usage] = (k, Row(rawValue: i)!) } }
         return m
     }()
+}
+
+/// The three key shapes keyboards come in: ANSI (US), ISO (most of Europe: a tall Return and a
+/// key left of Z) and JIS (Japan: ¥, ろ, 英数 and かな).
+public enum PhysicalLayout: String, Codable, CaseIterable, Identifiable, Sendable {
+    case ansi, iso, jis
+    public var id: Self { self }
+
+    func rowSpecs(appleISO: Bool) -> [[(UInt16, Double, String)]] {
+        let k = KeyboardLayout.keys
+        let ansi = KeyboardLayout.rowSpecs
+        switch self {
+        case .ansi:
+            return ansi
+        case .iso:
+            // Apple's ISO keyboards send 0x64 from the key left of 1 and 0x35 from the one left of Z.
+            let (topLeft, besideZ): (UInt16, UInt16) = appleISO ? (0x64, 0x35) : (0x35, 0x64)
+            return [
+                ansi[0],
+                [(topLeft, 1, "`")] + k("1234567890-=") + [(0x2A, 2, "⌫")],
+                [(0x2B, 1.5, "⇥")] + k("qwertyuiop[]") + [(0x28, 1.5, "⏎")],
+                [(0x39, 1.75, "⇪")] + k("asdfghjkl;'") + [(0x32, 1, "#"), (0x28, 1.25, "")],
+                [(0xE1, 1.25, "⇧"), (besideZ, 1, "<")] + k("zxcvbnm,./") + [(0xE5, 1.75, "⇧"), (0x52, 1, "↑")],
+                ansi[5],
+            ]
+        case .jis:
+            return [
+                ansi[0],
+                k("1234567890-") + [(0x2E, 1, "^"), (0x89, 1, "¥"), (0x2A, 2, "⌫")],
+                [(0x2B, 1.5, "⇥")] + k("qwertyuiop") + [(0x2F, 1, "@"), (0x30, 1, "["), (0x28, 1.5, "⏎")],
+                [(0xE0, 1.75, "⌃")] + k("asdfghjkl;") + [(0x34, 1, ":"), (0x32, 1, "]"), (0x28, 1.25, "")],
+                [(0xE1, 2, "⇧")] + k("zxcvbnm,./") + [(0x87, 1, "_"), (0xE5, 1, "⇧"), (0x52, 1, "↑")],
+                [(0x39, 1, "⇪"), (0xE2, 1, "⌥"), (0xE3, 1.25, "⌘"), (0x91, 1.25, "英数"), (0x2C, 5, ""),
+                 (0x90, 1.25, "かな"), (0xE7, 1.25, "⌘"), (0x50, 1, "←"), (0x51, 1, "↓"), (0x4F, 1, "→")],
+            ]
+        }
+    }
+
+    /// The layout a keyboard's own presses give away: JIS-only keys, then ISO-only keys, else
+    /// `fallback` (the Mac's keyboard type for its built-in keyboard, ANSI otherwise).
+    public static func guess(perKey: [UInt16: Int], fallback: PhysicalLayout = .ansi) -> PhysicalLayout {
+        func pressed(_ u: [UInt16]) -> Bool { u.contains { (perKey[$0] ?? 0) > 0 } }
+        if pressed([0x87, 0x88, 0x89, 0x8A, 0x8B, 0x90, 0x91]) { return .jis }
+        if pressed([0x64, 0x32]) { return .iso }
+        return fallback
+    }
 }
 
 public enum Hand: String, Sendable { case left, right }

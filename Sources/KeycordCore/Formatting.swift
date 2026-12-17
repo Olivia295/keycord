@@ -76,4 +76,10 @@ public struct BreakTimer: Sendable {
         self.start = t
         return true
     }
+
+    /// Seconds until the next reminder while a stretch is going on; nil after a pause.
+    public func remaining(at t: TimeInterval, minutes: Int) -> TimeInterval? {
+        guard minutes > 0, let start, let last, t - last < idleReset else { return nil }
+        return max(0, Double(minutes) * 60 - (t - start))
+    }
 }

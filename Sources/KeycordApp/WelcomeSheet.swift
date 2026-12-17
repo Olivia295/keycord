@@ -23,6 +23,8 @@ struct WelcomeSheet: View {
                       detail: "Each keyboard, mouse and trackpad gets its own statistics, with an overview of all of them.")
                 Point(symbol: "internaldrive", title: "Stays on this Mac",
                       detail: "No account and no network. Exclude apps or pause counting at any time in Settings.")
+                Point(symbol: "menubar.arrow.up.rectangle", title: "Lives in the menu bar",
+                      detail: "Click its icon at the top right of the screen. Can’t see it, behind the notch or hidden by macOS? Open Keycord again from Spotlight or Finder to bring back this window, or show it in the Dock in Settings.")
             }
 
             GroupBox {

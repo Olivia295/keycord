@@ -119,16 +119,27 @@ struct MenuBarLabelContent: View {
 
     var body: some View {
         let text = Self.text(state)
-        if text.isEmpty {
-            Image(systemName: symbol)
-        } else {
-            Label(text, systemImage: symbol).labelStyle(.titleAndIcon)
+        Group {
+            if text.isEmpty {
+                Image(systemName: symbol)
+            } else {
+                Label(text, systemImage: symbol).labelStyle(.titleAndIcon)
+            }
         }
+        // VoiceOver reads what the icon means, not the symbol's name.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityText)
+    }
+
+    var accessibilityText: String {
+        if state.needsAttention { return String(localized: "Keycord, not counting") }
+        if state.settings.statsPaused { return String(localized: "Keycord, counting paused") }
+        return String(localized: "Keycord, \(state.todayTotal) keys today")
     }
 
     var symbol: String {
         // Not counting for lack of Input Monitoring: show it here, not only inside the menu.
-        if state.countingBlocked { return "exclamationmark.triangle" }
+        if state.needsAttention { return "exclamationmark.triangle" }
         let s = state.settings.menuBarSymbol
         // The keyboard icon fills in while an external keyboard is connected, as before.
         if s == .keyboard, state.keyboards.contains(where: { $0.transport != .builtIn }) { return "keyboard.fill" }
