@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="{{lang_code}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_description}}">
+<link rel="canonical" href="{{site_url}}{{path}}">
+<link rel="alternate" hreflang="en" href="{{site_url}}">
+<link rel="alternate" hreflang="zh-Hans" href="{{site_url}}zh/">
+<link rel="alternate" hreflang="x-default" href="{{site_url}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_description}}">
+<meta property="og:url" content="{{site_url}}{{path}}">
+<meta property="og:image" content="{{site_url}}assets/og-{{lang}}.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="{{base}}assets/icon-32.png">
+<link rel="apple-touch-icon" href="{{base}}assets/icon-180.png">
+<link rel="stylesheet" href="{{base}}assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{{ld_json}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<header class="nav">
+  <a class="nav__brand" href="#top" aria-label="{{nav_home}}"><img src="{{base}}assets/icon-96.png" alt="" width="34" height="34">Keycord</a>
+  <nav class="nav__links" aria-label="{{nav_label}}">
+    <a href="#features">{{nav_features}}</a>
+    <a href="#privacy">{{nav_privacy}}</a>
+    <a href="#compare">{{nav_compare}}</a>
+    <a href="#faq">{{nav_faq}}</a>
+    <a class="nav__lang" href="{{other_lang_href}}" hreflang="{{other_lang_code}}" lang="{{other_lang_code}}">{{other_lang_name}}</a>
+  </nav>
+  <a class="cap cap--blue" href="#install"><span>{{nav_download}}</span></a>
+</header>
+
+<main id="main">
+<!-- Hero: a card beside one keycap at enormous scale -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__card">
+    <div class="hero__row" aria-hidden="true"><i class="w15"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w2"></i></div>
+    <div class="hero__body" data-reveal>
+      <img class="hero__icon" src="{{base}}assets/icon-256.png" width="104" height="104" alt="{{icon_alt}}">
+      <h1 class="display" id="hero-title">{{hero_h1}}</h1>
+      <p class="hero__sub lead">{{hero_sub}}</p>
+      <div class="hero__actions">
+        <a class="cap cap--blue" href="{{dmg_url}}"><span>{{hero_button}}</span></a>
+        <span class="hero__meta">{{hero_meta}}</span>
+      </div>
+      <p class="hero__links"><a href="#install" data-pane="brew">{{hero_link_brew}}</a><a href="{{repo_url}}">{{hero_link_github}}</a><a href="{{repo_url}}/blob/main/CHANGELOG.md">{{hero_link_changes}}</a></p>
+    </div>
+  </div>
+  <div class="hero__stage" aria-label="{{hero_stage_label}}" role="group">
+    <div class="hero__stage-top"></div>
+    <div class="hero__frames">
+      <figure class="hero__frame is-on"><img src="{{shots}}hero-overview.webp" width="1400" height="1050" alt="{{alt_hero_overview}}" fetchpriority="high"></figure>
+      <figure class="hero__frame"><img src="{{shots}}hero-typing.webp" width="1400" height="1050" alt="{{alt_hero_typing}}" loading="lazy"></figure>
+      <figure class="hero__frame"><img src="{{shots}}hero-pointing.webp" width="1400" height="1050" alt="{{alt_hero_pointing}}" loading="lazy"></figure>
+    </div>
+    <p class="hero__caption"><span><span class="hero__dots" aria-hidden="true"><b class="is-on"></b><b></b><b></b></span><span data-hero-caption>{{cap_hero_overview}}</span></span><span>{{hero_sample_note}}</span></p>
+  </div>
+</section>
+
+<!-- The live thing: type, and see only counts kept -->
+<section class="live" id="try" aria-labelledby="try-title">
+  <div class="live__grid">
+    <div class="live__text" data-reveal>
+      <h2 class="head" id="try-title">{{try_h2}}</h2>
+      <p class="lead">{{try_sub}}</p>
+      <div class="live__store" aria-live="polite">
+        <h3>{{try_store_title}}</h3>
+        <p class="live__count" data-count>{{try_count_zero}}</p>
+        <pre><code data-json>{}</code></pre>
+        <p class="live__typed">{{try_typed}}</p>
+        <button class="cap cap--small" type="button" data-clear><span>{{try_clear}}</span></button>
+      </div>
+      <p class="live__note">{{try_note}}</p>
+    </div>
+    <div class="kb" data-kb role="group" aria-label="{{try_kb_label}}"></div>
+  </div>
+</section>
+
+<!-- Every device on its own -->
+<section class="devices section wrap" id="devices" aria-labelledby="devices-title">
+  <h2 class="head" id="devices-title" data-reveal><span class="indent">{{devices_h2_a}}</span> {{devices_h2_b}}</h2>
+  <div class="devices__grid">
+    <figure class="devices__pic frame" data-reveal>
+      <img src="{{shots}}menu.webp" width="680" height="996" alt="{{alt_menu}}" loading="lazy">
+      <figcaption>{{cap_menu}}</figcaption>
+    </figure>
+    <div class="devices__body" data-reveal>
+      <p class="lead">{{devices_lead}}</p>
+      <p style="margin-top:18px">{{devices_body}}</p>
+      <div class="search">
+        <label for="brand-search">{{search_label}}</label>
+        <input id="brand-search" type="search" autocomplete="off" spellcheck="false" placeholder="{{search_placeholder}}" data-search>
+      </div>
+      <table class="brands" aria-describedby="brands-foot">
+        <thead><tr><th scope="col">{{brands_col_brand}}</th><th scope="col">{{brands_col_how}}</th><th scope="col">{{brands_col_source}}</th></tr></thead>
+        <tbody data-brands></tbody>
+      </table>
+      <p class="brands__empty" data-empty hidden>{{brands_empty}}</p>
+      <p class="brands__foot small muted" id="brands-foot" data-brands-foot>{{brands_foot}}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Close-ups on a board -->
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="board" data-reveal>
+    <div class="tile tile--head t-head"><h2 class="head" id="features-title">{{features_h2}}</h2><p>{{features_sub}}</p></div>
+    <figure class="tile t-heat"><div class="tile__pic"><img src="{{shots}}heatmap.webp" style="--pos:left top" width="1400" height="436" alt="{{alt_heatmap}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_heat_t}}</h3><p>{{f_heat_d}}</p></figcaption></figure>
+    <figure class="tile tile--blue t-wpm"><div class="tile__pic"><img src="{{shots}}wpm.webp" style="--pos:center 30%" width="499" height="399" alt="{{alt_wpm}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_wpm_t}}</h3><p>{{f_wpm_d}}</p></figcaption></figure>
+    <figure class="tile t-travel"><div class="tile__pic"><img src="{{shots}}travel.webp" style="--pos:left top" width="499" height="394" alt="{{alt_travel}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_travel_t}}</h3><p>{{f_travel_d}}</p></figcaption></figure>
+    <figure class="tile tile--orange t-click"><div class="tile__pic"><img src="{{shots}}clickgrid.webp" style="--pos:left 30%" width="1300" height="658" alt="{{alt_click}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_click_t}}</h3><p>{{f_click_d}}</p></figcaption></figure>
+    <figure class="tile t-punch"><div class="tile__pic"><img src="{{shots}}punch.webp" style="--pos:left 20%" width="1100" height="474" alt="{{alt_punch}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_punch_t}}</h3><p>{{f_punch_d}}</p></figcaption></figure>
+    <figure class="tile tile--blue t-hands"><div class="tile__pic"><img src="{{shots}}hands.webp" style="--pos:left 40%" width="800" height="615" alt="{{alt_hands}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_hands_t}}</h3><p>{{f_hands_d}}</p></figcaption></figure>
+    <figure class="tile tile--orange t-gest"><div class="tile__pic"><img src="{{shots}}gestures.webp" style="--pos:left top" width="598" height="294" alt="{{alt_gest}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_gest_t}}</h3><p>{{f_gest_d}}</p></figcaption></figure>
+    <figure class="tile tile--orange t-cursor"><div class="tile__pic"><img src="{{shots}}cursor.webp" style="--pos:left 20%" width="740" height="329" alt="{{alt_cursor}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_cursor_t}}</h3><p>{{f_cursor_d}}</p></figcaption></figure>
+    <figure class="tile t-odo"><div class="tile__pic"><img src="{{shots}}odometer.webp" style="--pos:left top" width="820" height="380" alt="{{alt_odo}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_odo_t}}</h3><p>{{f_odo_d}}</p></figcaption></figure>
+    <figure class="tile t-short"><div class="tile__pic"><img src="{{shots}}shortcuts.webp" style="--pos:left top" width="720" height="320" alt="{{alt_short}}" loading="lazy"></div><figcaption class="tile__cap"><h3>{{f_short_t}}</h3><p>{{f_short_d}}</p></figcaption></figure>
+  </div>
+</section>
+
+<!-- Sentences with switches -->
+<section class="switches section" id="care" aria-labelledby="care-title">
+  <div class="switches__head" data-reveal><h2 class="head" id="care-title">{{care_h2}}</h2><p>{{care_sub}}</p></div>
+  <div data-bands>
+    {{care_bands}}
+  </div>
+  <p class="switches__note small muted">{{care_note}}</p>
+</section>
+
+<!-- For keyboard people -->
+<section class="people" id="hardware" aria-labelledby="hardware-title">
+  <div class="marks" data-reveal>
+    <div class="mark mark--head"><h2 class="head" id="hardware-title">{{hw_h2}}</h2><p>{{hw_sub}}</p></div>
+    {{hw_tiles}}
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="privacy section" id="privacy" aria-labelledby="privacy-title" style="margin-top:var(--section)">
+  <div class="privacy__grid">
+    <div class="privacy__intro" data-reveal>
+      <h2 class="head" id="privacy-title">{{privacy_h2}}</h2>
+      <p class="lead">{{privacy_sub}}</p>
+    </div>
+    <div class="privacy__lists" data-reveal>
+      <div><h3>{{privacy_kept_t}}</h3><ul class="bullets bullets--white">{{privacy_kept}}</ul></div>
+      <div><h3>{{privacy_never_t}}</h3><ul class="bullets bullets--off">{{privacy_never}}</ul></div>
+    </div>
+    <div class="privacy__check" data-reveal>
+      <div><h3>{{privacy_check_t}}</h3><p>{{privacy_check}}</p></div>
+      <img src="{{shots}}privacy.webp" width="1100" height="688" alt="{{alt_privacy}}" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- How it works: drag through the stages -->
+<section class="steps" id="start" aria-labelledby="start-title">
+  <h2 class="sr" id="start-title">{{steps_h2}}</h2>
+  <div class="steps__words">
+    <p class="head steps__clause steps__fade" data-step-clause>{{step1_t}}</p>
+    <p class="steps__detail steps__fade" data-step-detail>{{step1_d}}</p>
+  </div>
+  <div class="steps__pics">
+    <figure class="steps__pic steps__pic--icon is-on" data-step-pic><img src="{{base}}assets/icon-512.png" alt="{{icon_alt}}" loading="lazy" width="512" height="512"></figure>
+    <figure class="steps__pic" data-step-pic><img src="{{shots}}welcome.webp" width="1000" height="898" alt="{{alt_welcome}}" loading="lazy"></figure>
+    <figure class="steps__pic" data-step-pic><img src="{{shots}}menu.webp" width="680" height="996" alt="{{alt_menu}}" loading="lazy"></figure>
+    <figure class="steps__pic" data-step-pic><img src="{{shots}}overview.webp" width="1400" height="714" alt="{{alt_overview}}" loading="lazy"></figure>
+  </div>
+  <div class="steps__control">
+    <label class="sr" for="steps-range">{{steps_range_label}}</label>
+    <input id="steps-range" type="range" min="0" max="3" step="1" value="0" data-steps-range>
+    <div class="steps__names" data-step-names>
+      <button type="button" aria-current="step">{{step1_n}}</button><button type="button">{{step2_n}}</button><button type="button">{{step3_n}}</button><button type="button">{{step4_n}}</button>
+    </div>
+  </div>
+  <script type="application/json" data-steps>{{steps_json}}</script>
+</section>
+
+<!-- Compare -->
+<section class="compare section" id="compare" aria-labelledby="compare-title">
+  <div class="compare__top" data-reveal><h2 class="head" id="compare-title">{{compare_h2}}</h2><p>{{compare_sub}}</p></div>
+  <div class="compare__scroll" tabindex="0" role="region" aria-labelledby="compare-title">
+    <table>
+      <thead><tr><th scope="col"><span class="sr">{{compare_feature}}</span></th>{{compare_head}}</tr></thead>
+      <tbody>{{compare_rows}}</tbody>
+    </table>
+  </div>
+  <p class="compare__note small muted">{{compare_note}}</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-title" style="padding-bottom:var(--section)">
+  <div class="faq__inner">
+    <h2 class="head" id="faq-title" data-reveal>{{faq_h2}}</h2>
+    <div class="cards">{{faq_cards}}</div>
+  </div>
+</section>
+
+<!-- Install -->
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="install__words" data-reveal>
+    <h2 class="display" id="install-title">{{install_h2}}</h2>
+    <p class="lead">{{install_sub}}</p>
+  </div>
+  <div class="dialog" role="group" aria-labelledby="dialog-title" data-ui data-reveal>
+    <h3 id="dialog-title"><img src="{{base}}assets/icon-96.png" alt="" width="40" height="40">{{dialog_title}}</h3>
+    <div class="seg" role="tablist" aria-label="{{dialog_seg_label}}">
+      <button type="button" role="tab" id="tab-dmg" aria-controls="pane-dmg" aria-selected="true" data-tab="dmg">{{dialog_tab_dmg}}</button>
+      <button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="false" tabindex="-1" data-tab="brew">{{dialog_tab_brew}}</button>
+    </div>
+    <div class="pane" id="pane-dmg" role="tabpanel" aria-labelledby="tab-dmg">
+      <p>{{dialog_dmg_text}}</p>
+      <a class="cap cap--blue" href="{{dmg_url}}"><span>{{dialog_dmg_button}}</span></a>
+      <p class="pane__links"><a href="{{dmg_url}}.sha256">{{dialog_checksum}}</a><a href="{{repo_url}}/releases">{{dialog_all_releases}}</a></p>
+    </div>
+    <div class="pane" id="pane-brew" role="tabpanel" aria-labelledby="tab-brew" hidden>
+      <p>{{dialog_brew_text}}</p>
+      <pre style="margin-top:14px"><code data-brew>brew install --cask Olivia295/tap/keycord</code></pre>
+      <button class="cap cap--blue" type="button" data-copy data-copied="{{dialog_copied}}"><span>{{dialog_copy}}</span></button>
+      <p class="pane__links"><span>{{dialog_brew_upgrade}}</span><a href="https://github.com/Olivia295/homebrew-tap">{{dialog_tap}}</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" aria-labelledby="foot-title">
+  <h2 class="sr" id="foot-title">Keycord</h2>
+  <div class="foot__mark" aria-hidden="true"><span><b data-l="K"></b></span><span><b data-l="e"></b></span><span><b data-l="y"></b></span><span><b data-l="c"></b></span><span><b data-l="o"></b></span><span><b data-l="r"></b></span><span><b data-l="d"></b></span></div>
+  <div class="foot__cols">
+    <div><h3>Keycord</h3><ul><li><a href="#features">{{nav_features}}</a></li><li><a href="#privacy">{{nav_privacy}}</a></li><li><a href="#compare">{{nav_compare}}</a></li><li><a href="#faq">{{nav_faq}}</a></li></ul></div>
+    <div><h3>{{foot_download}}</h3><ul><li><a href="{{dmg_url}}">{{foot_dmg}}</a></li><li><a href="#install" data-pane="brew">Homebrew</a></li><li><a href="{{repo_url}}/releases">{{dialog_all_releases}}</a></li><li><a href="{{repo_url}}/blob/main/CHANGELOG.md">{{foot_changelog}}</a></li></ul></div>
+    <div><h3>{{foot_source}}</h3><ul><li><a href="{{repo_url}}">GitHub</a></li><li><a href="{{repo_url}}/blob/main/CONTRIBUTING.md">{{foot_contributing}}</a></li><li><a href="{{repo_url}}/blob/main/SECURITY.md">{{foot_security}}</a></li><li><a href="{{repo_url}}/blob/main/docs/competitors.md">{{foot_competitors}}</a></li></ul></div>
+    <div><h3>{{foot_language}}</h3><ul><li><a href="{{base}}" hreflang="en" lang="en">English</a></li><li><a href="{{base}}zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></div>
+    <p class="foot__about">{{foot_about}}</p>
+  </div>
+  <div class="foot__last"><span>{{foot_license}}</span><a class="cap cap--small" href="#top"><span>{{foot_top}}</span></a></div>
+</footer>
+
+<script type="application/json" data-brand-data>{{brands_json}}</script>
+<script type="application/json" data-i18n>{{js_strings}}</script>
+<script src="{{base}}assets/site.js" defer></script>
+</body>
+</html>

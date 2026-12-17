@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keycord: statistics for every keyboard, mouse and trackpad on your Mac</title>
+<meta name="description" content="Keycord is a free, open-source menu bar app for Mac. It counts keys, clicks, cursor travel and scrolling for each keyboard, mouse and trackpad on its own, and stores counts only, never what you type.">
+<link rel="canonical" href="https://olivia295.github.io/keycord/">
+<link rel="alternate" hreflang="en" href="https://olivia295.github.io/keycord/">
+<link rel="alternate" hreflang="zh-Hans" href="https://olivia295.github.io/keycord/zh/">
+<link rel="alternate" hreflang="x-default" href="https://olivia295.github.io/keycord/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keycord: statistics for every keyboard, mouse and trackpad on your Mac">
+<meta property="og:description" content="Keycord is a free, open-source menu bar app for Mac. It counts keys, clicks, cursor travel and scrolling for each keyboard, mouse and trackpad on its own, and stores counts only, never what you type.">
+<meta property="og:url" content="https://olivia295.github.io/keycord/">
+<meta property="og:image" content="https://olivia295.github.io/keycord/assets/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Keycord", "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.1.0", "description": "Keycord is a free, open-source menu bar app for Mac. It counts keys, clicks, cursor travel and scrolling for each keyboard, mouse and trackpad on its own, and stores counts only, never what you type.", "url": "https://olivia295.github.io/keycord/", "downloadUrl": "https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav__brand" href="#top" aria-label="Keycord, back to the top"><img src="assets/icon-96.png" alt="" width="34" height="34">Keycord</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#compare">Compare</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav__lang" href="zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+  </nav>
+  <a class="cap cap--blue" href="#install"><span>Download</span></a>
+</header>
+
+<main id="main">
+<!-- Hero: a card beside one keycap at enormous scale -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__card">
+    <div class="hero__row" aria-hidden="true"><i class="w15"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w2"></i></div>
+    <div class="hero__body" data-reveal>
+      <img class="hero__icon" src="assets/icon-256.png" width="104" height="104" alt="Keycord's icon: a white keycap with a small bar chart on top">
+      <h1 class="display" id="hero-title">Every key and click, counted</h1>
+      <p class="hero__sub lead">Keycord is a free menu bar app for Mac. It keeps separate statistics for every keyboard, mouse and trackpad you use, and stores counts only, never what you type.</p>
+      <div class="hero__actions">
+        <a class="cap cap--blue" href="https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg"><span>Download for Mac</span></a>
+        <span class="hero__meta">Version 1.1.0 · 4 MB · macOS 14 or later<br>Apple silicon and Intel · signed and notarized</span>
+      </div>
+      <p class="hero__links"><a href="#install" data-pane="brew">Install with Homebrew</a><a href="https://github.com/Olivia295/keycord">Source on GitHub</a><a href="https://github.com/Olivia295/keycord/blob/main/CHANGELOG.md">What’s new in 1.1.0</a></p>
+    </div>
+  </div>
+  <div class="hero__stage" aria-label="Screens from the Keycord app" role="group">
+    <div class="hero__stage-top"></div>
+    <div class="hero__frames">
+      <figure class="hero__frame is-on"><img src="assets/shots/en/hero-overview.webp" width="1400" height="1050" alt="Keycord's Overview: 42,024 keys and 816 clicks today, cursor travel and scrolling, how active minutes split between typing and pointing, and keys and clicks per day for two weeks" fetchpriority="high"></figure>
+      <figure class="hero__frame"><img src="assets/shots/en/hero-typing.webp" width="1400" height="1050" alt="A keyboard's Typing page: today's keys, all-time total, streak, best day and typical words per minute, a 7 by 24 punch card and the hands and fingers chart" loading="lazy"></figure>
+      <figure class="hero__frame"><img src="assets/shots/en/hero-pointing.webp" width="1400" height="1050" alt="A trackpad's Pointing page: clicks today, cursor travel and scrolling, a punch card of when you click, and clicks per button" loading="lazy"></figure>
+    </div>
+    <p class="hero__caption"><span><span class="hero__dots" aria-hidden="true"><b class="is-on"></b><b></b><b></b></span><span data-hero-caption>Overview: today across every device</span></span><span>Keycord 1.1.0 with its 24 sample devices</span></p>
+  </div>
+</section>
+
+<!-- The live thing: type, and see only counts kept -->
+<section class="live" id="try" aria-labelledby="try-title">
+  <div class="live__grid">
+    <div class="live__text" data-reveal>
+      <h2 class="head" id="try-title">Type something here</h2>
+      <p class="lead">This keyboard counts the way Keycord does. Press a few keys, then look at what it keeps: how often each key went down. Not the words, not their order.</p>
+      <div class="live__store" aria-live="polite">
+        <h3>What Keycord would save</h3>
+        <p class="live__count" data-count>No presses yet. Start typing, or tap the keys.</p>
+        <pre><code data-json>{}</code></pre>
+        <p class="live__typed">What you typed: <s>not stored, so it can’t be shown</s></p>
+        <button class="cap cap--small" type="button" data-clear><span>Clear</span></button>
+      </div>
+      <p class="live__note">This demo runs only in your browser and sends nothing. Keycord keeps these counts for each keyboard separately, and the same kind of totals for every mouse button.</p>
+    </div>
+    <div class="kb" data-kb role="group" aria-label="Keyboard. Typing or tapping lights up the keys you press."></div>
+  </div>
+</section>
+
+<!-- Every device on its own -->
+<section class="devices section wrap" id="devices" aria-labelledby="devices-title">
+  <h2 class="head" id="devices-title" data-reveal><span class="indent">Each keyboard, mouse</span> and trackpad on its own</h2>
+  <div class="devices__grid">
+    <figure class="devices__pic frame" data-reveal>
+      <img src="assets/shots/en/menu.webp" width="680" height="996" alt="Keycord's menu: connected keyboards with their connection, battery and today's key count, and switches to remap the selected keyboard" loading="lazy">
+      <figcaption>The menu bar menu, with Keycord’s sample devices</figcaption>
+    </figure>
+    <div class="devices__body" data-reveal>
+      <p class="lead">Keycord names what’s connected: brand, model, USB, Bluetooth or a 2.4 GHz receiver, and battery. Each device gets its own pages.</p>
+      <p style="margin-top:18px">Two identical keyboards show up as #1 and #2. A MacBook’s keyboard and trackpad are two devices, as in System Settings. A security key like a YubiKey, which types one-time passwords, is listed under Other devices and not counted unless you turn that on.</p>
+      <div class="search">
+        <label for="brand-search">Does it know my keyboard?</label>
+        <input id="brand-search" type="search" autocomplete="off" spellcheck="false" placeholder="Try NuPhy, Keychron, Logitech…" data-search>
+      </div>
+      <table class="brands" aria-describedby="brands-foot">
+        <thead><tr><th scope="col">Brand</th><th scope="col">Named from</th><th scope="col">Checked against</th></tr></thead>
+        <tbody data-brands></tbody>
+      </table>
+      <p class="brands__empty" data-empty hidden>Not on this list? Keycord still counts it, under the name the device reports.</p>
+      <p class="brands__foot small muted" id="brands-foot" data-brands-foot>Brands not on this list are counted too, under the name the device reports. These 46 are also named by brand, even where several brands share one vendor ID, as Akko and MonsGeek do, or where a Keychron reports Apple’s over Bluetooth. The list comes from Keycord’s source code.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Close-ups on a board -->
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="board" data-reveal>
+    <div class="tile tile--head t-head"><h2 class="head" id="features-title">Everything it measures</h2><p>Each keyboard gets a Typing page, each mouse and trackpad a Pointing page. These are close-ups of both.</p></div>
+    <figure class="tile t-heat"><div class="tile__pic"><img src="assets/shots/en/heatmap.webp" style="--pos:left top" width="1400" height="436" alt="Key heatmap of an ANSI keyboard, the most pressed keys in the deepest blue" loading="lazy"></div><figcaption class="tile__cap"><h3>Key heatmap</h3><p>In the shape of your keyboard: ANSI, ISO or JIS. Labels follow AZERTY, QWERTZ or Dvorak.</p></figcaption></figure>
+    <figure class="tile tile--blue t-wpm"><div class="tile__pic"><img src="assets/shots/en/wpm.webp" style="--pos:center 30%" width="499" height="399" alt="Typing speed histogram in words per minute" loading="lazy"></div><figcaption class="tile__cap"><h3>Typing speed</h3><p>Measured in bursts of 25 or more characters: typical and best.</p></figcaption></figure>
+    <figure class="tile t-travel"><div class="tile__pic"><img src="assets/shots/en/travel.webp" style="--pos:left top" width="499" height="394" alt="Finger travel: 218 metres, about 2.1 football pitches" loading="lazy"></div><figcaption class="tile__cap"><h3>Finger travel</h3><p>Distance from the home keys, on a 19.05 mm key grid.</p></figcaption></figure>
+    <figure class="tile tile--orange t-click"><div class="tile__pic"><img src="assets/shots/en/clickgrid.webp" style="--pos:left 30%" width="1300" height="658" alt="Where you click: a grid over the display, busier cells in deeper blue" loading="lazy"></div><figcaption class="tile__cap"><h3>Where you click</h3><p>On a coarse 32 × 20 grid of each display. Clicks per button, double-clicks, and the apps you click in.</p></figcaption></figure>
+    <figure class="tile t-punch"><div class="tile__pic"><img src="assets/shots/en/punch.webp" style="--pos:left 20%" width="1100" height="474" alt="Punch card of typing by weekday and hour" loading="lazy"></div><figcaption class="tile__cap"><h3>When you type</h3><p>A 7 × 24 punch card, a 6-month calendar, streaks and your best day.</p></figcaption></figure>
+    <figure class="tile tile--blue t-hands"><div class="tile__pic"><img src="assets/shots/en/hands.webp" style="--pos:left 40%" width="800" height="615" alt="Bar chart of presses per finger, left hand in blue and right in orange" loading="lazy"></div><figcaption class="tile__cap"><h3>Hands and fingers</h3><p>Left and right balance, each finger’s load and each row.</p></figcaption></figure>
+    <figure class="tile tile--orange t-gest"><div class="tile__pic"><img src="assets/shots/en/gestures.webp" style="--pos:left top" width="598" height="294" alt="Gesture counts: pinch, swipe, smart zoom and rotate" loading="lazy"></div><figcaption class="tile__cap"><h3>Gestures</h3><p>Pinch, rotate, swipe and smart zoom.</p></figcaption></figure>
+    <figure class="tile tile--orange t-cursor"><div class="tile__pic"><img src="assets/shots/en/cursor.webp" style="--pos:left 20%" width="740" height="329" alt="Cursor travel: 133 metres, about 1.3 football pitches" loading="lazy"></div><figcaption class="tile__cap"><h3>Cursor travel</h3><p>Measured on the physical display, as is scrolling.</p></figcaption></figure>
+    <figure class="tile t-odo"><div class="tile__pic"><img src="assets/shots/en/odometer.webp" style="--pos:left top" width="820" height="380" alt="Table of every keyboard with presses, share, days used and when it was first and last used" loading="lazy"></div><figcaption class="tile__cap"><h3>Every keyboard you own</h3><p>A lifetime odometer for each board Keycord has seen.</p></figcaption></figure>
+    <figure class="tile t-short"><div class="tile__pic"><img src="assets/shots/en/shortcuts.webp" style="--pos:left top" width="720" height="320" alt="The most used shortcuts, Command C first" loading="lazy"></div><figcaption class="tile__cap"><h3>Shortcuts and apps</h3><p>Your top ⌘, ⌃ and ⌥ combinations, and where you type.</p></figcaption></figure>
+  </div>
+</section>
+
+<!-- Sentences with switches -->
+<section class="switches section" id="care" aria-labelledby="care-title">
+  <div class="switches__head" data-reveal><h2 class="head" id="care-title">It looks after you, too</h2><p>Keycord sees how long you’ve been at it, and how your devices are doing. Flip a switch to read what each setting does.</p></div>
+  <div data-bands>
+    <div class="band" data-tone="blue"><div class="band__text"><p class="band__line" id="band-0">Remind me to take a break</p><p class="band__more" id="band-0-more">After 20 to 90 minutes of typing and clicking without a pause of 2, 5 or 10 minutes. It waits while you’re on a call or a full-screen app is in front, and you can put it off by 10 minutes.</p></div><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="band-0" aria-describedby="band-0-more" data-ui></button></div>
+    <div class="band is-on" data-tone="orange"><div class="band__text"><p class="band__line" id="band-1">Warn me when a battery runs low</p><p class="band__more" id="band-1-more">One notification when a wireless keyboard or mouse drops to your level, from 5 to 30% (15% by default), and the next only after it has been charged. On from the start.</p></div><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="band-1" aria-describedby="band-1-more" data-ui></button></div>
+    <div class="band is-on" data-tone="grey"><div class="band__text"><p class="band__line" id="band-2">Leave out password fields</p><p class="band__more" id="band-2-more">Presses made while macOS Secure Input is on, in password fields or Terminal’s Secure Keyboard Entry, are skipped. This is on from the start.</p></div><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="band-2" aria-describedby="band-2-more" data-ui></button></div>
+    <div class="band" data-tone="blue"><div class="band__text"><p class="band__line" id="band-3">Tell me when I pass my daily limit</p><p class="band__more" id="band-3-more">One notification a day once today’s key presses pass a number you choose, from 5,000 to 50,000.</p></div><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="band-3" aria-describedby="band-3-more" data-ui></button></div>
+    <div class="band is-on" data-tone="orange"><div class="band__text"><p class="band__line" id="band-4">Keep a daily backup of my history</p><p class="band__more" id="band-4-more">Always on: one automatic backup a day for the last 7 days, restorable from Settings → Data. You can also save everything to one JSON file and move it to another Mac.</p></div><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="band-4" aria-describedby="band-4-more" data-ui></button></div>
+    <div class="band" data-tone="grey"><div class="band__text"><p class="band__line" id="band-5">Let my day end at 4 a.m.</p><p class="band__more" id="band-5-more">A day can start at midnight or as late as 6:00, so a late evening stays on one day.</p></div><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="band-5" aria-describedby="band-5-more" data-ui></button></div>
+  </div>
+  <p class="switches__note small muted">These are Keycord’s settings, shown as they are when you first install it (the daily backup has no switch: it’s always on). Here, the switches only open the details.</p>
+</section>
+
+<!-- For keyboard people -->
+<section class="people" id="hardware" aria-labelledby="hardware-title">
+  <div class="marks" data-reveal>
+    <div class="mark mark--head"><h2 class="head" id="hardware-title">For keyboard people</h2><p>Keycord reads the hardware, not only the keys. Press-depth statistics, such as average depth and bottom-out rate, aren’t offered by any app we compared.</p></div>
+    <div class="mark"><h3>Wooting profiles</h3><p>Switch all four from the menu bar, by hand or by the app in front. Keycord reads the profile back to confirm.</p></div>
+    <div class="mark"><h3>Press depth</h3><p>How far each press goes on a Wooting: the average depth and how often you bottom out.</p></div>
+    <div class="mark"><h3>VIA and QMK</h3><p>Protocol version, layer count and uptime for Keychron, KBDfans, Keebio and other VIA boards.</p></div>
+    <div class="mark"><h3>Remaps for one model</h3><p>Swap ⌘ and ⌥, or turn Caps Lock into Esc or Control, on one keyboard model only.</p></div>
+    <div class="mark"><h3>No driver, no root</h3><p>Remaps use macOS’s own <code>hidutil</code> and are removed when you quit.</p></div>
+    <div class="mark"><h3>Counts per profile</h3><p>How many presses landed on each Wooting profile, so you can see how much you game and how much you type.</p></div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="privacy section" id="privacy" aria-labelledby="privacy-title" style="margin-top:var(--section)">
+  <div class="privacy__grid">
+    <div class="privacy__intro" data-reveal>
+      <h2 class="head" id="privacy-title">Counts, never text</h2>
+      <p class="lead">Keycord keeps totals. What you typed can’t be rebuilt from its data, because the order of the keys is never saved.</p>
+    </div>
+    <div class="privacy__lists" data-reveal>
+      <div><h3>Kept on your Mac</h3><ul class="bullets bullets--white"><li>How often each key and each mouse button was pressed</li><li>How far the cursor and pages moved</li><li>Clicks on a coarse 32 × 20 grid of each display</li><li>The apps you typed and clicked in, unless you exclude them</li><li>Counts by hour of the week and by day, active minutes and typing speed</li><li>Your most used ⌘, ⌃ and ⌥ shortcuts, and presses per Wooting profile</li><li>Device and display names, and when each device was first seen</li></ul></div>
+      <div><h3>Never kept</h3><ul class="bullets bullets--off"><li>Any text, or the order of the keys</li><li>The cursor’s path, or the exact time of each press or click</li><li>Key presses made while Secure Input is on</li><li>An account, a server or analytics: there is no network code</li></ul></div>
+    </div>
+    <div class="privacy__check" data-reveal>
+      <div><h3>Check it yourself</h3><p>Keycord is open source under the MIT License. Two tests, <code>testEncodedStatsHoldOnlyAggregates</code> and <code>testEncodedPointerStatsHoldOnlyAggregates</code>, check that the saved statistics hold only totals, never text or key order. They live in <code>~/Library/Application Support/Keycord/</code>. Settings can leave out any app, and the menu pauses counting for an hour or until tomorrow.</p></div>
+      <img src="assets/shots/en/privacy.webp" width="1100" height="688" alt="Keycord's Privacy settings: Don't count while Secure Input is on, Excluded apps, and a plain statement of what is stored" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- How it works: drag through the stages -->
+<section class="steps" id="start" aria-labelledby="start-title">
+  <h2 class="sr" id="start-title">How to start</h2>
+  <div class="steps__words">
+    <p class="head steps__clause steps__fade" data-step-clause>First, install Keycord</p>
+    <p class="steps__detail steps__fade" data-step-detail>Download the DMG and drag Keycord to Applications, or run <code>brew install --cask Olivia295/tap/keycord</code>. It’s signed and notarized by Apple.</p>
+  </div>
+  <div class="steps__pics">
+    <figure class="steps__pic steps__pic--icon is-on" data-step-pic><img src="assets/icon-512.png" alt="Keycord's icon: a white keycap with a small bar chart on top" loading="lazy" width="512" height="512"></figure>
+    <figure class="steps__pic" data-step-pic><img src="assets/shots/en/welcome.webp" width="1000" height="898" alt="Keycord's welcome screen: counts, never text; every device on its own; stays on this Mac; lives in the menu bar; Input Monitoring is allowed" loading="lazy"></figure>
+    <figure class="steps__pic" data-step-pic><img src="assets/shots/en/menu.webp" width="680" height="996" alt="Keycord's menu: connected keyboards with their connection, battery and today's key count, and switches to remap the selected keyboard" loading="lazy"></figure>
+    <figure class="steps__pic" data-step-pic><img src="assets/shots/en/overview.webp" width="1400" height="714" alt="Keycord's Overview with today's totals and two weeks of keys and clicks" loading="lazy"></figure>
+  </div>
+  <div class="steps__control">
+    <label class="sr" for="steps-range">Step</label>
+    <input id="steps-range" type="range" min="0" max="3" step="1" value="0" data-steps-range>
+    <div class="steps__names" data-step-names>
+      <button type="button" aria-current="step">Install</button><button type="button">Allow</button><button type="button">Work</button><button type="button">Read</button>
+    </div>
+  </div>
+  <script type="application/json" data-steps>[{"name": "Install", "clause": "First, install Keycord", "detail": "Download the DMG and drag Keycord to Applications, or run <code>brew install --cask Olivia295/tap/keycord<\/code>. It’s signed and notarized by Apple."}, {"name": "Allow", "clause": "Then allow Input Monitoring", "detail": "A welcome screen says what Keycord stores and asks for Input Monitoring, the permission macOS requires before an app can see keys and clicks."}, {"name": "Work", "clause": "Work as you always do", "detail": "Keycord sits in the menu bar. Each device’s keys and clicks add up as you use it, and the menu shows today’s totals."}, {"name": "Read", "clause": "Open Keycord to read it", "detail": "Press ⌘O in the menu, or open the app again: the Overview first, then Typing, Pointing and Setup pages for each device."}]</script>
+</section>
+
+<!-- Compare -->
+<section class="compare section" id="compare" aria-labelledby="compare-title">
+  <div class="compare__top" data-reveal><h2 class="head" id="compare-title">How it compares</h2><p>Other apps count keys too. None of these does all three: count mice and trackpads device by device, read Wooting and VIA boards, and have no network code at all.</p></div>
+  <div class="compare__scroll" tabindex="0" role="region" aria-labelledby="compare-title">
+    <table>
+      <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="is-us">Keycord</th><th scope="col">WhatPulse</th><th scope="col">KeyStats</th><th scope="col">Pulse</th><th scope="col">Keyboard Metrics</th></tr></thead>
+      <tbody><tr><th scope="row">Statistics per device</th><td class="is-us yes" data-label="Keycord">Every keyboard, mouse and trackpad</td><td data-label="WhatPulse">Not found</td><td class="no" data-label="KeyStats">No</td><td data-label="Pulse">Keyboards, in Pro</td><td class="no" data-label="Keyboard Metrics">No</td></tr><tr><th scope="row">Mice and trackpads</th><td class="is-us yes" data-label="Keycord">Clicks, travel, scrolling, gestures</td><td class="yes" data-label="WhatPulse">Yes</td><td class="yes" data-label="KeyStats">Clicks, distance, scrolling</td><td data-label="Pulse">Not found</td><td class="no" data-label="Keyboard Metrics">No</td></tr><tr><th scope="row">Wooting profiles and press depth</th><td class="is-us yes" data-label="Keycord">Yes</td><td class="no" data-label="WhatPulse">No</td><td class="no" data-label="KeyStats">No</td><td class="no" data-label="Pulse">No</td><td class="no" data-label="Keyboard Metrics">No</td></tr><tr><th scope="row">Remaps per keyboard model</th><td class="is-us yes" data-label="Keycord">Yes, with hidutil</td><td class="no" data-label="WhatPulse">No</td><td class="no" data-label="KeyStats">No</td><td class="no" data-label="Pulse">No</td><td class="no" data-label="Keyboard Metrics">No</td></tr><tr><th scope="row">Data stays on the Mac</th><td class="is-us yes" data-label="Keycord">Yes, no network code</td><td data-label="WhatPulse">Uploads totals; offline mode</td><td class="yes" data-label="KeyStats">Yes; optional encrypted sync</td><td data-label="Pulse">Partly: opt-in leaderboard; collects usage data</td><td class="yes" data-label="Keyboard Metrics">Yes</td></tr><tr><th scope="row">Runs on</th><td class="is-us" data-label="Keycord">macOS 14+</td><td data-label="WhatPulse">Windows, Mac, Linux</td><td data-label="KeyStats">Mac, Windows, Linux</td><td data-label="Pulse">macOS 14+</td><td data-label="Keyboard Metrics">macOS 15+</td></tr><tr><th scope="row">Price</th><td class="is-us yes" data-label="Keycord">Free</td><td data-label="WhatPulse">Free, plus Premium</td><td class="yes" data-label="KeyStats">Free</td><td data-label="Pulse">Free, plus Pro</td><td data-label="Keyboard Metrics">$4.99</td></tr><tr><th scope="row">Open source</th><td class="is-us yes" data-label="Keycord">MIT</td><td class="no" data-label="WhatPulse">No</td><td class="yes" data-label="KeyStats">MIT</td><td class="no" data-label="Pulse">No</td><td class="no" data-label="Keyboard Metrics">No</td></tr></tbody>
+    </table>
+  </div>
+  <p class="compare__note small muted">From each product’s official pages and store listings, read on 24 November 2026. “Not found” means the official page doesn’t mention it, not that it’s missing. Notes and links for these and ten more tools are in <a href="https://github.com/Olivia295/keycord/blob/main/docs/competitors.md">docs/competitors.md</a>.</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-title" style="padding-bottom:var(--section)">
+  <div class="faq__inner">
+    <h2 class="head" id="faq-title" data-reveal>Questions</h2>
+    <div class="cards"><div class="card" style="--n:0"><span class="card__tab" aria-hidden="true">Permission</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="true" aria-controls="faq-0" id="faq-q-0">Why does Keycord need Input Monitoring?</button></h3><div class="card__a" id="faq-0" role="region" aria-labelledby="faq-q-0"><p>macOS lets an app see key presses and clicks only with Input Monitoring. Keycord uses it to count them and to tell which device sent each one. Without it, Keycord still lists your devices, but counts nothing rather than guess.</p></div></div></div><div class="card" style="--n:1"><span class="card__tab" aria-hidden="true">Privacy</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-q-1">Can it see my passwords or messages?</button></h3><div class="card__a" id="faq-1" role="region" aria-labelledby="faq-q-1" hidden><p>No text is stored, only how often each key went down, so nothing you typed can be rebuilt. Presses made while macOS Secure Input is on, as in password fields, are skipped by default, and you can leave out any app.</p></div></div></div><div class="card" style="--n:2"><span class="card__tab" aria-hidden="true">Your Mac</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-q-2">Which Macs does it run on?</button></h3><div class="card__a" id="faq-2" role="region" aria-labelledby="faq-q-2" hidden><p>macOS 14 Sonoma or later, on Apple silicon or Intel. One download covers both.</p></div></div></div><div class="card" style="--n:3"><span class="card__tab" aria-hidden="true">Price</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q-3">What does it cost?</button></h3><div class="card__a" id="faq-3" role="region" aria-labelledby="faq-q-3" hidden><p>Nothing. Keycord is open source under the MIT License, with no account, subscription or in-app purchase.</p></div></div></div><div class="card" style="--n:4"><span class="card__tab" aria-hidden="true">Menu bar</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-q-4">I can’t find the icon.</button></h3><div class="card__a" id="faq-4" role="region" aria-labelledby="faq-q-4" hidden><p>Keycord lives in the menu bar, which the notch or macOS can hide. Open Keycord again from Spotlight or Finder to bring up its window, turn on Show in the Dock, or set a global shortcut in Settings.</p></div></div></div><div class="card" style="--n:5"><span class="card__tab" aria-hidden="true">Your data</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-q-5">Where is my data, and how do I remove it?</button></h3><div class="card__a" id="faq-5" role="region" aria-labelledby="faq-q-5" hidden><p>In <code>~/Library/Application Support/Keycord/</code>, with the last 7 daily backups in its Backups folder. Each device’s counts export as CSV or JSON from its Setup page. Reset All Statistics in Settings → Data clears the counts but keeps your settings and backups. To remove everything, quit Keycord, delete the app and that folder, and remove Keycord from Input Monitoring.</p></div></div></div><div class="card" style="--n:5"><span class="card__tab" aria-hidden="true">If it stops</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-q-6">What if counting stops?</button></h3><div class="card__a" id="faq-6" role="region" aria-labelledby="faq-q-6" hidden><p>In most cases Keycord says so: the menu bar icon turns into a warning triangle and the menu tells you what to do. It reopens its listeners after sleep. If you moved to a differently signed copy, remove Keycord from Input Monitoring with − and allow it again.</p></div></div></div><div class="card" style="--n:5"><span class="card__tab" aria-hidden="true">Languages</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-q-7">Which languages does it speak?</button></h3><div class="card__a" id="faq-7" role="region" aria-labelledby="faq-q-7" hidden><p>Fifteen: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Polski, Türkçe, Русский and Українська. The translations are new and waiting for review by native speakers; corrections are welcome on GitHub.</p></div></div></div></div>
+  </div>
+</section>
+
+<!-- Install -->
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="install__words" data-reveal>
+    <h2 class="display" id="install-title">Start counting today</h2>
+    <p class="lead">Open the DMG, drag Keycord to Applications and open it. Allow Input Monitoring when asked, and the icon appears in the menu bar.</p>
+  </div>
+  <div class="dialog" role="group" aria-labelledby="dialog-title" data-ui data-reveal>
+    <h3 id="dialog-title"><img src="assets/icon-96.png" alt="" width="40" height="40">Install Keycord 1.1.0</h3>
+    <div class="seg" role="tablist" aria-label="How to install">
+      <button type="button" role="tab" id="tab-dmg" aria-controls="pane-dmg" aria-selected="true" data-tab="dmg">Download</button>
+      <button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="false" tabindex="-1" data-tab="brew">Homebrew</button>
+    </div>
+    <div class="pane" id="pane-dmg" role="tabpanel" aria-labelledby="tab-dmg">
+      <p>Keycord-1.1.0.dmg, 4 MB. Signed and notarized by Apple: macOS asks once whether to open an app from the internet, and never blocks it as from an unidentified developer. macOS 14 or later.</p>
+      <a class="cap cap--blue" href="https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg"><span>Download Keycord 1.1.0</span></a>
+      <p class="pane__links"><a href="https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg.sha256">SHA-256 checksum</a><a href="https://github.com/Olivia295/keycord/releases">All releases</a></p>
+    </div>
+    <div class="pane" id="pane-brew" role="tabpanel" aria-labelledby="tab-brew" hidden>
+      <p>Paste this into Terminal:</p>
+      <pre style="margin-top:14px"><code data-brew>brew install --cask Olivia295/tap/keycord</code></pre>
+      <button class="cap cap--blue" type="button" data-copy data-copied="Copied"><span>Copy command</span></button>
+      <p class="pane__links"><span>Later, brew upgrade picks up new versions.</span><a href="https://github.com/Olivia295/homebrew-tap">The tap</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" aria-labelledby="foot-title">
+  <h2 class="sr" id="foot-title">Keycord</h2>
+  <div class="foot__mark" aria-hidden="true"><span><b data-l="K"></b></span><span><b data-l="e"></b></span><span><b data-l="y"></b></span><span><b data-l="c"></b></span><span><b data-l="o"></b></span><span><b data-l="r"></b></span><span><b data-l="d"></b></span></div>
+  <div class="foot__cols">
+    <div><h3>Keycord</h3><ul><li><a href="#features">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#compare">Compare</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h3>Download</h3><ul><li><a href="https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg">Keycord 1.1.0 (DMG)</a></li><li><a href="#install" data-pane="brew">Homebrew</a></li><li><a href="https://github.com/Olivia295/keycord/releases">All releases</a></li><li><a href="https://github.com/Olivia295/keycord/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>
+    <div><h3>Source</h3><ul><li><a href="https://github.com/Olivia295/keycord">GitHub</a></li><li><a href="https://github.com/Olivia295/keycord/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://github.com/Olivia295/keycord/blob/main/SECURITY.md">Report a vulnerability</a></li><li><a href="https://github.com/Olivia295/keycord/blob/main/docs/competitors.md">Comparison notes</a></li></ul></div>
+    <div><h3>Language</h3><ul><li><a href="" hreflang="en" lang="en">English</a></li><li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></div>
+    <p class="foot__about">A small SwiftUI menu bar app that knows which keyboards, mice and trackpads are connected and does a few useful things with each one.</p>
+  </div>
+  <div class="foot__last"><span>Keycord is open source under the MIT License. This site has no cookies and no analytics.</span><a class="cap cap--small" href="#top"><span>Back to top</span></a></div>
+</footer>
+
+<script type="application/json" data-brand-data>[{"name": "8BitDo", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Ajazz", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Akko", "vendor": true, "product": true, "sources": ["QMK"], "aliases": []}, {"name": "Apple", "vendor": true, "product": false, "sources": ["usb.ids", "Bluetooth SIG"]}, {"name": "ASUS ROG", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Aula", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Bastard Keyboards", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "CannonKeys", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Cherry", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Cooler Master", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Corsair", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Drop", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Ducky", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Durgod", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Epomaker", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Filco", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Glorious", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "HHKB (PFU)", "vendor": true, "product": true, "sources": ["usb.ids"], "aliases": ["hhkb", "happy hacking"]}, {"name": "HyperX", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "IDOBAO", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "KBDfans", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Keebio", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Keychron", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Leopold", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Lofree", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Logitech", "vendor": true, "product": true, "sources": ["usb.ids"], "aliases": ["logi"]}, {"name": "MelGeek", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Microsoft", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Mode Designs", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "MonsGeek", "vendor": true, "product": true, "sources": ["QMK"], "aliases": []}, {"name": "NovelKeys", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "NuPhy", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Qwertykeys / Owlab", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Rapoo", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Razer", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Redragon", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "ROCCAT", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Royal Kludge", "vendor": true, "product": true, "sources": ["QMK"], "aliases": ["rk"]}, {"name": "Skyloong", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "splitkb", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "SteelSeries", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Topre", "vendor": true, "product": true, "sources": ["usb.ids"], "aliases": ["realforce"]}, {"name": "Varmilo", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Wooting", "vendor": true, "product": false, "sources": ["Wooting SDK"], "models": ["Wooting 60HE", "Wooting 60HE (ARM)", "Wooting 60HE v2", "Wooting 60HE+", "Wooting 80HE", "Wooting One", "Wooting Two", "Wooting Two HE", "Wooting Two HE (ARM)", "Wooting Two Lekker", "Wooting UwU", "Wooting UwU RGB"]}, {"name": "Yubico", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "ZSA", "vendor": true, "product": true, "sources": ["QMK"], "aliases": ["moonlander", "ergodox"]}]</script>
+<script type="application/json" data-i18n>{"count": "{n} presses on {k} different keys", "countOne": "1 press on 1 key", "countZero": "No presses yet. Start typing, or tap the keys.", "howVendor": "Vendor ID", "howProduct": "Product name", "howBoth": "Vendor ID and product name", "more": "and {n} more: search to see them", "captions": ["Overview: today across every device", "A keyboard’s Typing page", "A trackpad’s Pointing page"]}</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

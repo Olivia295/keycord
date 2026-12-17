@@ -6,3 +6,5 @@ build/
 dist/
 Localization/build/
 .env
+.taste-skill/
+__pycache__/

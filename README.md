@@ -178,6 +178,18 @@ build/Keycord.app/Contents/MacOS/Keycord --snapshot out/ [--demo | --simulate] [
 swift scripts/make-icon.swift [--vector]       # rebuild Resources/AppIcon.icns
 ```
 
+## Website
+
+The site at [olivia295.github.io/keycord](https://olivia295.github.io/keycord/) lives in `site/`, in English and Simplified Chinese. Double-click `site/start.command` to build it and open it locally.
+
+```bash
+python3 site/build.py     # site/index.html and site/zh/index.html from site/src/ (words in strings.py)
+python3 site/check.py     # every number and claim on the page against the source; --links also requests every link
+python3 site/shots.py     # re-render the screenshots from the app (--simulate), in both languages
+```
+
+The list of recognised brands is read from `DeviceCatalog.swift`, and the version from `CHANGELOG.md`; after a release, set the version and DMG size in `site/src/release.json`. `.github/workflows/pages.yml` builds, checks and publishes the site on every push to `main` that touches it. The site loads no fonts, scripts or analytics from anywhere else.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

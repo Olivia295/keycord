@@ -1,0 +1,50 @@
+name: Website
+
+# Builds site/ and publishes it to GitHub Pages (https://olivia295.github.io/keycord/).
+# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "CHANGELOG.md"
+      - "README.md"
+      - "Localization/registry.json"
+      - "Sources/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both languages
+        run: python3 site/build.py
+      - name: Every claim on the page matches the source
+        run: python3 site/check.py
+      - name: Collect the published files
+        run: |
+          mkdir _site
+          cp -R site/index.html site/zh site/assets _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

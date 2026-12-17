@@ -2,7 +2,7 @@
 
 Researched 2026-11-24, only from primary sources: official sites and docs, GitHub READMEs and Mac App Store listings. Pages were read with the ego lite browser. App Store descriptions were also pulled from Apple's iTunes lookup API. Anything I could not confirm from a primary source is marked **unverified**. "Not found" means the official page does not mention the feature. It does not prove the feature is missing.
 
-Keycord, for reference: a macOS SwiftUI menu bar app. It (a) detects keyboards: brand, model, transport and battery. (b) Reads and switches Wooting profiles, including automatic switching per frontmost app. (c) Shows VIA/QMK info. (d) Counts key presses per keyboard: per-key heatmap, daily totals and a 7-day chart. It stores counts only. (e) Applies per-keyboard-model remaps through `hidutil`.
+Keycord, for reference (as of 1.1.0, December 2026): a macOS SwiftUI menu bar app. It (a) detects keyboards, mice and trackpads: brand, model, transport and battery. (b) Reads and switches Wooting profiles, including automatic switching per frontmost app. (c) Shows VIA/QMK info. (d) Counts key presses per keyboard and clicks, cursor travel, scrolling and gestures per mouse and trackpad, with an overview of all of them. It stores counts only and has no network code. (e) Applies per-keyboard-model remaps through `hidutil`. This file was researched before 1.0, when Keycord counted keys only; its Keycord column has been updated since, the other products have not been re-checked.
 
 ## 1. Feature matrix
 
@@ -36,10 +36,10 @@ Columns: **Dev** = device detection, connection status and battery. **Prof** = h
 | Typing speed (WPM) | ✗ (counts "words") | not found | ✓ (WPM, CPM, accuracy) | partial ("peak typing speed") | ✗ | ✓ burst WPM, typical + best (new) |
 | Streaks / records | unverified | not found | ✓ | ✗ | ✗ ("no streaks", by design) | ✓ streaks, best day (new) |
 | Key combinations | ✓ | ✓ | partial (slow key pairs) | ✗ | ✗ | ✓ ⌘/⌃/⌥ shortcuts (new) |
-| Mouse / other input | ✓ (mouse, gamepad, network, uptime) | ✓ (clicks, distance, scroll) | not found | ✗ | ✗ | ✗ (out of scope) |
+| Mouse / other input | ✓ (mouse, gamepad, network, uptime) | ✓ (clicks, distance, scroll) | not found | ✗ | ✗ | ✓ clicks per button, cursor travel, scrolling, gestures, click grid (1.0) |
 | Leaderboards / social | ✓ (weekly Leagues, teams) | ✗ | ✓ (opt-in, off by default) | ✗ | ✗ | ✗ (no network code, by design) |
-| **Per physical keyboard** | not found | not found | ✓ ("Keyboard Intelligence", Pro) | ✗ | ✗ | ✓ + lifetime odometer across boards (new) |
-| Export | ✓ CSV | ✓ JSON | not found | partial ("export and share") | ✗ | ✗ (raw JSON in Application Support) |
+| **Per physical keyboard** | not found | ✗ ("no per-keyboard view", see notes) | ✓ ("Keyboard Intelligence", Pro) | ✗ | ✗ | ✓ + lifetime odometer across boards (new) |
+| Export | ✓ CSV | ✓ JSON | not found | partial ("export and share") | ✗ | ✓ CSV or JSON per device, plus full backup (1.0) |
 
 ## 2. Per-product notes
 
@@ -114,7 +114,7 @@ So "auto-switch" and "per-keyboard counts" on their own are no longer unique. Wh
 **Quick wins competitors already have (so users will expect them):** a per-hour chart, which WhatPulse, Pulse, Keyboard Metrics and TypeTally all have. A year calendar heatmap (Keylog). Correction rate from Backspace and Delete share (Keylog). Local CSV and JSON export (WhatPulse, KeyStats). Counting by physical key position so layout switches don't scramble data (Keylog).
 
 **Privacy stance to own:**
-- Publish exactly what is stored (TypeTally does this well): counts per key, per keyboard and per hour; no text, no order, no app names unless you opt in.
+- Publish exactly what is stored (TypeTally does this well): counts per key, per keyboard and per hour; no text, no order, no app names unless you opt in. (Keycord records apps by default and lets you exclude any app, at two levels.)
 - Include no network code, or say so loudly. WhatPulse uploads, Pulse's leaderboard uploads, and KeyStats syncs.
 - Avoid stats that need key sequences, such as Pulse's "slow pairs" or n-grams. If per-app stats are ever added, make them opt-in.
 - Publish measured CPU and wakeup numbers, as TypeTally does.

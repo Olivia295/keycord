@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keycord：Mac 上每个键盘、鼠标和触控板的统计</title>
+<meta name="description" content="Keycord 是一款免费、开源的 Mac 菜单栏应用。它为每个键盘、鼠标和触控板分别统计按键、点按、光标移动和滚动，只存计数，从不记录你打了什么。">
+<link rel="canonical" href="https://olivia295.github.io/keycord/zh/">
+<link rel="alternate" hreflang="en" href="https://olivia295.github.io/keycord/">
+<link rel="alternate" hreflang="zh-Hans" href="https://olivia295.github.io/keycord/zh/">
+<link rel="alternate" hreflang="x-default" href="https://olivia295.github.io/keycord/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keycord：Mac 上每个键盘、鼠标和触控板的统计">
+<meta property="og:description" content="Keycord 是一款免费、开源的 Mac 菜单栏应用。它为每个键盘、鼠标和触控板分别统计按键、点按、光标移动和滚动，只存计数，从不记录你打了什么。">
+<meta property="og:url" content="https://olivia295.github.io/keycord/zh/">
+<meta property="og:image" content="https://olivia295.github.io/keycord/assets/og-zh.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Keycord", "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.1.0", "description": "Keycord 是一款免费、开源的 Mac 菜单栏应用。它为每个键盘、鼠标和触控板分别统计按键、点按、光标移动和滚动，只存计数，从不记录你打了什么。", "url": "https://olivia295.github.io/keycord/zh/", "downloadUrl": "https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "zh-Hans"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <a class="nav__brand" href="#top" aria-label="Keycord，回到顶部"><img src="../assets/icon-96.png" alt="" width="34" height="34">Keycord</a>
+  <nav class="nav__links" aria-label="页面章节">
+    <a href="#features">功能</a>
+    <a href="#privacy">隐私</a>
+    <a href="#compare">对比</a>
+    <a href="#faq">常见问题</a>
+    <a class="nav__lang" href="../" hreflang="en" lang="en">English</a>
+  </nav>
+  <a class="cap cap--blue" href="#install"><span>下载</span></a>
+</header>
+
+<main id="main">
+<!-- Hero: a card beside one keycap at enormous scale -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__card">
+    <div class="hero__row" aria-hidden="true"><i class="w15"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w2"></i></div>
+    <div class="hero__body" data-reveal>
+      <img class="hero__icon" src="../assets/icon-256.png" width="104" height="104" alt="Keycord 的图标：一颗白色键帽，顶面是一个小柱状图">
+      <h1 class="display" id="hero-title">每一次按键<wbr>和点按，<wbr>都数得清</h1>
+      <p class="hero__sub lead">Keycord 是一款免费的 Mac 菜单栏应用。它为你用的每个键盘、鼠标和触控板分别做统计，只存计数，从不记录你打了什么。</p>
+      <div class="hero__actions">
+        <a class="cap cap--blue" href="https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg"><span>下载 Mac 版</span></a>
+        <span class="hero__meta">版本 1.1.0 · 4 MB · macOS 14 或更高版本<br>Apple 芯片和 Intel 均可 · 已签名并经过公证</span>
+      </div>
+      <p class="hero__links"><a href="#install" data-pane="brew">用 Homebrew 安装</a><a href="https://github.com/Olivia295/keycord">GitHub 源代码</a><a href="https://github.com/Olivia295/keycord/blob/main/CHANGELOG.md">1.1.0 版的新内容</a></p>
+    </div>
+  </div>
+  <div class="hero__stage" aria-label="Keycord 应用界面" role="group">
+    <div class="hero__stage-top"></div>
+    <div class="hero__frames">
+      <figure class="hero__frame is-on"><img src="../assets/shots/zh/hero-overview.webp" width="1400" height="1050" alt="Keycord 的概览：今日 42,024 次按键、816 次点按，光标移动和滚动距离，键入与指针操作的活跃时间占比，以及两周内每天的按键和点按" fetchpriority="high"></figure>
+      <figure class="hero__frame"><img src="../assets/shots/zh/hero-typing.webp" width="1400" height="1050" alt="一把键盘的“键入”页：今日按键、累计、连续天数、最佳一天和典型 WPM，7×24 打卡图，以及双手与手指图表" loading="lazy"></figure>
+      <figure class="hero__frame"><img src="../assets/shots/zh/hero-pointing.webp" width="1400" height="1050" alt="触控板的“指针操作”页：今日点按、光标移动和滚动距离、点按时段图，以及每个按钮的点按次数" loading="lazy"></figure>
+    </div>
+    <p class="hero__caption"><span><span class="hero__dots" aria-hidden="true"><b class="is-on"></b><b></b><b></b></span><span data-hero-caption>概览：今天所有设备的合计</span></span><span>Keycord 1.1.0，使用内置的 24 台示例设备</span></p>
+  </div>
+</section>
+
+<!-- The live thing: type, and see only counts kept -->
+<section class="live" id="try" aria-labelledby="try-title">
+  <div class="live__grid">
+    <div class="live__text" data-reveal>
+      <h2 class="head" id="try-title">在这里打几个字</h2>
+      <p class="lead">这把键盘的计数方式和 Keycord 一样。随便按几个键，再看看它留下了什么：每个键按了几次。没有文字，也没有顺序。</p>
+      <div class="live__store" aria-live="polite">
+        <h3>Keycord 会保存的内容</h3>
+        <p class="live__count" data-count>还没有按键。开始打字，或者点按键帽。</p>
+        <pre><code data-json>{}</code></pre>
+        <p class="live__typed">你打的内容：<s>没有保存，所以无法显示</s></p>
+        <button class="cap cap--small" type="button" data-clear><span>清除</span></button>
+      </div>
+      <p class="live__note">这个演示只在你的浏览器里运行，不发送任何数据。Keycord 会为每把键盘分别保存这样的计数，每个鼠标按钮也一样。</p>
+    </div>
+    <div class="kb" data-kb role="group" aria-label="键盘。打字或点按时，被按下的键会亮起来。"></div>
+  </div>
+</section>
+
+<!-- Every device on its own -->
+<section class="devices section wrap" id="devices" aria-labelledby="devices-title">
+  <h2 class="head" id="devices-title" data-reveal><span class="indent">键盘、鼠标、触控板，</span> 各算各的</h2>
+  <div class="devices__grid">
+    <figure class="devices__pic frame" data-reveal>
+      <img src="../assets/shots/zh/menu.webp" width="680" height="996" alt="Keycord 的菜单：已连接的键盘及其连接方式、电量和今日按键数，以及重新映射所选键盘的开关" loading="lazy">
+      <figcaption>菜单栏菜单，显示的是 Keycord 的示例设备</figcaption>
+    </figure>
+    <div class="devices__body" data-reveal>
+      <p class="lead">Keycord 认得连上的设备：品牌、型号、USB、蓝牙还是 2.4 GHz 接收器，以及电量。每台设备都有自己的页面。</p>
+      <p style="margin-top:18px">两把一模一样的键盘会显示为 #1 和 #2。MacBook 的键盘和触控板是两台设备，和“系统设置”里一样。YubiKey 这类会输入一次性密码的安全密钥列在“其他设备”下，除非你打开，否则不计数。</p>
+      <div class="search">
+        <label for="brand-search">它认得我的键盘吗？</label>
+        <input id="brand-search" type="search" autocomplete="off" spellcheck="false" placeholder="试试 NuPhy、Keychron、Logitech…" data-search>
+      </div>
+      <table class="brands" aria-describedby="brands-foot">
+        <thead><tr><th scope="col">品牌</th><th scope="col">识别依据</th><th scope="col">核对来源</th></tr></thead>
+        <tbody data-brands></tbody>
+      </table>
+      <p class="brands__empty" data-empty hidden>不在列表里？Keycord 照样计数，用设备自己报告的名称显示。</p>
+      <p class="brands__foot small muted" id="brands-foot" data-brands-foot>不在列表里的品牌也会计数，用设备自己报告的名称显示。以上 46 个品牌还能叫出名字，包括几家品牌共用一个厂商 ID 的情况（比如 Akko 和 MonsGeek），或 Keychron 通过蓝牙报告的是 Apple 的 ID。这份列表直接取自 Keycord 的源代码。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Close-ups on a board -->
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="board" data-reveal>
+    <div class="tile tile--head t-head"><h2 class="head" id="features-title">它统计的一切</h2><p>每把键盘有“键入”页，每个鼠标和触控板有“指针操作”页。下面是两者的特写。</p></div>
+    <figure class="tile t-heat"><div class="tile__pic"><img src="../assets/shots/zh/heatmap.webp" style="--pos:left top" width="1400" height="436" alt="ANSI 键盘的按键热力图，按得最多的键颜色最深" loading="lazy"></div><figcaption class="tile__cap"><h3>按键热力图</h3><p>按你键盘的形状绘制：ANSI、ISO 或 JIS。键名跟随 AZERTY、QWERTZ 或 Dvorak 布局。</p></figcaption></figure>
+    <figure class="tile tile--blue t-wpm"><div class="tile__pic"><img src="../assets/shots/zh/wpm.webp" style="--pos:center 30%" width="499" height="399" alt="以每分钟字数计的键入速度分布图" loading="lazy"></div><figcaption class="tile__cap"><h3>键入速度</h3><p>以 25 个字符以上的连续输入计算：平常速度和最快速度。</p></figcaption></figure>
+    <figure class="tile t-travel"><div class="tile__pic"><img src="../assets/shots/zh/travel.webp" style="--pos:left top" width="499" height="394" alt="手指移动距离：218 米，相当于 2.1 个足球场" loading="lazy"></div><figcaption class="tile__cap"><h3>手指移动距离</h3><p>离开基准键的距离，按 19.05 毫米的键距计算。</p></figcaption></figure>
+    <figure class="tile tile--orange t-click"><div class="tile__pic"><img src="../assets/shots/zh/clickgrid.webp" style="--pos:left 30%" width="1300" height="658" alt="点按位置：覆盖整块显示器的网格，点按越多的格子蓝色越深" loading="lazy"></div><figcaption class="tile__cap"><h3>点按位置</h3><p>每块显示器上一张 32×20 的粗略网格。还有每个按钮的点按、双击，以及你在哪些应用里点按。</p></figcaption></figure>
+    <figure class="tile t-punch"><div class="tile__pic"><img src="../assets/shots/zh/punch.webp" style="--pos:left 20%" width="1100" height="474" alt="按星期和小时排列的键入打卡图" loading="lazy"></div><figcaption class="tile__cap"><h3>键入时段</h3><p>7×24 打卡图、6 个月日历、连续天数和最佳一天。</p></figcaption></figure>
+    <figure class="tile tile--blue t-hands"><div class="tile__pic"><img src="../assets/shots/zh/hands.webp" style="--pos:left 40%" width="800" height="615" alt="每根手指的按键次数柱状图，左手蓝色，右手橙色" loading="lazy"></div><figcaption class="tile__cap"><h3>双手与手指</h3><p>左右手比例、每根手指的负担和每一排键。</p></figcaption></figure>
+    <figure class="tile tile--orange t-gest"><div class="tile__pic"><img src="../assets/shots/zh/gestures.webp" style="--pos:left top" width="598" height="294" alt="手势次数：捏合、轻扫、智能缩放和旋转" loading="lazy"></div><figcaption class="tile__cap"><h3>手势</h3><p>捏合、旋转、轻扫和智能缩放。</p></figcaption></figure>
+    <figure class="tile tile--orange t-cursor"><div class="tile__pic"><img src="../assets/shots/zh/cursor.webp" style="--pos:left 20%" width="740" height="329" alt="光标移动：133 米，相当于 1.3 个足球场" loading="lazy"></div><figcaption class="tile__cap"><h3>光标移动</h3><p>按显示器的实际尺寸计算，滚动也一样。</p></figcaption></figure>
+    <figure class="tile t-odo"><div class="tile__pic"><img src="../assets/shots/zh/odometer.webp" style="--pos:left top" width="820" height="380" alt="每把键盘的表格：按键次数、占比、使用天数、首次和最近使用时间" loading="lazy"></div><figcaption class="tile__cap"><h3>你拥有的每把键盘</h3><p>Keycord 见过的每把键盘都有一个终身里程表。</p></figcaption></figure>
+    <figure class="tile t-short"><div class="tile__pic"><img src="../assets/shots/zh/shortcuts.webp" style="--pos:left top" width="720" height="320" alt="最常用的快捷键，⌘C 排第一" loading="lazy"></div><figcaption class="tile__cap"><h3>快捷键和应用</h3><p>最常用的 ⌘、⌃、⌥ 组合，以及你在哪里打字。</p></figcaption></figure>
+  </div>
+</section>
+
+<!-- Sentences with switches -->
+<section class="switches section" id="care" aria-labelledby="care-title">
+  <div class="switches__head" data-reveal><h2 class="head" id="care-title">它也会照顾你</h2><p>Keycord 知道你已经忙了多久，也知道你的设备状态如何。打开开关，看看每项设置做什么。</p></div>
+  <div data-bands>
+    <div class="band" data-tone="blue"><div class="band__text"><p class="band__line" id="band-0">提醒我休息一下</p><p class="band__more" id="band-0-more">连续打字和点按 20 到 90 分钟、中间没有停下 2、5 或 10 分钟时提醒。在你通话时，或前台是全屏应用时，它会先等等；也可以推迟 10 分钟。</p></div><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="band-0" aria-describedby="band-0-more" data-ui></button></div>
+    <div class="band is-on" data-tone="orange"><div class="band__text"><p class="band__line" id="band-1">电量低时告诉我</p><p class="band__more" id="band-1-more">无线键盘或鼠标的电量降到你设定的值（5% 到 30%，默认 15%）时通知一次，充过电之后才会再通知。默认就是打开的。</p></div><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="band-1" aria-describedby="band-1-more" data-ui></button></div>
+    <div class="band is-on" data-tone="grey"><div class="band__text"><p class="band__line" id="band-2">密码框里的输入不算</p><p class="band__more" id="band-2-more">macOS“安全输入”开启时的按键不计数，比如密码框和“终端”的“安全键盘输入”。这一项默认就是打开的。</p></div><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="band-2" aria-describedby="band-2-more" data-ui></button></div>
+    <div class="band" data-tone="blue"><div class="band__text"><p class="band__line" id="band-3">超过每日上限时告诉我</p><p class="band__more" id="band-3-more">当天按键数超过你选的数字（5,000 到 50,000）时，每天通知一次。</p></div><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="band-3" aria-describedby="band-3-more" data-ui></button></div>
+    <div class="band is-on" data-tone="orange"><div class="band__text"><p class="band__line" id="band-4">每天备份我的记录</p><p class="band__more" id="band-4-more">始终开启：每天自动备份一次，保留最近 7 天，可在“设置 → 数据”中恢复。也可以把全部数据存成一个 JSON 文件，搬到另一台 Mac。</p></div><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="band-4" aria-describedby="band-4-more" data-ui></button></div>
+    <div class="band" data-tone="grey"><div class="band__text"><p class="band__line" id="band-5">让我的一天在凌晨 4 点结束</p><p class="band__more" id="band-5-more">一天可以从午夜开始，也可以晚到 6:00 才开始，这样熬夜的那段时间仍算同一天。</p></div><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="band-5" aria-describedby="band-5-more" data-ui></button></div>
+  </div>
+  <p class="switches__note small muted">这些是 Keycord 的设置，开关状态和刚安装时一样（每日备份没有开关，始终开启）。这里的开关只是展开说明。</p>
+</section>
+
+<!-- For keyboard people -->
+<section class="people" id="hardware" aria-labelledby="hardware-title">
+  <div class="marks" data-reveal>
+    <div class="mark mark--head"><h2 class="head" id="hardware-title">写给键盘玩家</h2><p>Keycord 读的不只是按键，还有硬件本身。比如按压深度统计（平均深度、触底比例），我们对比过的应用里没有一个提供。</p></div>
+    <div class="mark"><h3>Wooting 配置文件</h3><p>在菜单栏切换全部四个配置文件，可手动，也可按前台应用自动切换。切换后 Keycord 会读回确认。</p></div>
+    <div class="mark"><h3>按压深度</h3><p>Wooting 上每次按键按得多深：平均深度和触底比例。</p></div>
+    <div class="mark"><h3>VIA 和 QMK</h3><p>Keychron、KBDfans、Keebio 等 VIA 键盘的协议版本、层数和运行时间。</p></div>
+    <div class="mark"><h3>只针对一个型号的映射</h3><p>互换 ⌘ 和 ⌥，或把 Caps Lock 改成 Esc 或 Control，只作用于一个键盘型号。</p></div>
+    <div class="mark"><h3>不装驱动，不要 root</h3><p>映射用的是 macOS 自带的 <code>hidutil</code>，退出 Keycord 即移除。</p></div>
+    <div class="mark"><h3>按配置文件计数</h3><p>每个 Wooting 配置文件上各按了多少次，看得出你玩游戏和打字各占多少。</p></div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="privacy section" id="privacy" aria-labelledby="privacy-title" style="margin-top:var(--section)">
+  <div class="privacy__grid">
+    <div class="privacy__intro" data-reveal>
+      <h2 class="head" id="privacy-title">只有计数，没有文字</h2>
+      <p class="lead">Keycord 只保存总数。按键的顺序从来不存，所以无法从它的数据还原出你打过的内容。</p>
+    </div>
+    <div class="privacy__lists" data-reveal>
+      <div><h3>保存在你的 Mac 上</h3><ul class="bullets bullets--white"><li>每个键、每个鼠标按钮按了几次</li><li>光标和页面移动了多远</li><li>每块显示器上 32×20 粗略网格里的点按</li><li>你在哪些应用里打字和点按（可以排除应用）</li><li>按一周各小时和按天汇总的计数、活跃分钟数和键入速度</li><li>最常用的 ⌘、⌃、⌥ 快捷键，以及每个 Wooting 配置文件上的按键数</li><li>设备和显示器的名称，以及每台设备首次出现的时间</li></ul></div>
+      <div><h3>从不保存</h3><ul class="bullets bullets--off"><li>任何文字，或按键的顺序</li><li>光标的轨迹，或每次按键、点按的确切时间</li><li>“安全输入”开启时的按键</li><li>账户、服务器或数据分析：根本没有联网代码</li></ul></div>
+    </div>
+    <div class="privacy__check" data-reveal>
+      <div><h3>自己验证</h3><p>Keycord 以 MIT 许可证开源。有两个测试 <code>testEncodedStatsHoldOnlyAggregates</code> 和 <code>testEncodedPointerStatsHoldOnlyAggregates</code> 专门检查保存的统计数据只有总数，没有文字或按键顺序。数据在 <code>~/Library/Application Support/Keycord/</code>。在设置里可以排除任何应用，菜单里可以暂停计数一小时或到明天。</p></div>
+      <img src="../assets/shots/zh/privacy.webp" width="1100" height="688" alt="Keycord 的隐私设置：“安全输入”开启时不计数、排除的应用，以及存储内容的说明" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- How it works: drag through the stages -->
+<section class="steps" id="start" aria-labelledby="start-title">
+  <h2 class="sr" id="start-title">如何开始</h2>
+  <div class="steps__words">
+    <p class="head steps__clause steps__fade" data-step-clause>第一步，安装 Keycord</p>
+    <p class="steps__detail steps__fade" data-step-detail>下载 DMG，把 Keycord 拖到“应用程序”；或者运行 <code>brew install --cask Olivia295/tap/keycord</code>。它经过 Apple 签名和公证。</p>
+  </div>
+  <div class="steps__pics">
+    <figure class="steps__pic steps__pic--icon is-on" data-step-pic><img src="../assets/icon-512.png" alt="Keycord 的图标：一颗白色键帽，顶面是一个小柱状图" loading="lazy" width="512" height="512"></figure>
+    <figure class="steps__pic" data-step-pic><img src="../assets/shots/zh/welcome.webp" width="1000" height="898" alt="Keycord 的欢迎页：只计数不记文字；每台设备各自统计；数据留在这台 Mac；常驻菜单栏；已允许输入监控" loading="lazy"></figure>
+    <figure class="steps__pic" data-step-pic><img src="../assets/shots/zh/menu.webp" width="680" height="996" alt="Keycord 的菜单：已连接的键盘及其连接方式、电量和今日按键数，以及重新映射所选键盘的开关" loading="lazy"></figure>
+    <figure class="steps__pic" data-step-pic><img src="../assets/shots/zh/overview.webp" width="1400" height="714" alt="Keycord 的概览：今日合计，以及两周内的按键和点按" loading="lazy"></figure>
+  </div>
+  <div class="steps__control">
+    <label class="sr" for="steps-range">步骤</label>
+    <input id="steps-range" type="range" min="0" max="3" step="1" value="0" data-steps-range>
+    <div class="steps__names" data-step-names>
+      <button type="button" aria-current="step">安装</button><button type="button">授权</button><button type="button">照常用</button><button type="button">查看</button>
+    </div>
+  </div>
+  <script type="application/json" data-steps>[{"name": "安装", "clause": "第一步，安装 Keycord", "detail": "下载 DMG，把 Keycord 拖到“应用程序”；或者运行 <code>brew install --cask Olivia295/tap/keycord<\/code>。它经过 Apple 签名和公证。"}, {"name": "授权", "clause": "然后允许输入监控", "detail": "欢迎页会说明 Keycord 存什么，并请求“输入监控”权限：macOS 要求有了它，应用才能看到按键和点按。"}, {"name": "照常用", "clause": "照常工作就好", "detail": "Keycord 待在菜单栏。每台设备的按键和点按会随着使用累加，菜单里显示今天的合计。"}, {"name": "查看", "clause": "打开 Keycord 看结果", "detail": "在菜单里按 ⌘O，或再次打开应用：先是概览，然后是每台设备的“键入”“指针操作”和“设备设置”页。"}]</script>
+</section>
+
+<!-- Compare -->
+<section class="compare section" id="compare" aria-labelledby="compare-title">
+  <div class="compare__top" data-reveal><h2 class="head" id="compare-title">和同类应用比一比</h2><p>统计按键的应用不止一个。但下面这几款里，没有哪一个同时做到：鼠标和触控板也按设备分开统计、能读取 Wooting 和 VIA 键盘，而且完全没有联网代码。</p></div>
+  <div class="compare__scroll" tabindex="0" role="region" aria-labelledby="compare-title">
+    <table>
+      <thead><tr><th scope="col"><span class="sr">功能</span></th><th scope="col" class="is-us">Keycord</th><th scope="col">WhatPulse</th><th scope="col">KeyStats</th><th scope="col">Pulse</th><th scope="col">Keyboard Metrics</th></tr></thead>
+      <tbody><tr><th scope="row">按设备分别统计</th><td class="is-us yes" data-label="Keycord">每个键盘、鼠标和触控板</td><td data-label="WhatPulse">未找到</td><td class="no" data-label="KeyStats">无</td><td data-label="Pulse">键盘，限 Pro 版</td><td class="no" data-label="Keyboard Metrics">无</td></tr><tr><th scope="row">鼠标和触控板</th><td class="is-us yes" data-label="Keycord">点按、移动、滚动、手势</td><td class="yes" data-label="WhatPulse">有</td><td class="yes" data-label="KeyStats">点按、距离、滚动</td><td data-label="Pulse">未找到</td><td class="no" data-label="Keyboard Metrics">无</td></tr><tr><th scope="row">Wooting 配置文件和按压深度</th><td class="is-us yes" data-label="Keycord">有</td><td class="no" data-label="WhatPulse">无</td><td class="no" data-label="KeyStats">无</td><td class="no" data-label="Pulse">无</td><td class="no" data-label="Keyboard Metrics">无</td></tr><tr><th scope="row">按键盘型号映射</th><td class="is-us yes" data-label="Keycord">有，基于 hidutil</td><td class="no" data-label="WhatPulse">无</td><td class="no" data-label="KeyStats">无</td><td class="no" data-label="Pulse">无</td><td class="no" data-label="Keyboard Metrics">无</td></tr><tr><th scope="row">数据留在 Mac 上</th><td class="is-us yes" data-label="Keycord">是，没有联网代码</td><td data-label="WhatPulse">上传汇总数据；有离线模式</td><td class="yes" data-label="KeyStats">是；可选加密同步</td><td data-label="Pulse">部分：可选加入排行榜；会收集使用数据</td><td class="yes" data-label="Keyboard Metrics">是</td></tr><tr><th scope="row">运行平台</th><td class="is-us" data-label="Keycord">macOS 14+</td><td data-label="WhatPulse">Windows、Mac、Linux</td><td data-label="KeyStats">Mac、Windows、Linux</td><td data-label="Pulse">macOS 14+</td><td data-label="Keyboard Metrics">macOS 15+</td></tr><tr><th scope="row">价格</th><td class="is-us yes" data-label="Keycord">免费</td><td data-label="WhatPulse">免费，另有 Premium</td><td class="yes" data-label="KeyStats">免费</td><td data-label="Pulse">免费，另有 Pro</td><td data-label="Keyboard Metrics">4.99 美元</td></tr><tr><th scope="row">开源</th><td class="is-us yes" data-label="Keycord">MIT</td><td class="no" data-label="WhatPulse">否</td><td class="yes" data-label="KeyStats">MIT</td><td class="no" data-label="Pulse">否</td><td class="no" data-label="Keyboard Metrics">否</td></tr></tbody>
+    </table>
+  </div>
+  <p class="compare__note small muted">依据各产品的官方网页和应用商店页面，查阅于 2026 年 11 月 24 日。“未找到”表示官方页面没有提到，不代表一定没有。这几款以及另外十款工具的说明和链接见 <a href="https://github.com/Olivia295/keycord/blob/main/docs/competitors.md">docs/competitors.md</a>（英文）。</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-title" style="padding-bottom:var(--section)">
+  <div class="faq__inner">
+    <h2 class="head" id="faq-title" data-reveal>常见问题</h2>
+    <div class="cards"><div class="card" style="--n:0"><span class="card__tab" aria-hidden="true">权限</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="true" aria-controls="faq-0" id="faq-q-0">为什么需要“输入监控”权限？</button></h3><div class="card__a" id="faq-0" role="region" aria-labelledby="faq-q-0"><p>macOS 只允许获得“输入监控”权限的应用看到按键和点按。Keycord 用它来计数，并分辨每次按键来自哪台设备。没有这个权限，Keycord 仍会列出你的设备，但宁可不计数，也不去猜。</p></div></div></div><div class="card" style="--n:1"><span class="card__tab" aria-hidden="true">隐私</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-q-1">它能看到我的密码或聊天内容吗？</button></h3><div class="card__a" id="faq-1" role="region" aria-labelledby="faq-q-1" hidden><p>不能。它不存任何文字，只存每个键按了几次，所以无法还原你打过的内容。macOS“安全输入”开启时（比如在密码框里）的按键默认不计，你也可以排除任意应用。</p></div></div></div><div class="card" style="--n:2"><span class="card__tab" aria-hidden="true">系统要求</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-q-2">哪些 Mac 可以用？</button></h3><div class="card__a" id="faq-2" role="region" aria-labelledby="faq-q-2" hidden><p>macOS 14 Sonoma 或更高版本，Apple 芯片和 Intel 都可以。一个安装包两种都支持。</p></div></div></div><div class="card" style="--n:3"><span class="card__tab" aria-hidden="true">价格</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q-3">要花钱吗？</button></h3><div class="card__a" id="faq-3" role="region" aria-labelledby="faq-q-3" hidden><p>不用。Keycord 以 MIT 许可证开源，没有账户、订阅或内购。</p></div></div></div><div class="card" style="--n:4"><span class="card__tab" aria-hidden="true">菜单栏</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-q-4">我找不到它的图标。</button></h3><div class="card__a" id="faq-4" role="region" aria-labelledby="faq-q-4" hidden><p>Keycord 常驻菜单栏，图标可能被刘海或 macOS 藏起来。从“聚焦搜索”或“访达”再次打开 Keycord 就能调出窗口；也可以打开“在程序坞中显示”，或在设置里设一个全局快捷键。</p></div></div></div><div class="card" style="--n:5"><span class="card__tab" aria-hidden="true">数据</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-q-5">数据存在哪里，怎么删除？</button></h3><div class="card__a" id="faq-5" role="region" aria-labelledby="faq-q-5" hidden><p>在 <code>~/Library/Application Support/Keycord/</code>，其中的 Backups 文件夹保存最近 7 天的每日备份。每台设备的计数可以在它的“设备设置”页导出为 CSV 或 JSON。“设置 → 数据”里的重设统计只清空计数，设置和备份都会保留。要彻底删除，请退出 Keycord，删除应用和这个文件夹，再从“输入监控”里移除 Keycord。</p></div></div></div><div class="card" style="--n:5"><span class="card__tab" aria-hidden="true">停止计数</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-q-6">如果它不计数了怎么办？</button></h3><div class="card__a" id="faq-6" role="region" aria-labelledby="faq-q-6" hidden><p>大多数情况下 Keycord 会告诉你：菜单栏图标变成警告三角形，菜单里写着该怎么做。电脑睡眠后它会重新打开监听。如果你换成了签名不同的副本，请在“输入监控”里用 − 移除 Keycord，再重新允许。</p></div></div></div><div class="card" style="--n:5"><span class="card__tab" aria-hidden="true">语言</span><div class="card__body"><h3><button class="card__q" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-q-7">支持哪些语言？</button></h3><div class="card__a" id="faq-7" role="region" aria-labelledby="faq-q-7" hidden><p>15 种：English、简体中文、繁體中文、日本語、한국어、Deutsch、Français、Español、Italiano、Português (Brasil)、Nederlands、Polski、Türkçe、Русский 和 Українська。各语言译文都比较新，正在等母语者审校，欢迎在 GitHub 上指正。</p></div></div></div></div>
+  </div>
+</section>
+
+<!-- Install -->
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="install__words" data-reveal>
+    <h2 class="display" id="install-title">今天就开始计数</h2>
+    <p class="lead">打开 DMG，把 Keycord 拖到“应用程序”再打开。按提示允许“输入监控”，图标就会出现在菜单栏。</p>
+  </div>
+  <div class="dialog" role="group" aria-labelledby="dialog-title" data-ui data-reveal>
+    <h3 id="dialog-title"><img src="../assets/icon-96.png" alt="" width="40" height="40">安装 Keycord 1.1.0</h3>
+    <div class="seg" role="tablist" aria-label="安装方式">
+      <button type="button" role="tab" id="tab-dmg" aria-controls="pane-dmg" aria-selected="true" data-tab="dmg">直接下载</button>
+      <button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="false" tabindex="-1" data-tab="brew">Homebrew</button>
+    </div>
+    <div class="pane" id="pane-dmg" role="tabpanel" aria-labelledby="tab-dmg">
+      <p>Keycord-1.1.0.dmg，4 MB。经过 Apple 签名和公证：macOS 只会在首次打开时确认一次，不会以“身份不明的开发者”为由阻止。需要 macOS 14 或更高版本。</p>
+      <a class="cap cap--blue" href="https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg"><span>下载 Keycord 1.1.0</span></a>
+      <p class="pane__links"><a href="https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg.sha256">SHA-256 校验值</a><a href="https://github.com/Olivia295/keycord/releases">所有版本</a></p>
+    </div>
+    <div class="pane" id="pane-brew" role="tabpanel" aria-labelledby="tab-brew" hidden>
+      <p>把这行粘贴到“终端”：</p>
+      <pre style="margin-top:14px"><code data-brew>brew install --cask Olivia295/tap/keycord</code></pre>
+      <button class="cap cap--blue" type="button" data-copy data-copied="已复制"><span>复制命令</span></button>
+      <p class="pane__links"><span>以后用 brew upgrade 即可更新。</span><a href="https://github.com/Olivia295/homebrew-tap">Homebrew tap</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" aria-labelledby="foot-title">
+  <h2 class="sr" id="foot-title">Keycord</h2>
+  <div class="foot__mark" aria-hidden="true"><span><b data-l="K"></b></span><span><b data-l="e"></b></span><span><b data-l="y"></b></span><span><b data-l="c"></b></span><span><b data-l="o"></b></span><span><b data-l="r"></b></span><span><b data-l="d"></b></span></div>
+  <div class="foot__cols">
+    <div><h3>Keycord</h3><ul><li><a href="#features">功能</a></li><li><a href="#privacy">隐私</a></li><li><a href="#compare">对比</a></li><li><a href="#faq">常见问题</a></li></ul></div>
+    <div><h3>下载</h3><ul><li><a href="https://github.com/Olivia295/keycord/releases/download/v1.1.0/Keycord-1.1.0.dmg">Keycord 1.1.0（DMG）</a></li><li><a href="#install" data-pane="brew">Homebrew</a></li><li><a href="https://github.com/Olivia295/keycord/releases">所有版本</a></li><li><a href="https://github.com/Olivia295/keycord/blob/main/CHANGELOG.md">更新日志</a></li></ul></div>
+    <div><h3>源代码</h3><ul><li><a href="https://github.com/Olivia295/keycord">GitHub</a></li><li><a href="https://github.com/Olivia295/keycord/blob/main/CONTRIBUTING.md">参与贡献</a></li><li><a href="https://github.com/Olivia295/keycord/blob/main/SECURITY.md">报告安全漏洞</a></li><li><a href="https://github.com/Olivia295/keycord/blob/main/docs/competitors.md">竞品对比笔记</a></li></ul></div>
+    <div><h3>语言</h3><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></div>
+    <p class="foot__about">一个小巧的 SwiftUI 菜单栏应用：知道连着哪些键盘、鼠标和触控板，并为每一台做几件有用的事。</p>
+  </div>
+  <div class="foot__last"><span>Keycord 以 MIT 许可证开源。本网站不使用 Cookie，也不做数据分析。</span><a class="cap cap--small" href="#top"><span>回到顶部</span></a></div>
+</footer>
+
+<script type="application/json" data-brand-data>[{"name": "8BitDo", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Ajazz", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Akko", "vendor": true, "product": true, "sources": ["QMK"], "aliases": []}, {"name": "Apple", "vendor": true, "product": false, "sources": ["usb.ids", "Bluetooth SIG"]}, {"name": "ASUS ROG", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Aula", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Bastard Keyboards", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "CannonKeys", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Cherry", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Cooler Master", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Corsair", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Drop", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Ducky", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Durgod", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Epomaker", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Filco", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Glorious", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "HHKB (PFU)", "vendor": true, "product": true, "sources": ["usb.ids"], "aliases": ["hhkb", "happy hacking"]}, {"name": "HyperX", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "IDOBAO", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "KBDfans", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Keebio", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Keychron", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Leopold", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Lofree", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Logitech", "vendor": true, "product": true, "sources": ["usb.ids"], "aliases": ["logi"]}, {"name": "MelGeek", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Microsoft", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Mode Designs", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "MonsGeek", "vendor": true, "product": true, "sources": ["QMK"], "aliases": []}, {"name": "NovelKeys", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "NuPhy", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Qwertykeys / Owlab", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "Rapoo", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Razer", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Redragon", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "ROCCAT", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Royal Kludge", "vendor": true, "product": true, "sources": ["QMK"], "aliases": ["rk"]}, {"name": "Skyloong", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "splitkb", "vendor": true, "product": false, "sources": ["QMK"]}, {"name": "SteelSeries", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "Topre", "vendor": true, "product": true, "sources": ["usb.ids"], "aliases": ["realforce"]}, {"name": "Varmilo", "vendor": false, "product": true, "sources": [], "aliases": []}, {"name": "Wooting", "vendor": true, "product": false, "sources": ["Wooting SDK"], "models": ["Wooting 60HE", "Wooting 60HE (ARM)", "Wooting 60HE v2", "Wooting 60HE+", "Wooting 80HE", "Wooting One", "Wooting Two", "Wooting Two HE", "Wooting Two HE (ARM)", "Wooting Two Lekker", "Wooting UwU", "Wooting UwU RGB"]}, {"name": "Yubico", "vendor": true, "product": false, "sources": ["usb.ids"]}, {"name": "ZSA", "vendor": true, "product": true, "sources": ["QMK"], "aliases": ["moonlander", "ergodox"]}]</script>
+<script type="application/json" data-i18n>{"count": "{k} 个不同的键，共 {n} 次按下", "countOne": "1 个键，共 1 次按下", "countZero": "还没有按键。开始打字，或者点按键帽。", "howVendor": "厂商 ID", "howProduct": "产品名称", "howBoth": "厂商 ID 和产品名称", "more": "另有 {n} 个，搜索即可看到", "captions": ["概览：今天所有设备的合计", "一把键盘的“键入”页", "触控板的“指针操作”页"]}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
