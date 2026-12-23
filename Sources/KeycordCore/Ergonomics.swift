@@ -188,7 +188,8 @@ public enum Finger: Int, CaseIterable, Sendable {
 }
 
 public enum Ergonomics {
-    /// Standard touch-typing finger for a key. Nil for keys outside the model (numpad, nav cluster).
+    /// The finger the standard touch-typing chart gives a key: an assumption, not something Keycord
+    /// can observe. Nil for keys outside the model (numpad, nav cluster).
     public static func finger(for u: UInt16) -> Finger? {
         if let f = fingerMap[u] { return f }
         return nil

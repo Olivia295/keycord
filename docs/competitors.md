@@ -10,7 +10,7 @@ Columns: **Dev** = device detection, connection status and battery. **Prof** = h
 
 | Product | Platforms | Price | OSS | Dev | Prof | Remap | Count | Ergo | Local |
 |---|---|---|---|---|---|---|---|---|---|
-| **Keycord** | macOS | n/a | n/a | ✓ | ✓ Wooting + auto | ✓ D (per model, hidutil) | ✓ per keyboard | ✓ hands, fingers, rows, travel; Wooting press depth | ✓ |
+| **Keycord** | macOS | n/a | n/a | ✓ | ✓ Wooting + auto | ✓ D (per model, hidutil) | ✓ per keyboard | ✓ rows, Wooting press depth; hands, fingers and travel estimated from the touch-typing chart | ✓ |
 | WhatPulse | Win/mac/Linux | Free + Premium | ✗ | ✗ | ✗ (time-tracking "profiles" only) | ✗ | ✓ (richest) | ✗ | partial (uploads aggregates; offline mode) |
 | Karabiner-Elements | macOS 13+ | Free (donation) | ✓ | partial (lists devices) | ✗ | ✓ G + D | ✗ | ✗ | ✓ |
 | Wootility v5 | Win/mac/Linux + web | Free | ✗ unverified | partial (Wooting only) | ✓ + auto (App Linking, v5.4) | ✓ D (on-board) | ✗ | ✗ | n/a |

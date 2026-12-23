@@ -145,27 +145,27 @@ Fills in as you click
 Fills in as you type
 Fills in as you type and click
 Finger
-Finger travel
-Fingertip distance from home keys and back, on a 19.05 mm key grid.
+Finger travel (estimate)
 Firmware
 First seen
 Forward button
+From the home keys and back for every press, on a 19.05 mm key grid. Your real movement may differ.
 Function row
 General
 Gestures
 Get Started
 HID interfaces
 Hand
-Hands & fingers
+Hands & fingers (estimate)
 Heatmap
 Home row
 How far pages have moved under you
 How far the cursor has moved on screen
-How far your fingertips have moved
 How often each key and button is pressed. Never the order of keys, what you type or where the cursor goes.
 ISO (Europe)
 Icon
 Icon only
+If every key were touch-typed
 Imperial
 Imperial (ft, mi)
 In the menu
@@ -215,7 +215,6 @@ Launch at login
 Layers
 Left %@
 Left button
-Left hand does %@ · %@ on the home row
 Lifetime odometer for every keyboard Keycord has seen
 Lives in the menu bar
 Low battery alerts
@@ -261,7 +260,6 @@ Pause counting
 Pause for 1 Hour
 Pause or resume counting
 Per-device resets are on each device’s Setup page.
-Perfectly balanced · %@ on the home row
 Permission
 Pinch
 Pinch, rotate, swipe and smart zoom
@@ -308,7 +306,6 @@ Restore From
 Restore…
 Right %@
 Right button
-Right hand does %@ · %@ on the home row
 Rotate
 Scrolled
 Scrolling
@@ -382,7 +379,11 @@ Where you click
 Where you click with this mouse
 Where you click with this trackpad
 Where you type on this keyboard
+With touch typing: evenly split · home row %@
+With touch typing: left hand %@ · home row %@
+With touch typing: right hand %@ · home row %@
 Wooting profiles
+Worked out from the keys you press and the standard touch-typing chart. Keycord can’t see which hand or finger presses a key.
 You have been typing and clicking for %lld minutes. Stand up, look away from the screen, stretch your hands.
 Your keyboards
 all time

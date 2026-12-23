@@ -35,8 +35,8 @@ struct StatsContent: View {
                     .frame(width: 250)
             }
             HStack(alignment: .top, spacing: 16) {
-                Card("Hands & fingers", caption: handsCaption(ins)) { HandsView(load: ins.load) }
-                Card("Finger travel", caption: Insights.travelComparison(meters: ins.load.travelMeters) ?? String(localized: "How far your fingertips have moved")) {
+                Card("Hands & fingers (estimate)", caption: handsCaption(ins)) { HandsView(load: ins.load) }
+                Card("Finger travel (estimate)", caption: Insights.travelComparison(meters: ins.load.travelMeters) ?? String(localized: "If every key were touch-typed")) {
                     TravelView(ins: ins)
                 }
                 .frame(width: 250)
@@ -119,9 +119,9 @@ struct StatsContent: View {
         guard l.left + l.right > 0 else { return String(localized: "Fills in as you type") }
         let lp = Int((l.leftShare * 100).rounded())
         let home = Format.percent(l.homeRowShare)
-        if lp == 50 { return String(localized: "Perfectly balanced · \(home) on the home row") }
-        if lp > 50 { return String(localized: "Left hand does \(Format.percent(l.leftShare)) · \(home) on the home row") }
-        return String(localized: "Right hand does \(Format.percent(1 - l.leftShare)) · \(home) on the home row")
+        if lp == 50 { return String(localized: "With touch typing: evenly split · home row \(home)") }
+        if lp > 50 { return String(localized: "With touch typing: left hand \(Format.percent(l.leftShare)) · home row \(home)") }
+        return String(localized: "With touch typing: right hand \(Format.percent(1 - l.leftShare)) · home row \(home)")
     }
 
     func depthCaption(_ ins: Insights) -> String {
@@ -250,6 +250,8 @@ struct WPMChart: View {
     }
 }
 
+/// Presses per hand and finger if every key were touch-typed. Keycord knows which key was pressed,
+/// not which finger pressed it, so this is an estimate and says so.
 struct HandsView: View {
     let load: Ergonomics.Load
     var body: some View {
@@ -293,10 +295,15 @@ struct HandsView: View {
                     .frame(maxWidth: .infinity)
                 }
             }
+
+            // The keys are measured; hands and fingers are not. Say so where the numbers are.
+            Text("Worked out from the keys you press and the standard touch-typing chart. Keycord can’t see which hand or finger presses a key.")
+                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }
 }
 
+/// Finger travel if every press were touch-typed: an estimate, never a measurement.
 struct TravelView: View {
     let ins: Insights
     var body: some View {
@@ -304,7 +311,7 @@ struct TravelView: View {
             let m = ins.load.travelMeters
             Text(verbatim: Format.distance(meters: m))
                 .font(.system(size: 34, weight: .semibold, design: .rounded).monospacedDigit())
-            Text("Fingertip distance from home keys and back, on a 19.05 mm key grid.")
+            Text("From the home keys and back for every press, on a 19.05 mm key grid. Your real movement may differ.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if let pace = ins.pace {
                 Divider().padding(.vertical, 4)

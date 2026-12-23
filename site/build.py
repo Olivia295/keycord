@@ -91,7 +91,7 @@ def render(lang, s, release, brands):
     # One article per chapter: words, a live readout, and the same view cropped from the app.
     crops = {
         "heat": ("heatmap.webp", 1400, 436, "alt_heatmap", "left top"),
-        "hands": ("hands.webp", 800, 615, "alt_hands", "left 40%"),
+        "hands": ("hands.webp", 800, 665, "alt_hands", "left 40%"),
         "speed": ("wpm.webp", 499, 399, "alt_wpm", "center 30%"),
         "shortcuts": ("shortcuts.webp", 720, 320, "alt_short", "left top"),
         "pointer": ("clickgrid.webp", 1300, 658, "alt_click", "left 30%"),

@@ -12,7 +12,7 @@ A small SwiftUI menu bar app that knows which keyboards, mice and trackpads are 
 
 | Menu bar | Typing | Pointing |
 |---|---|---|
-| ![The menu bar popover with every connected device and today's counts](docs/screenshots/menu.png) | ![A keyboard's Typing page: punch card, typing speed, hands and fingers, heatmap](docs/screenshots/typing.png) | ![A mouse's Pointing page: buttons, where you click on each display, cursor travel, scrolling](docs/screenshots/pointing.png) |
+| ![The menu bar popover with every connected device and today's counts](docs/screenshots/menu.png) | ![A keyboard's Typing page: punch card, typing speed, estimated hands and fingers, heatmap](docs/screenshots/typing.png) | ![A mouse's Pointing page: buttons, where you click on each display, cursor travel, scrolling](docs/screenshots/pointing.png) |
 
 ## What it does
 
@@ -39,7 +39,7 @@ A small SwiftUI menu bar app that knows which keyboards, mice and trackpads are 
 - **Key counts for each keyboard**, on the Statistics page:
   - **When**: a 7×24 punch card, a 6-month calendar, streaks, best day and active minutes.
   - **How fast**: typing speed measured in bursts of 25+ characters, with typical and best WPM.
-  - **Body**: left/right hand balance, load on each of the ten fingers, use of each row, and finger travel (distance from home keys on a 19.05 mm grid).
+  - **Rows, hands and fingers**: how much you use each row, and an *estimate* of the load on each hand and finger and of finger travel. macOS reports which key was pressed, never which finger pressed it, so the estimate applies the standard touch-typing chart (distances from the home keys on a 19.05 mm grid) and is marked as one in the app.
   - **Habits**: correction rate (⌫/⌦), top ⌘/⌃/⌥ shortcuts, and the apps you type in.
   - **Hardware**: presses per Wooting profile; **press depth** on Wooting (how far each press goes, average depth and bottom-out rate, read from the analog interface); a lifetime odometer comparing every keyboard Keycord has seen.
 
@@ -92,7 +92,7 @@ The artwork (`design/icon/grok-keycap.jpg`) was generated with Grok Build's imag
 | Vendor IDs | linux-usb.org `usb.ids`, `keyboards.qmk.fm/v1/usb.json`, Wooting SDK |
 | Remap codes (`0x7000000xx`) | Apple TN2450 / `hidutil` |
 | Analog depth (usage page `0xFF53`, 16 × 4-byte entries, 10-bit value) | `WootingKb/wooting-analog-sdk` `src/device.rs` (`WootingAnalogProtocolV2`) |
-| Finger map and key geometry | Standard touch-typing zones; ANSI key widths on a 19.05 mm (1u) pitch |
+| Finger map and key geometry (estimates only) | Standard touch-typing zones; ANSI key widths on a 19.05 mm (1u) pitch |
 
 Device detection (`DeviceMonitor`) does not open any device, so it works without permissions. Each key press is credited to the right keyboard using `IOHIDManager` input values. If one press arrives from two interfaces of the same keyboard (boot + NKRO), it is counted once.
 

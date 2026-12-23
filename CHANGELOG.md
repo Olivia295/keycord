@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- **Hands, fingers and finger travel are now marked as estimates.** Keycord knows which key you press, not which hand or finger presses it. Those two cards apply the standard touch-typing chart to your keys, and 1.0.0 and 1.1.0 showed the result as if it were measured. They now say *(estimate)* and explain how the numbers are worked out, in all 15 languages. The numbers themselves are unchanged.
+
 ## 1.1.0
 
 Changes from a study of what users of 20 similar apps report (`docs/ux-audit-2026-12.md`: 46 items, each with its source and what Keycord does about it).
