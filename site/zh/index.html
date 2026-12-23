@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../assets/site.css?v=43d5cd17c5">
+<link rel="stylesheet" href="../assets/site.css?v=796167f706">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Keycord", "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.1.1", "description": "Keycord 是一款免费、开源的 Mac 菜单栏应用。它为每个键盘、鼠标和触控板分别统计按键、点按、光标移动和滚动，只存计数，从不记录你打了什么。", "url": "https://olivia295.github.io/keycord/zh/", "downloadUrl": "https://github.com/Olivia295/keycord/releases/download/v1.1.1/Keycord-1.1.1.dmg", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "zh-Hans"}</script>
 </head>
@@ -47,7 +47,7 @@
       <a class="cap cap--blue cap--big" href="https://github.com/Olivia295/keycord/releases/download/v1.1.1/Keycord-1.1.1.dmg"><span>下载 Mac 版</span></a>
       <span class="hero__meta small">版本 1.1.1 · 4 MB · macOS 14 或更高版本<br>Apple 芯片和 Intel 均可 · 已签名并经过公证</span>
     </div>
-    <p class="hero__links small"><a href="#install" data-pane="brew">用 Homebrew 安装</a><a href="https://github.com/Olivia295/keycord">GitHub 源代码</a><a href="https://github.com/Olivia295/keycord/blob/main/CHANGELOG.md">1.1.1 版的新内容</a></p>
+    <p class="hero__links small"><a href="#film">看介绍片</a><a href="#install" data-pane="brew">用 Homebrew 安装</a><a href="https://github.com/Olivia295/keycord">GitHub 源代码</a><a href="https://github.com/Olivia295/keycord/blob/main/CHANGELOG.md">1.1.1 版的新内容</a></p>
   </div>
 </section>
 
@@ -82,6 +82,18 @@
     <article class="ch" id="ch-pointer" data-ch="pointer" aria-labelledby="ch-pointer-t"><h2 class="ch__t" id="ch-pointer-t">点按、光标和滚动也算</h2><p class="ch__d">每个鼠标和触控板都有“指针操作”页：每个按钮的点按和双击、你在每块显示器 32×20 粗略网格上的点按位置、光标和页面移动了多远，以及手势。</p><div class="read" data-read="pointer" data-sample="这是示例：键盘自己打了 KEYCORD。按下第一个键，就从你开始计数。"><dl class="read__stats"><div><dt>光标移动</dt><dd data-cursor>0</dd></div><div><dt>点按</dt><dd class="roll" data-roll="clicks">0</dd></div><div><dt>滚动</dt><dd data-scroll>0</dd></div></dl><p class="read__note small">仅限这个页面，而且只是估算：浏览器不知道你的屏幕有多大。Keycord 按显示器的实际尺寸计算。</p></div><figure class="ch__app"><img src="../assets/shots/zh/clickgrid.webp" width="1300" height="658" style="--pos:left 30%" alt="Keycord 里的点按位置：覆盖整块显示器的网格，点按越多的格子蓝色越深" loading="lazy"><figcaption>在 Keycord 里</figcaption></figure></article>
     <article class="ch" id="ch-devices" data-ch="devices" aria-labelledby="ch-devices-t"><h2 class="ch__t" id="ch-devices-t">每台设备，各算各的</h2><p class="ch__d">Keycord 认得连上的设备：品牌、型号、USB、蓝牙还是 2.4 GHz 接收器，以及电量。菜单里显示每台设备今天的按键和点按。</p><div class="read" data-read="devices" data-sample="这是示例：键盘自己打了 KEYCORD。按下第一个键，就从你开始计数。"><ul class="devs"><li><span class="devs__icon devs__icon--kb" aria-hidden="true"></span><span>这把键盘</span><b data-dev-keys></b></li><li><span class="devs__icon devs__icon--pt" aria-hidden="true"></span><span>你的鼠标或触控板</span><b data-dev-clicks></b></li></ul></div><figure class="ch__app"><img src="../assets/shots/zh/odometer.webp" width="820" height="380" style="--pos:left top" alt="每把键盘的表格：按键次数、占比、使用天数、首次和最近使用时间" loading="lazy"><figcaption>在 Keycord 里</figcaption></figure></article>
   </div>
+</section>
+
+<!-- The film: nothing loads until someone presses play -->
+<section class="film section" id="film" aria-labelledby="film-title">
+  <div class="film__words">
+    <h2 class="head" id="film-title" data-lines>一分钟，看完 Keycord</h2>
+    <p class="lead">片中一共敲了 148 下，次数由 Keycord 自己的代码统计。每一下是一颗键帽，最后都汇进图标里。</p>
+  </div>
+  <figure class="film__screen">
+    <video controls playsinline preload="none" width="1600" height="900" poster="../assets/film/poster.webp" aria-label="Keycord 介绍片，时长一分钟，有声音" aria-describedby="film-text"><source src="../assets/film/keycord-film.mp4" type="video/mp4"></video>
+    <figcaption class="small muted" id="film-text">有声音，没有旁白。片中的设备界面使用 Keycord 自带的示例数据。</figcaption>
+  </figure>
 </section>
 
 <!-- The real window -->

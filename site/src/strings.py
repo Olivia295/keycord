@@ -26,6 +26,7 @@ EN = {
     "hero_meta": "Version {v} · {size} · macOS 14 or later<br>Apple silicon and Intel · signed and notarized",
     "hero_link_brew": "Install with Homebrew",
     "hero_link_github": "Source on GitHub",
+    "hero_link_film": "Watch the film",
     "hero_link_changes": "What’s new in {v}",
 
     # The keyboard stage
@@ -81,6 +82,10 @@ EN = {
     "alt_menu": "Keycord's menu: connected keyboards with their connection, battery and today's key count, and switches to remap the selected keyboard",
 
     # The app window
+    "film_h2": "Watch it in a minute",
+    "film_sub": "148 key presses, counted by Keycord’s own code. Each one is a keycap, and they all end up in the icon.",
+    "film_label": "Keycord introduction film, one minute, with sound",
+    "film_note": "With sound and no narration. The words on screen are in Chinese. The device screens show Keycord’s sample data.",
     "app_h2": "Open it for the whole picture",
     "app_sub": "The Overview adds up every device. Each keyboard gets a Typing page, each mouse and trackpad a Pointing page.",
     "app_tabs_label": "Pages of the Keycord window",
@@ -270,6 +275,7 @@ ZH = {
     "hero_meta": "版本 {v} · {size} · macOS 14 或更高版本<br>Apple 芯片和 Intel 均可 · 已签名并经过公证",
     "hero_link_brew": "用 Homebrew 安装",
     "hero_link_github": "GitHub 源代码",
+    "hero_link_film": "看介绍片",
     "hero_link_changes": "{v} 版的新内容",
 
     "kb_label": "一块和 Keycord 计数方式相同的键盘。可以直接打字，也可以点按键帽。",
@@ -322,6 +328,10 @@ ZH = {
     "alt_odo": "每把键盘的表格：按键次数、占比、使用天数、首次和最近使用时间",
     "alt_menu": "Keycord 的菜单：已连接的键盘及其连接方式、电量和今日按键数，以及重新映射所选键盘的开关",
 
+    "film_h2": "一分钟，看完 Keycord",
+    "film_sub": "片中一共敲了 148 下，次数由 Keycord 自己的代码统计。每一下是一颗键帽，最后都汇进图标里。",
+    "film_label": "Keycord 介绍片，时长一分钟，有声音",
+    "film_note": "有声音，没有旁白。片中的设备界面使用 Keycord 自带的示例数据。",
     "app_h2": "打开它，看全貌",
     "app_sub": "概览汇总所有设备。每把键盘有“键入”页，每个鼠标和触控板有“指针操作”页。",
     "app_tabs_label": "Keycord 窗口的页面",

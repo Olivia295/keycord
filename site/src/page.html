@@ -47,7 +47,7 @@
       <a class="cap cap--blue cap--big" href="{{dmg_url}}"><span>{{hero_button}}</span></a>
       <span class="hero__meta small">{{hero_meta}}</span>
     </div>
-    <p class="hero__links small"><a href="#install" data-pane="brew">{{hero_link_brew}}</a><a href="{{repo_url}}">{{hero_link_github}}</a><a href="{{repo_url}}/blob/main/CHANGELOG.md">{{hero_link_changes}}</a></p>
+    <p class="hero__links small"><a href="#film">{{hero_link_film}}</a><a href="#install" data-pane="brew">{{hero_link_brew}}</a><a href="{{repo_url}}">{{hero_link_github}}</a><a href="{{repo_url}}/blob/main/CHANGELOG.md">{{hero_link_changes}}</a></p>
   </div>
 </section>
 
@@ -77,6 +77,18 @@
   <div class="chapters">
     {{chapters_html}}
   </div>
+</section>
+
+<!-- The film: nothing loads until someone presses play -->
+<section class="film section" id="film" aria-labelledby="film-title">
+  <div class="film__words">
+    <h2 class="head" id="film-title" data-lines>{{film_h2}}</h2>
+    <p class="lead">{{film_sub}}</p>
+  </div>
+  <figure class="film__screen">
+    <video controls playsinline preload="none" width="1600" height="900" poster="{{base}}assets/film/poster.webp" aria-label="{{film_label}}" aria-describedby="film-text"><source src="{{base}}assets/film/keycord-film.mp4" type="video/mp4"></video>
+    <figcaption class="small muted" id="film-text">{{film_note}}</figcaption>
+  </figure>
 </section>
 
 <!-- The real window -->

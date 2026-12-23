@@ -295,6 +295,15 @@ html.is-touch .only-type { display: none; }
   .menu { max-width: 50%; }
 }
 
+/* ---------- The film ---------- */
+.film { display: grid; gap: clamp(24px, 3vw, 44px); padding-bottom: 0; }
+.film__words { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; align-items: end; }
+.film__words .head { grid-column: 1 / 8; }
+.film__words .lead { grid-column: 8 / 13; text-wrap: balance; }
+.film__screen { display: grid; gap: 12px; }
+.film__screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 26px; background: var(--surface); }
+@media (max-width: 900px) { .film__words .head, .film__words .lead { grid-column: 1 / -1; } .film__screen video { border-radius: 16px; } }
+
 /* ---------- The app window ---------- */
 .app { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .app__words { grid-column: 1 / 5; display: grid; gap: 22px; position: sticky; top: calc(var(--nav) + 24px); }

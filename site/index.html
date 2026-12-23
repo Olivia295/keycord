@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=43d5cd17c5">
+<link rel="stylesheet" href="assets/site.css?v=796167f706">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Keycord", "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.1.1", "description": "Keycord is a free, open-source menu bar app for Mac. It counts keys, clicks, cursor travel and scrolling for each keyboard, mouse and trackpad on its own, and stores counts only, never what you type.", "url": "https://olivia295.github.io/keycord/", "downloadUrl": "https://github.com/Olivia295/keycord/releases/download/v1.1.1/Keycord-1.1.1.dmg", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en"}</script>
 </head>
@@ -47,7 +47,7 @@
       <a class="cap cap--blue cap--big" href="https://github.com/Olivia295/keycord/releases/download/v1.1.1/Keycord-1.1.1.dmg"><span>Download for Mac</span></a>
       <span class="hero__meta small">Version 1.1.1 · 4 MB · macOS 14 or later<br>Apple silicon and Intel · signed and notarized</span>
     </div>
-    <p class="hero__links small"><a href="#install" data-pane="brew">Install with Homebrew</a><a href="https://github.com/Olivia295/keycord">Source on GitHub</a><a href="https://github.com/Olivia295/keycord/blob/main/CHANGELOG.md">What’s new in 1.1.1</a></p>
+    <p class="hero__links small"><a href="#film">Watch the film</a><a href="#install" data-pane="brew">Install with Homebrew</a><a href="https://github.com/Olivia295/keycord">Source on GitHub</a><a href="https://github.com/Olivia295/keycord/blob/main/CHANGELOG.md">What’s new in 1.1.1</a></p>
   </div>
 </section>
 
@@ -82,6 +82,18 @@
     <article class="ch" id="ch-pointer" data-ch="pointer" aria-labelledby="ch-pointer-t"><h2 class="ch__t" id="ch-pointer-t">Clicks, cursor and scrolling too</h2><p class="ch__d">Each mouse and trackpad gets a Pointing page: clicks per button and double-clicks, where you click on a coarse 32 × 20 grid of each display, how far the cursor and pages travel, and gestures.</p><div class="read" data-read="pointer" data-sample="A sample: the keyboard typed its own name. Your first key starts your count."><dl class="read__stats"><div><dt>Cursor travel</dt><dd data-cursor>0</dd></div><div><dt>Clicks</dt><dd class="roll" data-roll="clicks">0</dd></div><div><dt>Scrolling</dt><dd data-scroll>0</dd></div></dl><p class="read__note small">On this page, and only an estimate: a browser can’t tell how big your screen is. Keycord measures on the physical display.</p></div><figure class="ch__app"><img src="assets/shots/en/clickgrid.webp" width="1300" height="658" style="--pos:left 30%" alt="Where you click, in Keycord: a grid over the display, busier cells in deeper blue" loading="lazy"><figcaption>In Keycord</figcaption></figure></article>
     <article class="ch" id="ch-devices" data-ch="devices" aria-labelledby="ch-devices-t"><h2 class="ch__t" id="ch-devices-t">Each device on its own</h2><p class="ch__d">Keycord names what’s connected: brand, model, USB, Bluetooth or a 2.4 GHz receiver, and battery. Its menu shows today’s keys and clicks for each one.</p><div class="read" data-read="devices" data-sample="A sample: the keyboard typed its own name. Your first key starts your count."><ul class="devs"><li><span class="devs__icon devs__icon--kb" aria-hidden="true"></span><span>This keyboard</span><b data-dev-keys></b></li><li><span class="devs__icon devs__icon--pt" aria-hidden="true"></span><span>Your mouse or trackpad</span><b data-dev-clicks></b></li></ul></div><figure class="ch__app"><img src="assets/shots/en/odometer.webp" width="820" height="380" style="--pos:left top" alt="Table of every keyboard with presses, share, days used and when it was first and last used" loading="lazy"><figcaption>In Keycord</figcaption></figure></article>
   </div>
+</section>
+
+<!-- The film: nothing loads until someone presses play -->
+<section class="film section" id="film" aria-labelledby="film-title">
+  <div class="film__words">
+    <h2 class="head" id="film-title" data-lines>Watch it in a minute</h2>
+    <p class="lead">148 key presses, counted by Keycord’s own code. Each one is a keycap, and they all end up in the icon.</p>
+  </div>
+  <figure class="film__screen">
+    <video controls playsinline preload="none" width="1600" height="900" poster="assets/film/poster.webp" aria-label="Keycord introduction film, one minute, with sound" aria-describedby="film-text"><source src="assets/film/keycord-film.mp4" type="video/mp4"></video>
+    <figcaption class="small muted" id="film-text">With sound and no narration. The words on screen are in Chinese. The device screens show Keycord’s sample data.</figcaption>
+  </figure>
 </section>
 
 <!-- The real window -->
